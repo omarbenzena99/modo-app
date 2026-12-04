@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F7F5EF">
+<meta name="theme-color" content="#F7F9FC">
 <meta name="description" content="modo. — Compare prices, track products, manage your money and keep what you own in one place.">
 <title>modo. — Shop smarter. Own longer.</title>
 
@@ -1657,6 +1657,12 @@ html[data-theme="dark"] #viewRoot .snapshot-card.metric-offers{background:#48283
 html[data-theme="dark"] #viewRoot .modo-journey-stage{background:var(--surface-subtle)!important}html[data-theme="dark"] #viewRoot .modo-journey-step{border-color:var(--line)!important}html[data-theme="dark"] #viewRoot .modo-journey-step h3{color:var(--ink)!important}html[data-theme="dark"] #viewRoot .modo-journey-step p{color:var(--ink-2)!important}html[data-theme="dark"] #viewRoot .modo-journey-step button{color:var(--modo-pink)!important;border-color:var(--modo-pink)!important}
 html[data-theme="dark"] .modo-chat-panel{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}html[data-theme="dark"] .modo-chat-header{background:var(--modo-pink-soft)!important}html[data-theme="dark"] .modo-chat-header b,html[data-theme="dark"] .modal h2{color:var(--ink)!important}html[data-theme="dark"] .modo-chat-header small,html[data-theme="dark"] .modo-chat-note,html[data-theme="dark"] .modal p{color:var(--ink-2)!important}html[data-theme="dark"] .modo-chat-bubble{background:var(--surface-subtle)!important;color:var(--ink)!important}html[data-theme="dark"] .modo-chat-message.user .modo-chat-bubble{background:var(--modo-pink)!important;color:#fff!important}html[data-theme="dark"] .modo-chat-form{background:var(--surface-subtle)!important;border-color:var(--line)!important}html[data-theme="dark"] .modo-chat-form input{color:var(--ink)!important}html[data-theme="dark"] .modal{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}html[data-theme="dark"] .toast{background:var(--surface-subtle)!important;color:var(--ink)!important;border-color:var(--line)!important}html[data-theme="dark"] :focus-visible{outline-color:var(--modo-cyan)!important}
 
+
+/* Scroll reveal states used by the page observer */
+#viewRoot .modo-reveal{opacity:0;transform:translateY(22px);transition:opacity .72s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.2,.7,.2,1);transition-delay:var(--modo-reveal-delay,0ms);will-change:opacity,transform}
+#viewRoot .modo-reveal.modo-in-view{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){#viewRoot .modo-reveal,#viewRoot .modo-reveal.modo-in-view{opacity:1;transform:none;transition:none;will-change:auto}}
+
 /* Responsive layout: full desktop width, retained touch-friendly mobile layout */
 @media(min-width:1500px){#viewRoot .home-page.modo-home-v3{max-width:1800px!important}#viewRoot .modo-home-v3 .home-hero{min-height:680px!important}}
 @media(max-width:1100px){#viewRoot .columns{grid-template-columns:1fr!important}#viewRoot .modo-journey-grid{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:24px}#viewRoot .modo-journey-step{min-height:370px}}
@@ -1795,6 +1801,7 @@ function applyAppearance(theme,persist=false){
  const next=theme==='dark'?'dark':'light';
  document.documentElement.dataset.theme=next;
  document.documentElement.style.colorScheme=next;
+ const themeColor=document.querySelector('meta[name="theme-color"]');if(themeColor)themeColor.setAttribute('content',next==='dark'?'#0E141D':'#F7F9FC');
  const button=$('#themeToggle');
  if(button){
   const dark=next==='dark';
