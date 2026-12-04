@@ -606,6 +606,9 @@ html{scroll-behavior:smooth}body{background:var(--canvas);color:var(--ink);font:
 .gallery-controls button{width:39px;height:39px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:18px;transition:background .16s,border-color .16s,transform .16s}
 .gallery-controls button:hover{background:var(--pink);border-color:var(--pink);transform:translateY(-2px)}
 @media(max-width:700px){.product-gallery{gap:9px;padding-bottom:9px}.product-photo,.product-photo.large,.product-photo.small{flex:0 0 78%;height:250px}.gallery-controls{display:none}}
+
+.comparison-story .gallery-controls{grid-column:2;justify-self:end;margin-top:-4px;position:relative;z-index:3}
+@media(max-width:700px){.comparison-story .gallery-controls{display:none}}
 </style>
 </head>
 <body>
