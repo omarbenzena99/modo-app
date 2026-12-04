@@ -139,12 +139,166 @@ body{background:radial-gradient(ellipse at 2% 5%,#ffe4ee 0,transparent 25%),radi
 .attention-panel{background:linear-gradient(120deg,#fff3d8,#ffe3ea 55%,#eee5ff);border:1px solid #fff;border-radius:17px;padding:16px 18px;margin:14px 0}.attention-panel h3{font:800 14px Manrope;margin:0 0 9px}.attention-item{display:flex;gap:9px;align-items:center;padding:7px 0;border-top:1px solid #ffffffaa;font-size:10px}.attention-item b{font-weight:800}.attention-item small{margin-left:auto;color:#7b707d;font-size:9px;white-space:nowrap}
 @media(max-width:700px){.top-actions #globalSearchBtn{min-width:0;font-size:0;width:36px;height:36px;padding:0;text-align:center}.top-actions #globalSearchBtn:before{content:'⌕';font-size:19px}.top-actions #globalSearchBtn kbd{display:none}.top-actions #quickAddBtn{font-size:0;width:36px;height:36px;padding:0}.top-actions #quickAddBtn:before{content:'+';font-size:19px}.hero-search{display:grid;grid-template-columns:1fr auto}.hero-search input{padding:12px 11px}.hero-search button{padding:0 12px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.command-backdrop,.quick-backdrop{padding:7vh 10px 15px}.command-box,.quick-box{border-radius:16px}.command-results{max-height:62vh}.quick-box{padding:17px}.quick-action{padding:12px}.quick-action b{font-size:9px}}
 @media(max-width:380px){.hero-prompts button{font-size:8px}.quick-grid{grid-template-columns:1fr 1fr}}
+
+/* MODO brand and visual polish — vivid accents, bright surfaces, no washed-out gradients */
+:root{
+  --ink:#17151b;--muted:#6d6c77;--line:#e9e9ef;--paper:#ffffff;--white:#ffffff;
+  --pink:#f22e86;--pink2:#ffe5f0;--lav:#20cbd8;--mint:#d9f9f8;--blue:#e1f9fb;
+  --peach:#ffe6e4;--green:#218456;--red:#ed4054;--shadow:0 16px 42px rgba(28,18,31,.08);
+}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink)}
+body:before{display:none}
+.app{background:#fff}
+.topbar{background:rgba(255,255,255,.94);border-bottom-color:#ededf2;box-shadow:0 5px 22px rgba(20,18,28,.035)}
+.brand,.mobile-brand,.footer-brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#17151b}
+.brand{padding:2px 12px 24px}
+.mobile-brand{font-size:unset;letter-spacing:normal}
+.modo-mark{display:inline-grid;place-items:center;flex:0 0 auto;width:30px;height:30px;border-radius:10px;background:#fff0f6}
+.modo-mark svg{display:block;width:25px;height:23px;overflow:visible}
+.modo-mark path{fill:none;stroke:#f22e86;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.modo-mark circle{fill:#20cbd8}
+.modo-wordmark{font:800 27px/1 Manrope,sans-serif;letter-spacing:-.09em;color:#17151b}
+.logo-dot{color:#20cbd8!important}
+.mobile-brand .modo-mark{width:29px;height:29px}
+.mobile-brand .modo-wordmark{font-size:26px}
+.device-top{display:flex;justify-content:space-between;align-items:center;font:800 15px Manrope;letter-spacing:normal}
+.device-top .device-wordmark{font:800 17px Manrope;letter-spacing:-.09em;color:#17151b}
+.device-top .device-wordmark .logo-dot{color:#20cbd8}
+.top-actions #globalSearchBtn{background:#f8fafb;border:1px solid #e8ebee;color:#4f4d57}
+.top-actions #quickAddBtn{background:#f22e86;color:#fff;border:0;box-shadow:0 7px 18px rgba(242,46,134,.18)}
+.top-actions #quickAddBtn:hover{background:#dc216f}
+.avatar{background:#d9f9f8;color:#135b63;border:1px solid #b9eff0}
+.desktop-nav button{color:#5d5a63}
+.desktop-nav button:hover{background:#fff0f6;color:#17151b}
+.desktop-nav button.active{background:#17151b;color:#fff}
+.desktop-nav .nav-tools{background:#e2f9fb;color:#12636c}
+.content{max-width:1600px}
+.landing-hero{background:#f22e86;border:0;box-shadow:0 24px 60px rgba(242,46,134,.18)}
+.landing-hero:before{background:#ff5861;box-shadow:none;opacity:1}
+.landing-hero:after{background:#20cbd8;opacity:.95}
+.hero-kicker{color:#26151f}
+.hero-kicker span{background:#20cbd8;box-shadow:0 0 0 5px rgba(255,255,255,.32)}
+.hero-copy h1{color:#17151b}
+.hero-copy h1 em{color:#fff;text-shadow:none}
+.hero-copy p{color:rgba(24,18,26,.82)}
+.hero-note{color:rgba(24,18,26,.72)}
+.hero-search{background:#fff;border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 30px rgba(65,14,42,.13)}
+.hero-search input{background:#fff;color:#17151b}
+.hero-search button{background:#17151b;color:#fff}
+.hero-search button:hover{background:#34313a}
+.hero-prompts button{background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.8);color:#26212a}
+.hero-prompts button:hover{background:#d9f9f8;color:#124c53}
+.landing-hero .btn-dark{background:#17151b;color:#fff}
+.landing-hero .btn-dark:hover{background:#34313a}
+.landing-hero .btn-white{background:#fff;color:#17151b;border:1px solid #fff}
+.hero-device{background:#fff;border-color:#17151b;box-shadow:22px 34px 65px rgba(38,19,43,.32)}
+.device-feature{background:#d9f9f8}
+.device-feature small{color:#08727b}
+.device-feature b{color:#17151b}
+.device-line i{background:#ffe5f0;color:#d51e70}
+.hero-orbit{border-color:rgba(255,255,255,.65);box-shadow:0 0 0 35px rgba(255,255,255,.14),0 0 0 75px rgba(255,255,255,.08)}
+.float-note{border-color:#fff;box-shadow:0 15px 40px rgba(38,19,43,.2)}
+.brand-value{border-color:#ececf1}
+.brand-value .symbol{background:#ffe5f0;color:#d51e70}
+.brand-value:nth-child(2) .symbol{background:#d9f9f8;color:#08727b}
+.brand-value:nth-child(3) .symbol{background:#ffe6e4;color:#d83448}
+.showcase-heading h2{color:#17151b}
+.showcase-heading p{color:#72717b}
+.feature-tile{background:#fff;border-color:#e9e9ef;box-shadow:0 8px 26px rgba(28,18,31,.035)}
+.feature-tile:before{display:none}
+.feature-tile:hover{border-color:#f3a5c8;box-shadow:0 18px 38px rgba(28,18,31,.09)}
+.feature-icon{background:#ffe5f0;color:#d51e70}
+.feature-tile:nth-child(3n+2) .feature-icon{background:#d9f9f8;color:#08727b}
+.feature-tile:nth-child(3n) .feature-icon{background:#ffe6e4;color:#d83448}
+.feature-tile .tile-arrow{color:#f22e86}
+.feature-tile p{color:#6e6c77}
+.story-card{background:#f22e86;color:#17151b}
+.story-card p{color:rgba(23,21,27,.78)}
+.story-card .eyebrow{color:#17151b!important}
+.story-card .btn-white{background:#fff;color:#17151b;border:0}
+.story-card.light{background:#d9f9f8;color:#17151b}
+.story-card.light p{color:#385b60}
+.story-card.light .story-mark{color:rgba(8,114,123,.12)}
+.story-card:not(.light) .story-mark{color:rgba(255,255,255,.32)}
+.panel,.stat{background:#fff;border-color:#e9e9ef;box-shadow:0 10px 28px rgba(28,18,31,.045)}
+.stat:nth-child(4n+1){background:#fff7fa}
+.stat:nth-child(4n+2){background:#f1fcfc}
+.stat:nth-child(4n+3){background:#fff7f6}
+.stat:nth-child(4n){background:#f8f8ff}
+.btn-dark{background:#f22e86;color:#fff}
+.btn-dark:hover{background:#dc216f}
+.btn-soft{background:#d9f9f8;color:#145b62}
+.btn-white{background:#fff;border-color:#e7e7ed;color:#26232b}
+.btn-danger{background:#ffe6e4;color:#b12a3c}
+.page-head{background:#fff;border:1px solid #ededf1;border-left:5px solid #f22e86;box-shadow:0 12px 30px rgba(28,18,31,.035)}
+.page-head:after{background:#d9f9f8;box-shadow:0 0 0 24px rgba(32,203,216,.12),0 0 0 50px rgba(32,203,216,.06)}
+.eyebrow{color:#d52b78}
+.panel h2,.panel h3{color:#17151b}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#f22e86;box-shadow:0 0 0 4px rgba(242,46,134,.12)}
+.calc{background:#e5fafa;border-color:#c8f2f1}
+.calc-cell{background:rgba(255,255,255,.86)}
+.notice{background:#fff5f8;border-color:#ffd9e8;color:#66505c}
+.notice.blue{background:#effbfc;border-color:#c9f0f2}
+.notice.green{background:#eef8f1;border-color:#d6eddd}
+.attention-panel{background:#fff1f2;border-color:#ffdadd}
+.attention-item{border-top-color:#fff}
+.badge.good{background:#ddf6e8;color:#17663f}
+.badge.warn{background:#fff2d6;color:#875510}
+.badge.bad{background:#ffe5e4;color:#b32b3d}
+.command-result:hover,.command-result.selected{background:#fff0f6}
+.command-result .result-icon{background:#ffe5f0;color:#d51e70}
+.quick-action{background:#fff;border-color:#e9e9ef}
+.quick-action:hover{border-color:#f3a5c8;box-shadow:0 12px 26px rgba(28,18,31,.08)}
+.toast{background:#17151b}
+.modal{background:#fff;border:1px solid #ededf1}
+.mobile-nav{background:rgba(255,255,255,.97);border-top-color:#e9e9ef}
+.mobile-nav button.active{color:#f22e86}
+.more-sheet button.active{background:#ffe5f0;color:#17151b}
+
+/* Real global footer */
+.site-footer{position:relative;margin-top:64px;background:#17151b;color:#fff;border-top:4px solid #f22e86}
+.site-footer:before{content:"";position:absolute;top:-4px;right:8%;width:24%;height:4px;background:#20cbd8}
+.footer-inner{max-width:1600px;margin:0 auto;padding:52px 5.2% 20px}
+.footer-main{display:grid;grid-template-columns:minmax(260px,1.55fr) repeat(3,minmax(120px,1fr));gap:38px;padding-bottom:38px}
+.footer-brand{width:max-content}
+.footer-brand .modo-mark{background:rgba(255,255,255,.1)}
+.footer-brand .modo-wordmark{color:#fff;font-size:29px}
+.footer-intro h2{max-width:370px;margin:23px 0 10px;font:800 clamp(25px,3vw,34px)/1.08 Manrope;letter-spacing:-.065em;color:#fff}
+.footer-intro h2 span{color:#ff5b9e}
+.footer-intro p{max-width:370px;margin:0;color:#c7c3ce;font-size:12px;line-height:1.75}
+.footer-private{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:9px 12px;border:1px solid rgba(255,255,255,.13);border-radius:30px;color:#e3e1e8;font-size:10px}
+.footer-private-dot,.footer-bottom-dot{width:7px;height:7px;border-radius:50%;background:#20cbd8;box-shadow:0 0 0 4px rgba(32,203,216,.13)}
+.footer-column{padding-top:4px}
+.footer-column h3{margin:0 0 15px;font:800 11px Manrope;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.footer-column button{display:block;width:100%;margin:0;padding:8px 0;border:0;background:transparent;text-align:left;color:#b7b3bf;font-size:11px;transition:color .18s,transform .18s}
+.footer-column button:hover{color:#31d5df;transform:translateX(3px)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.13);color:#a7a3ae;font-size:9px}
+.footer-bottom-note{display:inline-flex;align-items:center;gap:9px}
+.footer-bottom button{border:0;background:transparent;color:#fff;font-size:10px;font-weight:800}
+.footer-bottom button:hover{color:#31d5df}
+@media(max-width:980px){.footer-main{grid-template-columns:1.4fr 1fr 1fr;gap:26px}.footer-intro{grid-column:1/-1}.footer-intro h2{margin-top:16px}}
+@media(max-width:700px){
+  .landing-hero{background:#f22e86;border-radius:20px}
+  .landing-hero:before{background:#ff5861;opacity:.9}
+  .landing-hero:after{background:#20cbd8;opacity:.92}
+  .footer-inner{padding:38px 18px 18px}
+  .footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px;padding-bottom:28px}
+  .footer-intro{grid-column:1/-1}
+  .footer-column h3{margin-bottom:10px}
+  .footer-column button{font-size:10px;padding:7px 0}
+  .footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}
+  .footer-bottom button{padding:0}
+}
+@media(max-width:390px){.footer-main{grid-template-columns:1fr}.footer-intro{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.feature-tile,.footer-column button{transition:none!important}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
- <a class="brand" href="#" data-view="overview">MO<span>DO.</span></a>
+ <a class="brand" href="#" data-view="overview"><span class="modo-mark" aria-hidden="true"><svg viewBox="0 0 36 28" focusable="false"><path d="M4 23V10.5C4 7.2 7.8 5.7 10.2 7.9L18 15l7.8-7.1C28.2 5.7 32 7.2 32 10.5V23"></path><circle cx="32" cy="23" r="2"></circle></svg></span><span class="modo-wordmark">modo<span class="logo-dot">.</span></span></a>
  <div class="workspace-label">Your workspace</div>
  <nav class="nav" id="sideNav">
   <button class="active" data-view="overview"><span class="ico">⌂</span>Overview</button>
@@ -170,7 +324,7 @@ body{background:radial-gradient(ellipse at 2% 5%,#ffe4ee 0,transparent 25%),radi
 </aside>
 <main class="main">
  <header class="topbar">
-  <a class="mobile-brand" href="#" data-view="overview">MO<span>DO.</span></a>
+  <a class="mobile-brand" href="#" data-view="overview"><span class="modo-mark" aria-hidden="true"><svg viewBox="0 0 36 28" focusable="false"><path d="M4 23V10.5C4 7.2 7.8 5.7 10.2 7.9L18 15l7.8-7.1C28.2 5.7 32 7.2 32 10.5V23"></path><circle cx="32" cy="23" r="2"></circle></svg></span><span class="modo-wordmark">modo<span class="logo-dot">.</span></span></a>
   <nav class="desktop-nav" aria-label="Main navigation">
    <button class="active" data-view="overview">Overview</button>
    <button data-view="offers">Shop</button>
@@ -185,6 +339,46 @@ body{background:radial-gradient(ellipse at 2% 5%,#ffe4ee 0,transparent 25%),radi
  <section class="content" id="viewRoot" aria-live="polite"></section>
 </main>
 </div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-main">
+      <div class="footer-intro">
+        <a class="footer-brand" href="#" data-view="overview" aria-label="MODO home"><span class="modo-mark" aria-hidden="true"><svg viewBox="0 0 36 28" focusable="false"><path d="M4 23V10.5C4 7.2 7.8 5.7 10.2 7.9L18 15l7.8-7.1C28.2 5.7 32 7.2 32 10.5V23"></path><circle cx="32" cy="23" r="2"></circle></svg></span><span class="modo-wordmark">modo<span class="logo-dot">.</span></span></a>
+        <h2>Buy with a little more <span>confidence.</span></h2>
+        <p>Find better options, understand the cost, and keep the details that matter after checkout.</p>
+        <div class="footer-private"><span class="footer-private-dot"></span> Your workspace stays on this device</div>
+      </div>
+      <div class="footer-column">
+        <h3>Discover</h3>
+        <button type="button" data-view="offers">Find &amp; compare</button>
+        <button type="button" data-view="deals">Deal Hunter</button>
+        <button type="button" data-view="basket">Basket Optimizer</button>
+        <button type="button" data-view="memory">Personal Memory</button>
+      </div>
+      <div class="footer-column">
+        <h3>Stay in control</h3>
+        <button type="button" data-view="money">Money &amp; budget</button>
+        <button type="button" data-view="subscriptions">Subscriptions</button>
+        <button type="button" data-view="reminders">Shopping reminders</button>
+        <button type="button" data-view="groups">Group shopping</button>
+      </div>
+      <div class="footer-column">
+        <h3>After checkout</h3>
+        <button type="button" data-view="returns">Returns &amp; refunds</button>
+        <button type="button" data-view="passport">Product Passport</button>
+        <button type="button" data-view="negotiator">Negotiator</button>
+        <button type="button" data-view="overview" data-scroll="toolkit">Explore all tools</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MODO. Made for more thoughtful buying.</span>
+      <span class="footer-bottom-note"><span class="footer-bottom-dot"></span> Local-first · Your data, your choice</span>
+      <button type="button" data-view="overview" data-scroll="toolkit">Back to the good stuff ↑</button>
+    </div>
+  </div>
+</footer>
+
 <nav class="mobile-nav" id="mobileNav">
  <button class="active" data-view="overview"><span>⌂</span>Home</button><button data-view="offers"><span>⌕</span>Find</button><button data-view="basket"><span>▤</span>Basket</button><button data-view="money"><span>€</span>Money</button><button data-view="reminders"><span>◷</span>Plan</button><button data-view="overview" data-scroll="toolkit"><span>✦</span>Tools</button>
 
@@ -300,7 +494,7 @@ function overview(){
  const recent=[...db.returns.map(x=>({icon:'↩',title:'Return: '+x.item,sub:x.status+' · Return by '+(x.deadline||'not set')})),...db.reminders.filter(x=>!x.done).map(x=>({icon:'◷',title:x.title,sub:'Reminder · '+x.date})),...db.targets.map(x=>({icon:'↘',title:'Price target: '+x.product,sub:'Target '+money(x.target)}))].slice(0,4);
  return '<div class="landing page-shell">'+
  '<section class="landing-hero"><div class="hero-copy"><div class="hero-kicker"><span></span>YOUR PERSONAL SHOPPING COMPANION</div><h1>Make every purchase feel <em>smarter.</em></h1><p>From finding the right thing to keeping track of what comes after. Bring your shopping, spending and product details together with MODO.</p><form class="hero-search" id="heroSearchForm"><input id="heroSearchInput" placeholder="What are you looking for today?" autocomplete="off" aria-label="Describe what you are looking for"><button type="submit">Find it ↗</button></form><div class="hero-prompts"><button type="button" data-prompt="Headphones under €150">Headphones under €150</button><button type="button" data-prompt="Coffee machine">Coffee machine</button><button type="button" data-prompt="Refurbished laptop">Refurbished laptop</button></div><div class="hero-actions"><button class="btn btn-dark" data-view="offers">Explore shopping ↗</button><button class="btn btn-white" data-view="money">See your money</button></div><div class="hero-note">A clearer way to compare. A calmer way to stay in control.</div></div>'+
- '<div class="hero-visual"><div class="hero-orbit"></div><div class="hero-device"><div class="device-top">MO<span>DO.</span><small>✧</small></div><div class="device-greeting">Good finds.<br>Thoughtful choices.</div><div class="device-search">⌕　What are you looking for?</div><div class="device-feature"><small>YOUR SHOPPING OVERVIEW</small><b>Everything in one place.</b><span>Offers · budgets · ownership · aftercare</span></div><div class="device-list"><div class="device-line"><i>⌕</i> Compare your options <b>↗</b></div><div class="device-line"><i>€</i> Check your budget <b>↗</b></div><div class="device-line"><i>↩</i> Track what comes next <b>↗</b></div></div></div><div class="float-note one">A little more clarity<b>Before you buy</b></div><div class="float-note two">Your choices, together<b>All in your MODO space</b></div></div></section>'+
+ '<div class="hero-visual"><div class="hero-orbit"></div><div class="hero-device"><div class="device-top"><span class="device-wordmark">modo<span class="logo-dot">.</span></span><small>✧</small></div><div class="device-greeting">Good finds.<br>Thoughtful choices.</div><div class="device-search">⌕　What are you looking for?</div><div class="device-feature"><small>YOUR SHOPPING OVERVIEW</small><b>Everything in one place.</b><span>Offers · budgets · ownership · aftercare</span></div><div class="device-list"><div class="device-line"><i>⌕</i> Compare your options <b>↗</b></div><div class="device-line"><i>€</i> Check your budget <b>↗</b></div><div class="device-line"><i>↩</i> Track what comes next <b>↗</b></div></div></div><div class="float-note one">A little more clarity<b>Before you buy</b></div><div class="float-note two">Your choices, together<b>All in your MODO space</b></div></div></section>'+
  '<div class="brand-strip"><div class="brand-value"><span class="symbol">⌕</span><div><b>Find with intention</b><small>Compare details that matter</small></div></div><div class="brand-value"><span class="symbol">€</span><div><b>Stay in control</b><small>Understand your spending</small></div></div><div class="brand-value"><span class="symbol">↩</span><div><b>Think beyond checkout</b><small>Keep ownership details close</small></div></div></div>'+attentionHTML() +
  '<section class="showcase-section" id="toolkit"><div class="showcase-heading"><div><div class="eyebrow">ONE SPACE. YOUR WHOLE SHOPPING JOURNEY.</div><h2>Everything that makes buying better.</h2></div><p>Explore the MODO toolkit. Each section opens a working workspace for the things you want to manage.</p></div><div class="tool-grid">'+items.map(x=>'<button class="feature-tile" data-view="'+x[3]+'"><span class="feature-icon">'+x[0]+'</span><span class="tile-arrow">↗</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></button>').join('')+'</div></section>'+
  '<section class="story-band"><article class="story-card"><div class="eyebrow" style="color:#f4b7d4">BEFORE YOU BUY</div><h3>Look beyond the price tag.</h3><p>Bring offers together. Consider delivery, condition and return details. Make the comparison that works for you.</p><button class="btn btn-white" data-view="offers">Compare options ↗</button><div class="story-mark">01</div></article><article class="story-card light"><div class="eyebrow">AFTER YOU BUY</div><h3>Keep the useful details.</h3><p>Track returns, subscriptions, warranties and product information without searching through old messages.</p><button class="btn btn-dark" data-view="passport">Explore ownership ↗</button><div class="story-mark">02</div></article></section>'+
