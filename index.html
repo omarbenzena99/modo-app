@@ -1182,6 +1182,85 @@ html.motion-ready #viewRoot .simple-story:not(.is-visible),html.motion-ready #vi
 html[data-theme="dark"] .simple-more-tools summary{color:#B9ABFF}
 html[data-theme="dark"] .simple-more-tools button{color:var(--ink)}
 
+
+/* MODO polish pass · retailer identities and quick search */
+.simple-hero{background:radial-gradient(circle at 8% 12%,#FFFFFFB8 0 7%,transparent 31%),linear-gradient(112deg,#E7DEFF 0%,#D8F2EA 49%,#FFE1D7 100%)}
+.simple-hero-copy{isolation:isolate}
+.simple-hero-copy:before{content:"";position:absolute;z-index:-1;width:310px;height:310px;left:-180px;top:-150px;border:1px solid #FFFFFF8A;border-radius:50%;box-shadow:0 0 0 28px #FFFFFF20,0 0 0 58px #FFFFFF12;pointer-events:none}
+.home-search-wrap{position:relative;width:min(100%,520px);margin-top:24px;z-index:10}
+.home-search-wrap .home-product-search{width:100%;margin-top:0;transition:border-color .2s,box-shadow .2s,transform .2s}
+.home-product-search:focus-within{border-color:#9B87F1;box-shadow:0 12px 32px #5841A51F,0 0 0 3px #8C77E51C;transform:translateY(-1px)}
+.home-product-search button{background:linear-gradient(115deg,#6750D9,#7D65E9 58%,#2AAE9F);transition:transform .2s,filter .2s}
+.home-product-search button:hover{background:linear-gradient(115deg,#5941CB,#6D54DF 58%,#219D90);transform:translateY(-1px);filter:saturate(1.12)}
+.home-search-suggestions{position:absolute;top:calc(100% + 8px);left:0;right:0;padding:12px;background:#fff;border:1px solid #E8E1F7;border-radius:17px;box-shadow:0 18px 42px #37265B24;z-index:20}
+.home-search-suggestions[hidden]{display:none}
+.home-suggestion-title{padding:2px 6px 8px;color:#81769B;font-size:8px;font-weight:900;letter-spacing:.13em}
+.home-suggestion-list{display:grid;gap:3px}
+.home-suggestion-list button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:10px;background:transparent;padding:9px 8px;color:#302747;text-align:left;font-size:10px;font-weight:750;transition:background .16s,transform .16s}
+.home-suggestion-list button:hover,.home-suggestion-list button:focus-visible{background:#F1EDFF;transform:translateX(2px);outline:none}
+.home-suggestion-list button>b{margin-left:auto;color:#7862D9;font-size:13px}
+.home-suggestion-icon{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:8px;background:#EEE9FF;color:#6D55D9;font-size:13px}
+.home-suggestion-list button:nth-child(2) .home-suggestion-icon{background:#E3F7EF;color:#20886F}
+.home-suggestion-list button:nth-child(3) .home-suggestion-icon{background:#FFF0E6;color:#C96B38}
+.home-suggestion-list button:nth-child(4) .home-suggestion-icon{background:#E7F0FF;color:#4779C4}
+.home-suggestion-list button:nth-child(5) .home-suggestion-icon{background:#FFF5D9;color:#A87918}
+.hero-quick-links{gap:8px;margin-top:13px}
+.hero-quick-links button{border:1px solid transparent;padding:8px 11px;background:#FFFFFFC7;box-shadow:0 3px 12px #50416F0A;transition:transform .18s,box-shadow .18s,background .18s}
+.hero-quick-links button:nth-child(1){background:#F0EAFE;color:#6248C4}
+.hero-quick-links button:nth-child(2){background:#E1F4ED;color:#237D67}
+.hero-quick-links button:nth-child(3){background:#FFECE2;color:#A95E38}
+.hero-quick-links button:nth-child(4){background:#FFF3D7;color:#936C20}
+.hero-quick-links button:hover{transform:translateY(-2px);background:#fff;box-shadow:0 7px 18px #50416F15}
+.simple-primary{background:linear-gradient(110deg,#5E48CF,#7862E4 70%,#2BAA9C);transition:transform .18s,box-shadow .18s,filter .18s}
+.simple-primary:hover{background:linear-gradient(110deg,#503AC0,#6B55D7 70%,#219A8D);transform:translateY(-2px);box-shadow:0 8px 20px #6552C533}
+.simple-secondary{transition:color .18s,border-color .18s}
+.simple-secondary:hover{color:#6C53D9;border-color:#6C53D9}
+.simple-eyebrow>span{background:linear-gradient(135deg,#7659E8,#25BEB0)}
+.simple-story-shop .simple-media-sticker{background:#EEE8FF;color:#5B43B8}
+.simple-story-money .simple-media-sticker{background:#DDF5EA;color:#18785F}
+.simple-story-owned .simple-media-sticker{background:#FFE8DB;color:#A95831}
+.simple-story-money .simple-eyebrow>span{background:#25B58E}
+.simple-story-owned .simple-eyebrow>span{background:#EE986A}
+.simple-story-copy h2 em{color:#7056DD}
+.simple-story-money .simple-feature-links button span{color:#239B80}
+.simple-story-owned .simple-feature-links button span{color:#D17B4D}
+.simple-feature-links button{transition:color .18s,border-color .18s,padding .18s}
+.simple-feature-links button:hover{color:#6D55D9;border-color:#B8A9F2;padding-left:4px}
+.simple-story-money .simple-feature-links button:hover{color:#17866D;border-color:#A9DDCB}
+.simple-story-owned .simple-feature-links button:hover{color:#B45F37;border-color:#EDC2AA}
+.simple-retailers .retailer-word{opacity:1;transition:transform .2s,filter .2s}
+.simple-retailers .retailer-word:hover{filter:saturate(1.2);transform:translateY(-3px) scale(1.035)}
+.simple-retailers .retailer-track{animation-duration:48s}
+.simple-retailers .retailer-marquee-window:hover .retailer-track,.simple-retailers .retailer-marquee-window:focus-within .retailer-track{animation-play-state:paused}
+.retailer-amazon{position:relative;padding-bottom:7px;color:#111111!important}
+.retailer-amazon:after{content:"";position:absolute;left:27%;bottom:3px;width:47%;height:7px;border-bottom:3px solid #FF9900;border-radius:0 0 75% 75%;transform:rotate(2deg)}
+.retailer-otto{color:#E30613!important}
+.retailer-zalando{color:#FF6900!important}
+.retailer-mediamarkt{color:#E30613!important}
+.retailer-saturn{color:#54278F!important}
+.retailer-ikea{height:31px;min-width:66px;padding:0 13px;border-radius:50%;background:#0051BA;color:#FFDA1A!important;letter-spacing:1.2px!important}
+.retailer-aboutyou{color:#151515!important;letter-spacing:-.7px!important}
+.retailer-adidas{color:#111!important}
+.retailer-ebay{opacity:1}
+.retailer-ebay i:nth-child(1){color:#E53238}.retailer-ebay i:nth-child(2){color:#0064D2}.retailer-ebay i:nth-child(3){color:#F5AF02}.retailer-ebay i:nth-child(4){color:#86B817}
+.simple-support-line>button{background:linear-gradient(110deg,#6249D4,#7862E5 70%,#25A994);transition:transform .18s,box-shadow .18s}
+.simple-support-line>button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #6552C533}
+.social-share button{transition:transform .18s,background .18s,color .18s,border-color .18s}
+.social-share button:nth-of-type(1):hover{background:#1877F2;border-color:#1877F2}
+.social-share button:nth-of-type(2):hover{background:#111;border-color:#111}
+.social-share button:nth-of-type(3):hover{background:#25D366;border-color:#25D366}
+.social-share button:nth-of-type(4):hover{background:linear-gradient(35deg,#F9CE34,#EE2A7B 55%,#6228D7);border-color:#EE2A7B}
+html[data-theme="dark"] .home-search-suggestions{background:#211F31;border-color:#463D63}
+html[data-theme="dark"] .home-suggestion-title{color:#BDB1E7}
+html[data-theme="dark"] .home-suggestion-list button{color:#F1ECFF}
+html[data-theme="dark"] .home-suggestion-list button:hover,html[data-theme="dark"] .home-suggestion-list button:focus-visible{background:#343049}
+html[data-theme="dark"] .home-suggestion-icon{background:#393151;color:#C3B5FF}
+html[data-theme="dark"] .retailer-amazon,html[data-theme="dark"] .retailer-aboutyou,html[data-theme="dark"] .retailer-adidas{color:#F7F4FF!important}
+html[data-theme="dark"] .retailer-ikea{background:#0051BA;color:#FFDA1A!important}
+html[data-theme="dark"] .simple-hero{background:radial-gradient(circle at 8% 12%,#FFFFFF17 0 7%,transparent 31%),linear-gradient(112deg,#31294E 0%,#203D39 49%,#493239 100%)}
+@media(max-width:700px){.home-search-wrap{width:100%}.home-search-suggestions{border-radius:14px}.hero-quick-links{gap:6px}.hero-quick-links button{padding:7px 9px}.simple-hero-copy:before{width:230px;height:230px;left:-150px;top:-110px}}
+@media(prefers-reduced-motion:reduce){.home-product-search,.home-product-search button,.home-suggestion-list button,.hero-quick-links button,.simple-primary,.simple-secondary,.simple-feature-links button,.simple-support-line>button,.simple-retailers .retailer-word{transition:none!important}.simple-retailers .retailer-track{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1472,6 +1551,20 @@ function launchHeroSearch(value){
  navTo('discover');
  requestAnimationFrame(()=>{const el=$('#discoverQuery');if(el){el.value=q;el.focus()}const results=$('#discoverResults');if(results)results.innerHTML=discoveryResults(q)});
 }
+// MODO polish pass · retailer identities and quick search
+const popularHomeSearches=['Wireless headphones','Robot vacuum','Coffee machine','Running shoes','Laptop'];
+function updateHomeSearchSuggestions(show=true){
+ const input=$('#heroSearchInput'),panel=$('#homeSearchSuggestions');if(!input||!panel)return;
+ const q=input.value.trim();
+ const items=q?[q,q+' deals','Best '+q]:popularHomeSearches;
+ panel.innerHTML='<div class="home-suggestion-title">'+(q?'QUICK SEARCH':'POPULAR SEARCHES')+'</div><div class="home-suggestion-list">'+items.slice(0,5).map((term,i)=>'<button type="button" role="option" data-prompt="'+esc(term)+'"><span class="home-suggestion-icon">'+(['⌕','↗','✦','⌂','◇'][i]||'⌕')+'</span><span>'+esc(term)+'</span><b>↗</b></button>').join('')+'</div>';
+ panel.hidden=!show;input.setAttribute('aria-expanded',String(show));
+}
+document.addEventListener('focusin',e=>{if(e.target&&e.target.id==='heroSearchInput')updateHomeSearchSuggestions(true)});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='heroSearchInput')updateHomeSearchSuggestions(true)});
+document.addEventListener('click',e=>{if(!e.target.closest('.home-search-wrap')){const panel=$('#homeSearchSuggestions'),input=$('#heroSearchInput');if(panel)panel.hidden=true;if(input)input.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const panel=$('#homeSearchSuggestions'),input=$('#heroSearchInput');if(panel)panel.hidden=true;if(input)input.setAttribute('aria-expanded','false')}});
+
 function overview(){
  const photos=[
   'https://images.pexels.com/photos/36712920/pexels-photo-36712920.jpeg?auto=compress&cs=tinysrgb&w=1800',
@@ -1497,7 +1590,7 @@ function overview(){
   '<button type="button" data-share="instagram" aria-label="Copy MODO link to share on Instagram" title="Instagram — copy link"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.8" r="1.2" fill="currentColor"/></svg></button>'+
   '</div>';
  const featureLink=(view,label)=>'<button type="button" data-view="'+view+'">'+label+' <span>↗</span></button>';
- const productSearch='<form class="home-product-search" id="heroSearchForm"><span aria-hidden="true">⌕</span><input id="heroSearchInput" placeholder="Search a product or paste a link" autocomplete="off" aria-label="Search a product or paste a link"><button type="submit">Search <span>→</span></button></form>';
+ const productSearch='<div class="home-search-wrap"><form class="home-product-search" id="heroSearchForm"><span aria-hidden="true">⌕</span><input id="heroSearchInput" placeholder="Search a product or paste a link" autocomplete="off" aria-label="Search a product or paste a link" aria-haspopup="listbox" aria-expanded="false" aria-controls="homeSearchSuggestions"><button type="submit">Search <span>→</span></button></form><div class="home-search-suggestions" id="homeSearchSuggestions" role="listbox" hidden></div></div>';
  const openReturns=db.returns.filter(x=>x.status==='Open').length;
  const activeTargets=db.targets.length;
  const monthlySubscriptions=db.subscriptions.filter(x=>x.status!=='Cancelled').reduce((n,x)=>n+monthlyCost(x.price,x.frequency),0);
@@ -1505,7 +1598,7 @@ function overview(){
  '<section class="simple-hero"><div class="simple-hero-copy"><div class="simple-eyebrow"><span></span> YOUR SHOPPING, IN ONE PLACE</div>'+
  '<h1><span>Good finds.</span><br><em>Better decisions.</em></h1><p>Discover products, compare your options and keep everything organised — before and after you buy.</p>'+
  productSearch+
- '<div class="hero-quick-links"><button data-prompt="Headphones">Headphones</button><button data-prompt="Coffee machine">Coffee machines</button><button data-prompt="Running shoes">Running shoes</button></div>'+
+ '<div class="hero-quick-links" aria-label="Popular product searches"><button data-prompt="Wireless headphones"><span aria-hidden="true">♫</span> Audio</button><button data-prompt="Coffee machine"><span aria-hidden="true">☕</span> Coffee</button><button data-prompt="Robot vacuum"><span aria-hidden="true">⌂</span> Home</button><button data-prompt="Running shoes"><span aria-hidden="true">✦</span> Style & fitness</button></div>'+
  '<div class="simple-hero-actions"><button class="simple-primary" data-view="discover">Explore products <span>→</span></button><button class="simple-secondary" data-view="offers">Compare offers</button></div></div>'+
  '<div class="simple-hero-media"><img src="'+photos[0]+'" alt="A shopper browsing products in a store" fetchpriority="high"><div class="hero-media-caption"><span>DISCOVER</span><b>Find what feels right.</b></div></div></section>'+
  '<section class="retailer-marquee-section simple-retailers"><div class="simple-section-head"><div><div class="simple-eyebrow">SHOP YOUR FAVOURITE STORES</div><h2>Explore the stores you know.</h2></div><span class="simple-head-note">MODO brings your shopping tools together.</span></div>'+
