@@ -8,6 +8,7 @@
 <title>MODO — Your shopping, in control</title>
 
 <style>
+
 :root{
  --ink:#111214;--ink-2:#4A4C52;--ink-3:#7B7D84;--muted:var(--ink-3);
  --line:#E6E4DE;--paper:#F7F6F2;--canvas:var(--paper);
@@ -493,6 +494,90 @@ body,.app{background:var(--canvas)}
 .btn-soft,.badge.warn,.lowest-label{background:var(--signal-soft);color:var(--ink-2)}
 .attention-panel,.calc,.welcome,.landing-hero,.page-head,.brand-value,.feature-tile,.story-card,.story-card.light{background:var(--surface)}
 .avatar,.feature-icon,.device-feature,.command-result .result-icon,.quick-action{background:var(--surface-subtle)}
+
+
+
+/* MODO colour pass — confident pink, ink and off-white, with restrained pastel accents */
+:root{
+ --ink:#0B051D;--ink-2:#38313D;--ink-3:#716B78;
+ --line:#EDE4E9;--paper:#F9F8F5;--canvas:var(--paper);
+ --surface:#FFFFFF;--surface-subtle:#F7F1F4;
+ --signal:#FFA8CD;--signal-soft:#FFE7F1;--amber:var(--signal);--amber-soft:var(--signal-soft);
+ --pink:#FFA8CD;--pink2:#FFE7F1;--lav:#EEE8FF;--mint:#E2F4EC;--blue:#E5EEFF;--peach:#FFF0E1;
+ --font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+body,.app{background:var(--canvas);color:var(--ink)}
+.topbar{background:rgba(249,248,245,.97);border-bottom-color:var(--line)}
+.mobile-brand span,.brand span{color:#E65B93}
+.desktop-nav button{color:var(--ink-2);border-radius:999px}
+.desktop-nav button:hover{background:#FCEAF2;color:var(--ink)}
+.desktop-nav button.active{background:var(--signal);color:var(--ink)}
+.top-actions button{border-color:var(--line)}
+.top-actions #quickAddBtn,.btn-dark,.mobile-nav .mobile-add{background:var(--ink);color:#fff;border-color:var(--ink)}
+.top-actions #quickAddBtn:hover,.btn-dark:hover{background:#292033;color:#fff}
+.top-actions .reminder-link i{background:var(--signal);color:var(--ink)}
+.top-actions .avatar{background:#FFE7F1;color:var(--ink)}
+.section-nav{background:var(--canvas);border-bottom-color:var(--line)}
+.section-nav-inner button.active{border-bottom-color:#E65B93;color:var(--ink)}
+.page-head .eyebrow.phase-label,.page-head .eyebrow.phase-spending,.compare-results-head .eyebrow{color:#A43D70}
+.page-head .eyebrow.phase-after{color:#287A54}
+.page-head .eyebrow.phase-overview{color:var(--ink-3)}
+.panel,.stat{border-color:var(--line);background:var(--surface)}
+.stat-value{color:var(--ink)}
+.btn-soft,.badge.warn,.lowest-label{background:var(--signal-soft);color:#4E1936}
+.btn-white{border-color:var(--line)}
+.field input,.field select,.field textarea{border-color:#E9DCE3}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#E65B93;box-shadow:0 0 0 3px #FFE7F1}
+.notice{background:#FFF3F8;border-color:#F4D8E5;color:#65515D}
+.badge{background:#FFE7F1;color:#6D2B4D}
+.badge.good{background:#E2F4EC;color:#246A49}
+.badge.warn{background:#FFE7F1;color:#7D3155}
+.badge.bad{background:#FCE7E5;color:#A33C36}
+.home-intro{
+ background:#FFE7F1;border:1px solid #F5C9DC;border-radius:22px;
+ padding:40px 32px 32px;margin:26px 0 0;
+}
+.home-intro .eyebrow,.home-section-heading .eyebrow{color:#A43D70}
+.home-intro h1{color:var(--ink)}
+.home-intro h1 span{color:#A43D70}
+.home-intro p{color:#625665}
+.home-search{border-color:#E8BBD0;background:#fff}
+.home-search>span{color:#C34F85}
+.home-search button{background:var(--ink);color:#fff}
+.home-section-heading h2{color:var(--ink)}
+.count-label{background:#FFC5DE;color:#54203B}
+.attention-panel{border-color:#F1D2E0}
+.attention-panel h3{background:#FFF3F8}
+.attention-symbol{background:#FFE1EE;color:#8E315F}
+.attention-row{border-bottom-color:#F0E3E9}
+.watch-target{background:#FFF0F6;border:1px solid #F6D7E5;border-radius:10px;padding:7px 9px}
+.watch-target span{color:#956078}
+.status-text.status-good{color:#287A54}
+.money-summary{background:#FFF7FA;border:1px solid #F2DFE8;border-radius:14px;padding:17px}
+.money-number{color:var(--ink)}
+.money-number.negative{color:var(--neg)}
+.recent-offers,.attention-list,.watch-list{border-top-color:var(--line)}
+.row-action,.text-action{color:#7F3156}
+.row-action:hover,.text-action:hover{color:var(--ink)}
+.home-footnote{border-top-color:var(--line)}
+.offer-rank-row:first-child{background:#FFF5F9;padding-left:12px;padding-right:12px;border-radius:12px}
+.offer-rank-index{color:#B16B8D}
+.lowest-label{background:#FFC5DE;color:#4E1936}
+.compare-results-head .filters .btn.active,.compare-results-head .filters .btn[aria-pressed="true"]{background:#FFE1EE;color:var(--ink);border-color:#F1B5D0}
+.attention-panel,.calc{background:#FFF7FA;border-color:#F2DDE7}
+.calc .big{color:var(--ink)}
+.quick-action,.command-result .result-icon,.feature-icon,.activity-icon{background:#FFE7F1;color:#7F3156}
+.quick-action{border-color:#F2D8E4}
+.quick-action:hover{border-color:#ECA7C7}
+.mobile-nav{background:rgba(249,248,245,.98);border-top-color:var(--line)}
+.mobile-nav button.active{color:#A43D70}
+.mobile-nav .mobile-add{background:var(--ink);color:#fff}
+@media(max-width:700px){
+ .home-intro{padding:27px 19px 22px;margin-top:18px;border-radius:18px}
+ .home-intro h1{letter-spacing:-1.6px}
+ .money-summary{grid-template-columns:1fr 1fr}
+ .watch-target{min-width:68px;padding:6px 7px}
+}
 
 </style>
 </head>
