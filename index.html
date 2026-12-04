@@ -139,6 +139,89 @@ body{background:radial-gradient(ellipse at 2% 5%,#ffe4ee 0,transparent 25%),radi
 .attention-panel{background:linear-gradient(120deg,#fff3d8,#ffe3ea 55%,#eee5ff);border:1px solid #fff;border-radius:17px;padding:16px 18px;margin:14px 0}.attention-panel h3{font:800 14px Manrope;margin:0 0 9px}.attention-item{display:flex;gap:9px;align-items:center;padding:7px 0;border-top:1px solid #ffffffaa;font-size:10px}.attention-item b{font-weight:800}.attention-item small{margin-left:auto;color:#7b707d;font-size:9px;white-space:nowrap}
 @media(max-width:700px){.top-actions #globalSearchBtn{min-width:0;font-size:0;width:36px;height:36px;padding:0;text-align:center}.top-actions #globalSearchBtn:before{content:'⌕';font-size:19px}.top-actions #globalSearchBtn kbd{display:none}.top-actions #quickAddBtn{font-size:0;width:36px;height:36px;padding:0}.top-actions #quickAddBtn:before{content:'+';font-size:19px}.hero-search{display:grid;grid-template-columns:1fr auto}.hero-search input{padding:12px 11px}.hero-search button{padding:0 12px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.command-backdrop,.quick-backdrop{padding:7vh 10px 15px}.command-box,.quick-box{border-radius:16px}.command-results{max-height:62vh}.quick-box{padding:17px}.quick-action{padding:12px}.quick-action b{font-size:9px}}
 @media(max-width:380px){.hero-prompts button{font-size:8px}.quick-grid{grid-template-columns:1fr 1fr}}
+
+/* MODO layout refinement — Lovable's page structure, MODO's visual identity */
+:root{--modo-layout-radius:16px}
+.topbar{
+  height:68px;
+  padding:0 clamp(18px,4vw,56px);
+  gap:20px;
+  background:rgba(255,253,251,.94);
+  border-bottom:1px solid #e9e5e8;
+  box-shadow:0 4px 18px rgba(37,28,47,.035);
+}
+.desktop-nav{justify-content:flex-start;gap:3px}
+.desktop-nav button{padding:9px 12px;border-radius:9px;font-size:11px}
+.desktop-nav button.active{background:#f7e1eb;color:#28212a}
+.desktop-nav button[data-scroll]{border:1px solid #eee6ed}
+.top-actions{gap:7px}
+.content{width:100%;max-width:1320px;padding:0 clamp(18px,3vw,34px)}
+.page-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:24px;
+  margin:34px 0 25px;
+  padding:0 0 2px;
+  min-height:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+.page-head:after{display:none}
+.page-head-copy{position:relative;z-index:1;min-width:0}
+.page-head .eyebrow.phase-label{
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  padding:5px 9px;
+  border-radius:6px;
+  font-size:9px;
+  line-height:1;
+  letter-spacing:.09em;
+  font-weight:800;
+  margin:0 0 5px;
+  background:#f7e5ee;
+  color:#95516f;
+}
+.page-head .eyebrow.phase-spending{background:#fce8df;color:#a45a43}
+.page-head .eyebrow.phase-after{background:#e5f2ea;color:#387456}
+.page-head .eyebrow.phase-overview{background:#eceaff;color:#6257a7}
+.page-head h1{
+  font:800 clamp(30px,3vw,39px)/1.08 Manrope,sans-serif;
+  letter-spacing:-1.7px;
+  margin:7px 0 8px;
+  color:#17171b;
+}
+.page-head p{max-width:690px;color:#777782;font-size:12px;line-height:1.65}
+.page-head .head-actions{position:relative;z-index:1;align-self:flex-end}
+.panel,.stat{border-radius:var(--modo-layout-radius);box-shadow:0 7px 24px rgba(37,28,47,.045)}
+.panel{padding:22px;background:#fff}
+.stat{padding:19px;background:#fff}
+.list-row{border-radius:12px}
+.notice{border-radius:12px}
+.grid.columns{grid-template-columns:minmax(290px,.78fr) minmax(0,1.42fr);gap:18px;align-items:start}
+.form-grid{gap:12px}
+.field input,.field select,.field textarea{border-radius:10px}
+.btn{border-radius:10px}
+.btn-white{border:1px solid #e9e5e8}
+@media(min-width:701px){
+ .topbar{max-width:1440px;margin:0 auto}
+}
+@media(max-width:900px){
+ .grid.columns{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+ .topbar{height:63px;padding:0 16px}
+ .content{padding:0 15px}
+ .page-head{display:block;margin:23px 0 19px;padding:0}
+ .page-head h1{font-size:30px;letter-spacing:-1.2px}
+ .page-head p{font-size:11px}
+ .page-head .head-actions{margin-top:13px}
+ .panel{padding:17px}
+}
+
 </style>
 </head>
 <body>
@@ -226,7 +309,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function loadData(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');return {...structuredClone(defaults),...x,profile:{...defaults.profile,...(x.profile||{})},money:{...defaults.money,...(x.money||{})}}}catch(e){return structuredClone(defaults)}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){toast('Could not save. Browser storage may be full.');return false}}
 function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600)}
-function pageHead(kicker,title,desc,action=''){return '<div class="page-head"><div><div class="eyebrow">'+kicker+'</div><h1>'+title+'</h1><p>'+desc+'</p></div><div class="head-actions">'+action+'</div></div>'}
+function pageHead(kicker,title,desc,action=''){
+ const phase=/MONEY/.test(kicker)?'Spending':/AFTER PURCHASE|OWNERSHIP/.test(kicker)?'After Purchase':/PLANNING/.test(kicker)?'Overview':'Before Purchase';
+ const tone=phase==='Spending'?'spending':phase==='After Purchase'?'after':phase==='Overview'?'overview':'before';
+ return '<div class="page-head"><div class="page-head-copy"><div class="eyebrow phase-label phase-'+tone+'">'+phase+'</div><h1>'+title+'</h1><p>'+desc+'</p></div><div class="head-actions">'+action+'</div></div>';
+}
 function panel(title,sub,body,extra=''){return '<section class="panel '+extra+'"><div class="panel-head"><div><h2>'+title+'</h2>'+(sub?'<div class="panel-sub">'+sub+'</div>':'')+'</div></div>'+body+'</section>'}
 function field(label,name,placeholder='',type='text',value='',opts={}){const required=opts.required?'required':'';const min=opts.min!==undefined?'min="'+opts.min+'"':'';const step=opts.step!==undefined?'step="'+opts.step+'"':'';const max=opts.max!==undefined?'max="'+opts.max+'"':'';if(type==='textarea')return '<div class="field '+(opts.full?'full':'')+'"><label for="'+name+'">'+label+'</label><textarea id="'+name+'" name="'+name+'" placeholder="'+esc(placeholder)+'" '+required+'>'+esc(value)+'</textarea></div>';return '<div class="field '+(opts.full?'full':'')+'"><label for="'+name+'">'+label+'</label><input id="'+name+'" name="'+name+'" type="'+type+'" placeholder="'+esc(placeholder)+'" value="'+esc(value)+'" '+required+' '+min+' '+step+' '+max+'></div>'}
 function selectField(label,name,options,value=''){return '<div class="field"><label for="'+name+'">'+label+'</label><select id="'+name+'" name="'+name+'">'+options.map(o=>'<option value="'+esc(o[0])+'" '+(o[0]===value?'selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></div>'}
