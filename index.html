@@ -62,6 +62,67 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 
 @media(min-width:701px){.more-sheet{position:fixed;left:auto;right:17%;top:68px;bottom:auto;width:270px;grid-template-columns:1fr;padding:12px;background:#fffdfc;border:1px solid #eae5ea;border-radius:17px;box-shadow:0 20px 55px #25192d1f}.more-sheet button{padding:12px 14px}.more-sheet button:hover{background:#f8e8f0}}
+
+/* MODO vivid commerce-fintech polish */
+:root{--modo-berry:#e83e91;--modo-blue:#315efb;--modo-violet:#7954e8;--modo-coral:#ff795e;--modo-lime:#e4fa76}
+body{background:radial-gradient(ellipse at 2% 5%,#ffe4ee 0,transparent 25%),radial-gradient(ellipse at 95% 11%,#e0e8ff 0,transparent 27%),radial-gradient(ellipse at 48% 95%,#fff0cf 0,transparent 29%),linear-gradient(135deg,#fffdfa 0%,#f8f6fb 54%,#fff9f5 100%);background-attachment:fixed}
+.more-sheet,#moreSheet{display:none!important}
+#toolkit{scroll-margin-top:110px}
+.topbar{box-shadow:0 6px 25px #2c1a3508}
+.desktop-nav button[data-scroll],.mobile-nav button[data-scroll]{background:linear-gradient(120deg,#f9dfec,#e8e5ff);color:#40304d}
+.desktop-nav button[data-scroll]:hover,.mobile-nav button[data-scroll]:hover{background:linear-gradient(120deg,#f2c5dc,#d6d0ff)}
+.landing-hero{background:radial-gradient(circle at 73% 16%,#ffea78 0,transparent 17%),radial-gradient(circle at 88% 84%,#ff8cb9 0,transparent 31%),radial-gradient(circle at 3% 95%,#8fe7ef 0,transparent 29%),linear-gradient(115deg,#465cf2 0%,#7652e8 43%,#c84ed0 74%,#f36f9d 100%);box-shadow:0 28px 80px #7752cf38;border:1px solid #fff9}
+.landing-hero:before{width:720px;height:720px;right:-110px;top:-320px;background:radial-gradient(circle,#fff6 0%,#ffffff18 50%,transparent 71%)}
+.landing-hero:after{width:500px;height:500px;left:auto;right:28%;bottom:-400px;background:#ffe57b44}
+.hero-kicker{color:#fff}.hero-kicker span{background:#ffed78;box-shadow:0 0 0 6px #ffffff32}
+.hero-copy h1{color:#fff;text-shadow:0 3px 22px #1f1b6b22}.hero-copy h1 em{color:#ffef83;text-shadow:0 2px 12px #29206a44}
+.hero-copy p{color:#f8f5ff}.hero-note{color:#f7ecff}
+.hero-actions .btn-white{background:#fff;border-color:#fff;color:#2b2040}
+.hero-actions .btn-dark{background:#15121f;color:#fff}
+.hero-orbit{border-color:#ffffffa8;box-shadow:0 0 0 35px #ffffff1c,0 0 0 75px #ffffff12}
+.hero-device{box-shadow:22px 34px 70px #21143b63}
+.float-note{box-shadow:0 16px 42px #24134238;border-color:#fff}
+.brand-strip{gap:12px}
+.brand-value{border:1px solid #fff;border-radius:17px;background:linear-gradient(125deg,#fff4fa,#f2efff);box-shadow:0 10px 24px #26152f0a}
+.brand-value:nth-child(2){background:linear-gradient(125deg,#effbff,#e6efff)}
+.brand-value:nth-child(3){background:linear-gradient(125deg,#fff8df,#ffefea)}
+.brand-value .symbol{background:linear-gradient(135deg,#ffabd0,#b4b4ff);color:#27203f}
+.brand-value:nth-child(2) .symbol{background:linear-gradient(135deg,#95ddf1,#a8b8ff)}
+.brand-value:nth-child(3) .symbol{background:linear-gradient(135deg,#ffd36f,#ff9e9b)}
+.showcase-heading h2{color:#17131e}
+.feature-tile{border-color:#ffffff;background:linear-gradient(145deg,#fff,#fbf8fc);box-shadow:0 10px 28px #2818320a}
+.feature-tile:nth-child(6n+1){background:linear-gradient(145deg,#fff0f7,#ffd3e7)}
+.feature-tile:nth-child(6n+2){background:linear-gradient(145deg,#fff5df,#ffe0ad)}
+.feature-tile:nth-child(6n+3){background:linear-gradient(145deg,#f0edff,#d6c9ff)}
+.feature-tile:nth-child(6n+4){background:linear-gradient(145deg,#eafaff,#c6eff6)}
+.feature-tile:nth-child(6n+5){background:linear-gradient(145deg,#effbf0,#ccefd2)}
+.feature-tile:nth-child(6n){background:linear-gradient(145deg,#fff0e9,#ffd1c2)}
+.feature-tile:nth-child(6n+1) .feature-icon{background:linear-gradient(135deg,#ffaad0,#f36eaa);color:#fff}
+.feature-tile:nth-child(6n+2) .feature-icon{background:linear-gradient(135deg,#ffc967,#ff956e);color:#fff}
+.feature-tile:nth-child(6n+3) .feature-icon{background:linear-gradient(135deg,#ad9aff,#7b68e8);color:#fff}
+.feature-tile:nth-child(6n+4) .feature-icon{background:linear-gradient(135deg,#79d9ee,#548cf1);color:#fff}
+.feature-tile:nth-child(6n+5) .feature-icon{background:linear-gradient(135deg,#8cdb9e,#48b987);color:#fff}
+.feature-tile:nth-child(6n) .feature-icon{background:linear-gradient(135deg,#ffae8b,#f47768);color:#fff}
+.feature-tile:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 24px 54px #3820421e;border-color:#fff}
+.feature-tile:before{background:radial-gradient(350px circle at var(--cx,50%) var(--cy,50%),#ffffffb5,transparent 65%)}
+.story-card{background:radial-gradient(circle at 80% 10%,#a56aff 0,transparent 34%),linear-gradient(125deg,#211843,#40307c 55%,#a93d92)}
+.story-card.light{background:radial-gradient(circle at 88% 12%,#ffde72 0,transparent 27%),linear-gradient(120deg,#bfeef1,#a9b5ff 54%,#ffd1e7);color:#151423}
+.story-card.light p{color:#37394f}
+.story-card .btn-white{background:#fff;color:#211843}
+.overview-bottom .stat:nth-child(4n+1){background:linear-gradient(145deg,#fff,#ffe7f1)}
+.overview-bottom .stat:nth-child(4n+2){background:linear-gradient(145deg,#fff,#fff0d6)}
+.overview-bottom .stat:nth-child(4n+3){background:linear-gradient(145deg,#fff,#e9e5ff)}
+.overview-bottom .stat:nth-child(4n){background:linear-gradient(145deg,#fff,#e3f7f2)}
+.page-head{background:radial-gradient(circle at 94% 10%,#ffe77b 0,transparent 20%),linear-gradient(110deg,#c8cfff 0%,#e7c7f1 48%,#ffc1d9 100%);box-shadow:0 15px 40px #7752cf13}
+.page-head:after{background:#fff8;box-shadow:0 0 0 28px #ffffff28,0 0 0 58px #ffffff17}
+.panel{box-shadow:0 14px 36px #30203b0a}
+.btn-dark{background:linear-gradient(115deg,#191522,#3b2b60)}
+.btn-dark:hover{background:linear-gradient(115deg,#40306b,#d3458f)}
+.btn-soft{background:linear-gradient(115deg,#ffd8e9,#dfd8ff)}
+.badge.good{background:#daf7e6;color:#14663f}
+.badge.warn{background:#fff0c8;color:#81510a}
+@media(min-width:701px){.more-sheet,#moreSheet{display:none!important}}
+@media(max-width:700px){.landing-hero{background:radial-gradient(circle at 78% 12%,#ffed7c 0,transparent 17%),radial-gradient(circle at 12% 90%,#8fe7ef 0,transparent 28%),linear-gradient(135deg,#5368f4 0%,#8753e8 48%,#e45fa6 100%)}.brand-value{border-radius:14px}.feature-tile{min-height:188px}}
 </style>
 </head>
 <body>
@@ -100,7 +161,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
    <button data-view="deals">Deals</button>
    <button data-view="money">Money</button>
    <button data-view="returns">Aftercare</button>
-   <button type="button" class="nav-tools" id="desktopMoreNavButton">More⌄</button>
+   <button data-view="overview" data-scroll="toolkit">All tools</button>
   </nav>
   <div class="top-actions"><button id="backupBtn">↧ Backup</button><button id="importBtn">Import</button><div class="avatar" id="avatar">M</div></div>
   <input type="file" id="importFile" accept="application/json" hidden>
@@ -109,15 +170,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 </main>
 </div>
 <nav class="mobile-nav" id="mobileNav">
- <button class="active" data-view="overview"><span>⌂</span>Home</button><button data-view="offers"><span>⌕</span>Find</button><button data-view="basket"><span>▤</span>Basket</button><button data-view="money"><span>€</span>Money</button><button data-view="reminders"><span>◷</span>Plan</button><button type="button" id="moreNavButton"><span>•••</span>More</button>
+ <button class="active" data-view="overview"><span>⌂</span>Home</button><button data-view="offers"><span>⌕</span>Find</button><button data-view="basket"><span>▤</span>Basket</button><button data-view="money"><span>€</span>Money</button><button data-view="reminders"><span>◷</span>Plan</button><button data-view="overview" data-scroll="toolkit"><span>✦</span>Tools</button>
 </nav>
-<div class="more-sheet" id="moreSheet" aria-label="More MODO features">
- <button data-view="deals">↘　Deal Hunter</button><button data-view="memory">♡　Personal Memory</button>
- <button data-view="basket">▤　Basket Optimizer</button><button data-view="reminders">◷　Predictive Shopping</button>
- <button data-view="returns">↩　Returns & refunds</button><button data-view="subscriptions">⟳　Subscriptions</button>
- <button data-view="passport">▣　Product Passport</button><button data-view="negotiator">✳　Negotiator</button>
- <button data-view="groups">♧　Group Shopping</button>
-</div>
+
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-bg" id="confirmBg"><div class="modal"><h2 id="confirmTitle">Confirm action</h2><p id="confirmText"></p><div class="modal-actions"><button class="btn btn-white" id="confirmNo">Cancel</button><button class="btn btn-dark" id="confirmYes">Confirm</button></div></div></div>
 <script>
@@ -144,8 +199,8 @@ function field(label,name,placeholder='',type='text',value='',opts={}){const req
 function selectField(label,name,options,value=''){return '<div class="field"><label for="'+name+'">'+label+'</label><select id="'+name+'" name="'+name+'">'+options.map(o=>'<option value="'+esc(o[0])+'" '+(o[0]===value?'selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></div>'}
 function submitButton(label='Save'){return '<div class="form-actions"><button class="btn btn-dark" type="submit">'+label+' ↗</button></div>'}
 function empty(title,desc){return '<div class="empty"><strong>'+title+'</strong>'+desc+'</div>'}
-function navTo(v){view=v;$('#moreSheet')?.classList.remove('show');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('#desktopMoreNavButton')?.classList.toggle('active',['memory','basket','subscriptions','passport','reminders','negotiator','groups'].includes(view));$('#moreNavButton')?.classList.toggle('active',['deals','memory','returns','subscriptions','passport','negotiator','groups'].includes(view));const label=({overview:'Overview',offers:'Find & compare',deals:'Deal Hunter',memory:'Personal Memory',basket:'Basket Optimizer',money:'Financial Intelligence',returns:'Returns & refunds',subscriptions:'Subscriptions',passport:'Product Passport',reminders:'Predictive Shopping',negotiator:'Negotiator',groups:'Group Shopping'})[view]||'Overview';if($('#crumb'))$('#crumb').textContent=label;render();window.scrollTo({top:0,behavior:'smooth'})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){e.preventDefault();navTo(b.dataset.view);}});
+function navTo(v){view=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));const label=({overview:'Overview',offers:'Find & compare',deals:'Deal Hunter',memory:'Personal Memory',basket:'Basket Optimizer',money:'Financial Intelligence',returns:'Returns & refunds',subscriptions:'Subscriptions',passport:'Product Passport',reminders:'Predictive Shopping',negotiator:'Negotiator',groups:'Group Shopping'})[view]||'Overview';if($('#crumb'))$('#crumb').textContent=label;render();window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){e.preventDefault();navTo(b.dataset.view);if(b.dataset.scroll){requestAnimationFrame(()=>document.getElementById(b.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'}));}}});
 function daysUntil(date){if(!date)return null;return Math.ceil((new Date(date+'T23:59:59')-new Date())/86400000)}
 function removeButton(kind,id){return '<button class="btn btn-white btn-small" data-action="remove" data-kind="'+kind+'" data-id="'+esc(id)+'">Remove</button>'}
 function overview(){
@@ -171,7 +226,7 @@ function overview(){
  '<section class="landing-hero"><div class="hero-copy"><div class="hero-kicker"><span></span>YOUR PERSONAL SHOPPING COMPANION</div><h1>Make every purchase feel <em>smarter.</em></h1><p>From finding the right thing to keeping track of what comes after. Bring your shopping, spending and product details together with MODO.</p><div class="hero-actions"><button class="btn btn-dark" data-view="offers">Explore shopping ↗</button><button class="btn btn-white" data-view="money">See your money</button></div><div class="hero-note">A clearer way to compare. A calmer way to stay in control.</div></div>'+
  '<div class="hero-visual"><div class="hero-orbit"></div><div class="hero-device"><div class="device-top">MO<span>DO.</span><small>✧</small></div><div class="device-greeting">Good finds.<br>Thoughtful choices.</div><div class="device-search">⌕　What are you looking for?</div><div class="device-feature"><small>YOUR SHOPPING OVERVIEW</small><b>Everything in one place.</b><span>Offers · budgets · ownership · aftercare</span></div><div class="device-list"><div class="device-line"><i>⌕</i> Compare your options <b>↗</b></div><div class="device-line"><i>€</i> Check your budget <b>↗</b></div><div class="device-line"><i>↩</i> Track what comes next <b>↗</b></div></div></div><div class="float-note one">A little more clarity<b>Before you buy</b></div><div class="float-note two">Your choices, together<b>All in your MODO space</b></div></div></section>'+
  '<div class="brand-strip"><div class="brand-value"><span class="symbol">⌕</span><div><b>Find with intention</b><small>Compare details that matter</small></div></div><div class="brand-value"><span class="symbol">€</span><div><b>Stay in control</b><small>Understand your spending</small></div></div><div class="brand-value"><span class="symbol">↩</span><div><b>Think beyond checkout</b><small>Keep ownership details close</small></div></div></div>'+
- '<section class="showcase-section"><div class="showcase-heading"><div><div class="eyebrow">ONE SPACE. YOUR WHOLE SHOPPING JOURNEY.</div><h2>Everything that makes buying better.</h2></div><p>Explore the MODO toolkit. Each section opens a working workspace for the things you want to manage.</p></div><div class="tool-grid">'+items.map(x=>'<button class="feature-tile" data-view="'+x[3]+'"><span class="feature-icon">'+x[0]+'</span><span class="tile-arrow">↗</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></button>').join('')+'</div></section>'+
+ '<section class="showcase-section" id="toolkit"><div class="showcase-heading"><div><div class="eyebrow">ONE SPACE. YOUR WHOLE SHOPPING JOURNEY.</div><h2>Everything that makes buying better.</h2></div><p>Explore the MODO toolkit. Each section opens a working workspace for the things you want to manage.</p></div><div class="tool-grid">'+items.map(x=>'<button class="feature-tile" data-view="'+x[3]+'"><span class="feature-icon">'+x[0]+'</span><span class="tile-arrow">↗</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></button>').join('')+'</div></section>'+
  '<section class="story-band"><article class="story-card"><div class="eyebrow" style="color:#f4b7d4">BEFORE YOU BUY</div><h3>Look beyond the price tag.</h3><p>Bring offers together. Consider delivery, condition and return details. Make the comparison that works for you.</p><button class="btn btn-white" data-view="offers">Compare options ↗</button><div class="story-mark">01</div></article><article class="story-card light"><div class="eyebrow">AFTER YOU BUY</div><h3>Keep the useful details.</h3><p>Track returns, subscriptions, warranties and product information without searching through old messages.</p><button class="btn btn-dark" data-view="passport">Explore ownership ↗</button><div class="story-mark">02</div></article></section>'+
  '<div class="overview-bottom"><div class="panel"><div class="panel-head"><div><h2>Your MODO overview</h2><div class="panel-sub">A summary of the information you have saved</div></div></div><div class="grid stats">'+
  '<div class="stat"><div class="stat-label">Price targets</div><div class="stat-value">'+activeTargets+'</div><div class="stat-foot">Saved on this device</div></div><div class="stat"><div class="stat-label">Open returns</div><div class="stat-value">'+upcoming+'</div><div class="stat-foot">Orders you are tracking</div></div><div class="stat"><div class="stat-label">Monthly subscriptions</div><div class="stat-value">'+shortMoney(monthly)+'</div><div class="stat-foot">From your entries</div></div><div class="stat"><div class="stat-label">Planned balance</div><div class="stat-value">'+(m.income?shortMoney(available):'—')+'</div><div class="stat-foot">After entered monthly costs</div></div></div></div>'+
@@ -279,8 +334,8 @@ function fallbackCopy(text,ok){const t=document.createElement('textarea');t.valu
 function copyDraft(){if(window.__modoDraft)copyText(window.__modoDraft,'Offer message copied.')}
 function exportData(){const blob=new Blob([JSON.stringify({app:'MODO',version:2,exportedAt:new Date().toISOString(),data:db},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='modo-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url);toast('MODO data exported.')}
 $('#exportBtn').onclick=exportData;$('#backupBtn').onclick=exportData;$('#importBtn').onclick=()=>$('#importFile').click();
-$('#moreNavButton').onclick=()=>$('#moreSheet').classList.toggle('show');$('#desktopMoreNavButton').onclick=()=>$('#moreSheet').classList.toggle('show');
-document.addEventListener('click',e=>{if(!e.target.closest('#moreSheet')&&!e.target.closest('#moreNavButton'))$('#moreSheet')?.classList.remove('show')});
+
+
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());const next=obj.data||obj;const arrays=['targets','offers','basketStores','returns','subscriptions','passports','reminders','groups'];if(!next||typeof next!=='object'||arrays.some(k=>!Array.isArray(next[k])))throw new Error('Invalid MODO backup');ask('Replace this browser workspace?','Importing will replace the data currently saved in this browser.',()=>{db={...structuredClone(defaults),...next,profile:{...defaults.profile,...(next.profile||{})},money:{...defaults.money,...(next.money||{})}};save();render();toast('MODO backup imported.')})}catch(err){toast('That file does not look like a complete MODO backup.')}e.target.value=''});
 render();
 })();
