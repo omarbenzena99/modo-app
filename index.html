@@ -749,6 +749,47 @@ html[data-theme="dark"] .modal-bg{background:#080812C9}html[data-theme="dark"] .
 html[data-theme="dark"] :focus-visible{outline-color:var(--modo-teal)}
 @media(max-width:700px){.theme-toggle{width:37px;min-width:37px;height:36px;padding:0!important;border-radius:50%!important}.theme-toggle-label{display:none}.modo-wordmark{font-size:24px!important}}
 
+
+.more-tools-section{margin:54px 0 62px}
+.more-tools-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}
+.more-tools-heading .eyebrow{font-size:10px;font-weight:900;letter-spacing:.13em;color:var(--modo-violet);margin-bottom:7px}
+.more-tools-heading h2{font:900 clamp(29px,3.8vw,42px)/.98 var(--font);letter-spacing:-1.5px;margin:0;color:var(--ink)}
+.more-tools-heading p{max-width:350px;color:var(--ink-3);font-size:12px;line-height:1.55;margin:0}
+.more-tools-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.more-tool-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:170px;padding:17px;border:1px solid transparent;border-radius:18px;text-align:left;color:#211D38;transition:transform .2s,border-color .2s,box-shadow .2s}
+.more-tool-card:hover{transform:translateY(-5px);border-color:#7770A033;box-shadow:0 12px 25px #211D3818}
+.tool-violet{background:#EAE7FF}.tool-teal{background:#DDF5F1}.tool-coral{background:#FFE2DA}.tool-lime{background:#EAF3BF}.tool-peach{background:#FFE7D8}
+.more-tool-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#FFFFFFA6;font-size:20px}
+.more-tool-card b{font-size:13px;font-weight:900;margin-top:3px}.more-tool-card small{max-width:190px;color:#625D72;font-size:10px;line-height:1.45}.more-tool-arrow{position:absolute;right:15px;top:15px;font-size:15px;font-weight:900}
+@media(max-width:1000px){.more-tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.more-tools-section{margin:39px 0 43px}.more-tools-heading{display:block}.more-tools-heading h2{font-size:31px}.more-tools-heading p{margin-top:8px}.more-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.more-tool-card{min-height:150px;padding:13px;border-radius:15px}.more-tool-card b{font-size:11px}.more-tool-card small{font-size:9px}}
+html[data-theme="dark"] .campaign-hero{color:#211A32}
+html[data-theme="dark"] .campaign-copy h1,html[data-theme="dark"] .campaign-copy p{color:#211A32}
+html[data-theme="dark"] .hero-note,html[data-theme="dark"] .hero-note b,html[data-theme="dark"] .hero-note small{color:#211A32}
+html[data-theme="dark"] .feature-band{background:#D9EF78;color:#242818}
+html[data-theme="dark"] .feature-band-copy h2,html[data-theme="dark"] .feature-band-copy p,html[data-theme="dark"] .feature-band-copy .eyebrow{color:#242818}
+html[data-theme="dark"] .split-feature.budget{background:#302B4A;color:#F4F1FF}
+html[data-theme="dark"] .split-feature.owned{background:#1C3C33;color:#F4F1FF}
+html[data-theme="dark"] .split-feature h3,html[data-theme="dark"] .split-feature p{color:#F4F1FF}
+html[data-theme="dark"] .split-feature .eyebrow{color:#B9B0FF}
+html[data-theme="dark"] .final-cta{background:#49312D;color:#FFF4F0}
+html[data-theme="dark"] .final-cta h2,html[data-theme="dark"] .final-cta p{color:#FFF4F0}
+html[data-theme="dark"] .phone-screen{background:#151422;color:#F4F1FF}
+html[data-theme="dark"] .phone-greeting{color:#ACA6C0}
+html[data-theme="dark"] .phone-widget{background:#302B4A}
+html[data-theme="dark"] .phone-widget small{color:#D8D2F2}
+html[data-theme="dark"] .phone-widget b{color:#fff}
+html[data-theme="dark"] .phone-list div{background:#222132;border-color:#39364D;color:#F4F1FF}
+html[data-theme="dark"] .data-item{background:var(--surface-subtle)}
+html[data-theme="dark"] .more-tools-heading h2{color:var(--ink)}
+html[data-theme="dark"] .more-tools-heading p{color:var(--ink-3)}
+html[data-theme="dark"] .more-tool-card{border-color:#454157}
+html[data-theme="dark"] .tool-violet{background:#302B4A;color:#F4F1FF}
+html[data-theme="dark"] .tool-teal{background:#1D4141;color:#E7FFFC}
+html[data-theme="dark"] .tool-coral{background:#4B302F;color:#FFF0EC}
+html[data-theme="dark"] .tool-lime{background:#3A4727;color:#F5F9DE}
+html[data-theme="dark"] .tool-peach{background:#49312D;color:#FFF4F0}
+html[data-theme="dark"] .more-tool-card small{color:inherit;opacity:.82}
 </style>
 </head>
 <body>
@@ -829,6 +870,7 @@ html[data-theme="dark"] :focus-visible{outline-color:var(--modo-teal)}
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-bg" id="confirmBg"><div class="modal"><h2 id="confirmTitle">Confirm action</h2><p id="confirmText"></p><div class="modal-actions"><button class="btn btn-white" id="confirmNo">Cancel</button><button class="btn btn-dark" id="confirmYes">Confirm</button></div></div></div>
 <script>
+
 
 
 (() => {
@@ -944,6 +986,7 @@ function overview(){
  return '<div class="home-page">'+
   '<section class="campaign-hero"><img class="campaign-photo" fetchpriority="high" src="https://images.pexels.com/photos/36712920/pexels-photo-36712920.jpeg?cs=srgb&dl=pexels-silverkblack-36712920.jpg&fm=jpg" alt="Shopper with phone and shopping bags in a clothing store"><div class="campaign-copy"><div class="campaign-kicker"><i></i> YOUR SHOPPING COMPANION</div><h1>Shop smarter.<br><em>Spend better.</em></h1><p>Compare offers, track prices, manage your purchases and keep everything you own in one place.</p><form class="home-search" id="heroSearchForm"><span>⌕</span><input id="heroSearchInput" placeholder="Paste a product link or search for something" autocomplete="off" aria-label="Product link or search"><button type="submit">Compare →</button></form></div><div class="hero-note one"><small>Compare with clarity</small><b>Item + delivery</b></div><div class="hero-note two"><small>Keep the details</small><b>Price · Returns · Warranty</b></div></section>'+
   '<nav class="category-rail" aria-label="Explore MODO"><button data-view="offers"><span class="category-icon">⌕</span><b>Compare offers</b><small>See the full price</small></button><button data-view="deals"><span class="category-icon">↘</span><b>Track prices</b><small>Set a target</small></button><button data-view="money"><span class="category-icon">€</span><b>Manage money</b><small>Plan your month</small></button><button data-view="passport"><span class="category-icon">▣</span><b>Your products</b><small>Keep records close</small></button><button data-view="returns"><span class="category-icon">↩</span><b>Returns & reminders</b><small>Stay ahead of dates</small></button></nav>'+
+  '<section class="more-tools-section reveal"><div class="more-tools-heading"><div><div class="eyebrow">THE REST OF YOUR TOOLKIT</div><h2>More ways to stay in control.</h2></div><p>Useful little tools for the parts of shopping that happen before and after checkout.</p></div><div class="more-tools-grid"><button class="more-tool-card tool-violet" data-view="basket"><span class="more-tool-icon">🧺</span><b>Basket optimiser</b><small>Compare item totals, delivery and minimum orders</small><span class="more-tool-arrow">↗</span></button><button class="more-tool-card tool-teal" data-view="subscriptions"><span class="more-tool-icon">↻</span><b>Subscriptions</b><small>See recurring costs and upcoming renewals</small><span class="more-tool-arrow">↗</span></button><button class="more-tool-card tool-coral" data-view="reminders"><span class="more-tool-icon">◷</span><b>Smart reminders</b><small>Keep important shopping dates visible</small><span class="more-tool-arrow">↗</span></button><button class="more-tool-card tool-lime" data-view="groups"><span class="more-tool-icon">♧</span><b>Group lists</b><small>Plan a shared shop and copy the list</small><span class="more-tool-arrow">↗</span></button><button class="more-tool-card tool-peach" data-view="negotiator"><span class="more-tool-icon">✳</span><b>Offer writer</b><small>Prepare a respectful message to a seller</small><span class="more-tool-arrow">↗</span></button></div></section>'+
   '<section class="editorial-section comparison-story reveal"><div class="story-copy"><div class="eyebrow">BEFORE YOU BUY</div><h2>Find the better deal.<br>Not just the first one.</h2><p>Bring together the offers you find. Compare item price, delivery, condition and return terms before deciding.</p><ul class="story-list"><li><i>⌕</i> Compare your own offers side by side</li><li><i>€</i> See the full total, including delivery</li><li><i>↩</i> Keep return details in view</li></ul><button class="btn btn-dark" data-view="offers">Start comparing →</button></div><div class="product-gallery" id="productGallery"><figure class="product-photo large"><img loading="lazy" src="https://images.pexels.com/photos/36040627/pexels-photo-36040627.jpeg?cs=srgb&dl=pexels-nguyendesigner-36040627.jpg&fm=jpg" alt="Cream espresso machine brewing coffee on a countertop"><figcaption>Home & kitchen</figcaption></figure><figure class="product-photo small"><img src="https://images.pexels.com/photos/8038326/pexels-photo-8038326.jpeg?cs=srgb&dl=pexels-pavel-danilyuk-8038326.jpg&fm=jpg" alt="White over-ear headphones on a pink backdrop"><figcaption>Tech & audio</figcaption></figure><figure class="product-photo small"><img src="https://images.pexels.com/photos/14174469/pexels-photo-14174469.jpeg?cs=srgb&dl=pexels-jibarofoto-14174469.jpg&fm=jpg" alt="Sneaker product photograph"><figcaption>Fashion</figcaption></figure></div><div class="gallery-controls"><button id="galleryPrev" aria-label="Previous product photos">←</button><button id="galleryNext" aria-label="Next product photos">→</button></div></div></section>'+
   '<section class="feature-band reveal"><div class="feature-band-media"><img loading="lazy" src="https://images.pexels.com/photos/8166633/pexels-photo-8166633.jpeg?cs=srgb&dl=pexels-daria-liudnaya-8166633.jpg&fm=jpg" alt="Smartphone, headphones and coffee arranged on a pastel background"></div><div class="feature-band-copy"><div class="eyebrow">A LITTLE MORE CONTROL</div><h2>Keep your spending in check.</h2><p>See the monthly picture from the income and costs you choose to enter. No bank login required.</p><div class="check-lines"><span><i>✓</i> Your numbers, not guessed transactions</span><span><i>✓</i> Subscriptions and planned costs together</span><span><i>✓</i> A simple estimate you can update</span></div><button class="btn btn-dark" data-view="money">Open your budget →</button></div></section>'+
   '<section class="editorial-section reveal"><div class="section-topline"><div><div class="eyebrow">AFTER CHECKOUT</div><h2>More than a purchase.</h2></div><p>Keep useful details together after you buy — from return deadlines and warranty dates to repair guides, spare-part references and local repair contacts.</p></div><div class="split-feature-grid"><article class="split-feature budget"><div><div class="eyebrow">YOUR PRICE WATCH</div><h3>Buy when it feels right.</h3><p>Set a target price and record what you spot. MODO compares the numbers you enter.</p></div><img class="feature-visual" src="https://images.pexels.com/photos/8038326/pexels-photo-8038326.jpeg?cs=srgb&dl=pexels-pavel-danilyuk-8038326.jpg&fm=jpg" alt="Headphones"><button class="feature-link" data-view="deals">Track a product →</button></article><article class="split-feature owned"><div><div class="eyebrow">YOUR PRODUCT RECORDS</div><h3>Know what you own.</h3><p>Save official manuals, repair guides, compatible part references and local repair contacts.</p></div><img class="feature-visual" src="https://images.pexels.com/photos/36040627/pexels-photo-36040627.jpeg?cs=srgb&dl=pexels-nguyendesigner-36040627.jpg&fm=jpg" alt="Cream espresso machine"><button class="feature-link" data-view="passport">Add a product →</button></article></div></section>'+
@@ -1156,6 +1199,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());const next=obj.data||obj;const arrays=['targets','offers','basketStores','returns','subscriptions','passports','reminders','groups'];if(!next||typeof next!=='object'||arrays.some(k=>!Array.isArray(next[k])))throw new Error('Invalid MODO backup');ask('Replace this browser workspace?','Importing will replace the data currently saved in this browser.',()=>{db={...structuredClone(defaults),...next,profile:{...defaults.profile,...(next.profile||{})},money:{...defaults.money,...(next.money||{})}};save();render();toast('MODO backup imported.')})}catch(err){toast('That file does not look like a complete MODO backup.')}e.target.value=''});
 render();
 })();
+
 
 
 </script>
