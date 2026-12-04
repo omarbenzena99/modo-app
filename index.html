@@ -590,6 +590,7 @@ html{scroll-behavior:smooth}body{background:var(--canvas);color:var(--ink);font:
 </style>
 </head>
 <body>
+<div id="pageProgress" aria-hidden="true"></div>
 <div class="app">
 <aside class="sidebar">
  <a class="brand" href="#" data-view="overview">MO<span>DO.</span></a>
@@ -743,53 +744,25 @@ function overview(){
  const m=db.money;
  const income=Number(m.income||0),fixed=Number(m.fixed||0),flexible=Number(m.flexible||0),planned=Number(m.planned||0);
  const remaining=income-fixed-flexible-planned;
- const monthlySubs=db.subscriptions.filter(x=>x.status!=='Cancelled').reduce((s,x)=>s+monthlyCost(x.price,x.frequency),0);
- const needs=[];
- db.returns.filter(x=>x.status==='Open'&&x.deadline).forEach(x=>{
-  const d=daysUntil(x.deadline);
-  if(d!==null&&d<=7)needs.push({days:d,icon:'↩',title:x.item+' · Return window',detail:d<0?'Overdue':d===0?'Due today':'Closes in '+d+' days',action:'Review return',view:'returns'});
- });
- db.reminders.filter(x=>!x.done).forEach(x=>{
-  const d=daysUntil(x.date);
-  if(d!==null&&d<=7)needs.push({days:d,icon:'◷',title:x.title,detail:d<0?'Past due':d===0?'Due today':'Due in '+d+' days',action:'Open reminder',view:'reminders'});
- });
- db.targets.filter(x=>x.current!==''&&Number(x.current)<=Number(x.target)).forEach(x=>{
-  needs.push({days:-1,icon:'↘',title:x.product+' · Price target reached',detail:'Observed '+money(x.current)+' · Target '+money(x.target),action:'Review price',view:'deals'});
- });
- db.passports.filter(x=>x.warranty).forEach(x=>{
-  const d=daysUntil(x.warranty);
-  if(d!==null&&d>=0&&d<=21)needs.push({days:d,icon:'▣',title:x.product+' · Warranty',detail:d===0?'Warranty ends today':'Ends in '+d+' days',action:'View product',view:'passport'});
- });
- db.subscriptions.filter(x=>x.status!=='Cancelled'&&x.nextDate).forEach(x=>{
-  const d=daysUntil(x.nextDate);
-  if(d!==null&&d<=7)needs.push({days:d,icon:'⟳',title:x.name+' · Renewal',detail:d<0?'Renewal date passed':d===0?'Renews today':'Renews in '+d+' days',action:'Review subscription',view:'subscriptions'});
- });
- needs.sort((a,b)=>a.days-b.days);
- const attention=needs.length?'<div class="attention-list">'+needs.slice(0,6).map(x=>'<div class="attention-row"><span class="attention-symbol">'+x.icon+'</span><div class="attention-copy"><b>'+esc(x.title)+'</b><small>'+esc(x.detail)+'</small></div><button class="row-action" data-view="'+x.view+'">'+x.action+' →</button></div>').join('')+'</div>':'<div class="quiet-empty"><b>You’re all caught up.</b><span>Return deadlines, reminders and price targets that need attention will appear here.</span></div>';
- const targets=db.targets.slice().sort((a,b)=>{
-  const am=a.current!==''&&Number(a.current)<=Number(a.target),bm=b.current!==''&&Number(b.current)<=Number(b.target);
-  return Number(bm)-Number(am);
- }).slice(0,5);
- const watching=targets.length?'<div class="watch-list">'+targets.map(x=>{
-  const has=x.current!==''&&x.current!==null,met=has&&Number(x.current)<=Number(x.target);
-  return '<div class="watch-row"><div class="watch-main"><b>'+esc(x.product)+'</b><small>'+(has?'Observed '+money(x.current):'No observed price yet')+(x.source?' · '+esc(x.source):'')+'</small></div><div class="watch-target"><span>Target</span><b>'+money(x.target)+'</b></div><span class="status-text '+(met?'status-good':'')+'">'+(met?'Target reached':'Watching')+'</span><button class="row-action" data-view="deals">Open →</button></div>';
- }).join('')+'</div>':'<div class="quiet-empty"><b>No price watches yet.</b><span>Save a target price and keep an eye on the products you care about.</span><button class="text-action" data-view="deals">Add a price target →</button></div>';
- const budget=income>0
-  ?'<div class="money-summary"><div class="money-summary-main"><span>ESTIMATED REMAINING</span><strong class="money-number '+(remaining>=0?'':'negative')+'">'+money(remaining)+'</strong><small>After the costs and planned purchase you entered</small></div><div class="money-summary-side"><div><span>Monthly income</span><b>'+money(income)+'</b></div><div><span>Entered monthly costs</span><b>'+money(fixed+flexible)+'</b></div><div><span>Subscriptions listed</span><b>'+money(monthlySubs)+'/mo</b></div></div><button class="text-action" data-view="money">Review budget →</button></div>'
-  :'<div class="quiet-empty"><b>Your monthly picture starts here.</b><span>Add income and costs to see an estimate based on your own numbers.</span><button class="text-action" data-view="money">Set up your budget →</button></div>';
- const recentOffers=db.offers.slice(0,3);
- const offerRows=recentOffers.length?'<div class="recent-offers">'+recentOffers.map(x=>'<div class="recent-offer-row"><div><b>'+esc(x.product)+'</b><small>'+esc(x.seller)+' · '+esc(x.condition)+'</small></div><strong class="money-number">'+money(Number(x.price)+Number(x.delivery))+'</strong></div>').join('')+'</div>':'';
+ const targets=db.targets.slice().sort((a,b)=>{const am=a.current!==''&&Number(a.current)<=Number(a.target),bm=b.current!==''&&Number(b.current)<=Number(b.target);return Number(bm)-Number(am)}).slice(0,4);
+ const targetRows=targets.length?'<div class="target-list">'+targets.map(x=>{const has=x.current!==''&&x.current!==null,met=has&&Number(x.current)<=Number(x.target);return '<div class="target-row"><div><strong>'+esc(x.product)+'</strong><small>'+(has?'Observed '+money(x.current):'No observed price entered yet')+(x.source?' · '+esc(x.source):'')+'</small></div><div class="target-price"><small>YOUR TARGET</small><b>'+money(x.target)+'</b>'+(met?'<span class="badge good">At target</span>':'')+'</div></div>'}).join('')+'</div>':'<div class="empty-visual"><img src="/assets/modo-headphones.webp" alt="Headphones"><div><b>No price targets yet.</b><p>Set a price you are comfortable paying, then record what you spot.</p><button data-view="deals">Set a target →</button></div></div>';
+ const moneyView=income>0?'<div class="phone-widget"><small>ESTIMATED REMAINING</small><b>'+money(remaining)+'</b><small>Based on your income and costs</small></div>':'<div class="phone-widget"><small>YOUR MONTHLY PICTURE</small><b>Start with your numbers</b><small>Add income and costs to see your estimate</small></div>';
+ const attention=db.returns.filter(x=>x.status==='Open').length+db.reminders.filter(x=>!x.done).length;
  return '<div class="home-page">'+
-  '<section class="shop-hero"><div class="shop-hero-copy"><div class="hero-kicker"><span></span> SHOPPING, MADE CLEAR</div><h1>Good finds.<br><em>Better decisions.</em></h1><p>Compare the offers you find, keep an eye on prices and look after the things you own — all in one place.</p><form class="home-search" id="heroSearchForm"><span>⌕</span><input id="heroSearchInput" placeholder="Paste a product link or search for something" autocomplete="off" aria-label="Product link or search"><button type="submit">Compare →</button></form><div class="hero-points"><span>Compare total prices</span><span>Track your targets</span><span>Keep everything together</span></div></div><div class="shop-hero-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-card art-card-main"><small>THE MODO WAY</small><strong>One smart<br>place to shop.</strong><span>Compare · Track · Own</span></div><div class="art-card art-card-lime"><i>01 / SHOP</i><b>Compare</b><small>Know the full price.</small></div><div class="art-card art-card-purple"><i>02 / PLAN</i><b>Keep watch</b><small>Remember what matters.</small></div><div class="art-sticker">SMARTER<br>BY DESIGN</div></div></section>'+
-  '<nav class="shop-shortcuts" aria-label="Explore MODO"><button data-view="offers"><span class="shortcut-icon">⌕</span><b>Compare</b><small>Find the better offer</small></button><button data-view="deals"><span class="shortcut-icon">↘</span><b>Price watch</b><small>Keep an eye on targets</small></button><button data-view="money"><span class="shortcut-icon">€</span><b>Budget</b><small>See your monthly picture</small></button><button data-view="passport"><span class="shortcut-icon">▣</span><b>My products</b><small>Keep warranty details close</small></button><button data-view="returns"><span class="shortcut-icon">↩</span><b>Returns</b><small>Stay on top of deadlines</small></button></nav>'+
-  '<section class="home-section attention-section"><div class="home-section-heading"><div><div class="eyebrow">A LITTLE HEAD START</div><h2>Needs attention <span class="count-label">'+needs.length+'</span></h2></div><button class="text-action" data-view="reminders">All reminders →</button></div>'+attention+'</section>'+
-  '<section class="home-section watch-section"><div class="home-section-heading"><div><div class="eyebrow">ON YOUR RADAR</div><h2>Price watch</h2></div><button class="text-action" data-view="deals">See all →</button></div>'+watching+'</section>'+
-  '<section class="home-bottom"><div class="home-section"><div class="home-section-heading"><div><div class="eyebrow">MONEY, MADE CLEAR</div><h2>This month</h2></div></div>'+budget+'</div>'+
-  '<div class="home-section"><div class="home-section-heading"><div><div class="eyebrow">YOUR RECENT FINDS</div><h2>Last added</h2></div><button class="text-action" data-view="offers">Compare offers →</button></div>'+(offerRows||'<div class="quiet-empty"><b>Your next good find starts here.</b><span>Add an offer and compare it with the rest.</span><button class="text-action" data-view="offers">Add an offer →</button></div>')+'</div></section>'+
-  '<div class="home-footnote">Your MODO data stays in this browser. Price observations, budgets and reminders are based on information you enter.</div>'+
+  '<section class="campaign-hero"><img class="campaign-photo" src="/assets/modo-hero.webp" alt="Coffee machine, headphones, sneaker and phone arranged in a bright pink shopping campaign"><div class="campaign-copy"><div class="campaign-kicker"><i></i> YOUR SHOPPING COMPANION</div><h1>Shop smarter.<br><em>Spend better.</em></h1><p>Compare offers, track prices, manage your purchases and keep everything you own in one place.</p><form class="home-search" id="heroSearchForm"><span>⌕</span><input id="heroSearchInput" placeholder="Paste a product link or search for something" autocomplete="off" aria-label="Product link or search"><button type="submit">Compare →</button></form></div><div class="hero-note one"><small>Compare with clarity</small><b>Item + delivery</b></div><div class="hero-note two"><small>Keep the details</small><b>Price · Returns · Warranty</b></div></section>'+
+  '<nav class="category-rail" aria-label="Explore MODO"><button data-view="offers"><span class="category-icon">⌕</span><b>Compare offers</b><small>See the full price</small></button><button data-view="deals"><span class="category-icon">↘</span><b>Track prices</b><small>Set a target</small></button><button data-view="money"><span class="category-icon">€</span><b>Manage money</b><small>Plan your month</small></button><button data-view="passport"><span class="category-icon">▣</span><b>Your products</b><small>Keep records close</small></button><button data-view="returns"><span class="category-icon">↩</span><b>Returns & reminders</b><small>Stay ahead of dates</small></button></nav>'+
+  '<section class="editorial-section comparison-story reveal"><div class="story-copy"><div class="eyebrow">BEFORE YOU BUY</div><h2>Find the better deal.<br>Not just the first one.</h2><p>Bring together the offers you find. Compare item price, delivery, condition and return terms before deciding.</p><ul class="story-list"><li><i>⌕</i> Compare your own offers side by side</li><li><i>€</i> See the full total, including delivery</li><li><i>↩</i> Keep return details in view</li></ul><button class="btn btn-dark" data-view="offers">Start comparing →</button></div><div class="product-gallery"><figure class="product-photo large"><img src="/assets/modo-espresso.webp" alt="Espresso machine product photograph"><figcaption>Home & kitchen</figcaption></figure><figure class="product-photo small"><img src="/assets/modo-headphones.webp" alt="Headphones product photograph"><figcaption>Tech & audio</figcaption></figure><figure class="product-photo small"><img src="/assets/modo-sneaker.webp" alt="Sneaker product photograph"><figcaption>Fashion</figcaption></figure></div></section>'+
+  '<section class="feature-band reveal"><div class="feature-band-media"><img src="/assets/modo-phone.webp" alt="Phone in a pink product still life"></div><div class="feature-band-copy"><div class="eyebrow">A LITTLE MORE CONTROL</div><h2>Keep your spending in check.</h2><p>See the monthly picture from the income and costs you choose to enter. No bank login required.</p><div class="check-lines"><span><i>✓</i> Your numbers, not guessed transactions</span><span><i>✓</i> Subscriptions and planned costs together</span><span><i>✓</i> A simple estimate you can update</span></div><button class="btn btn-dark" data-view="money">Open your budget →</button></div></section>'+
+  '<section class="editorial-section reveal"><div class="section-topline"><div><div class="eyebrow">AFTER CHECKOUT</div><h2>More than a purchase.</h2></div><p>Keep useful details together after you buy — from return deadlines to the warranty information you save.</p></div><div class="split-feature-grid"><article class="split-feature budget"><div><div class="eyebrow">YOUR PRICE WATCH</div><h3>Buy when it feels right.</h3><p>Set a target price and record what you spot. MODO compares the numbers you enter.</p></div><img class="feature-visual" src="/assets/modo-headphones.webp" alt="Headphones"><button class="feature-link" data-view="deals">Track a product →</button></article><article class="split-feature owned"><div><div class="eyebrow">YOUR PRODUCT RECORDS</div><h3>Know what you own.</h3><p>Save model details, serial numbers, manuals and warranty dates in one place.</p></div><img class="feature-visual" src="/assets/modo-espresso.webp" alt="Espresso machine"><button class="feature-link" data-view="passport">Add a product →</button></article></div></section>'+
+  '<section class="user-data-section reveal"><div class="section-topline"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Everything in its place.</h2></div><p>Things MODO can organise using the information you add.</p></div><div class="data-list"><article class="data-item"><span class="data-icon">⌕</span><b>Comparisons</b><p>'+db.offers.length+' offer'+(db.offers.length===1?'':'s')+' saved in this browser</p></article><article class="data-item"><span class="data-icon">↘</span><b>Price targets</b><p>'+db.targets.length+' product'+(db.targets.length===1?'':'s')+' on your watchlist</p></article><article class="data-item"><span class="data-icon">▣</span><b>Products owned</b><p>'+db.passports.length+' product record'+(db.passports.length===1?'':'s')+' saved</p></article></div></section>'+
+  '<section class="editorial-section reveal"><div class="section-topline"><div><div class="eyebrow">ON YOUR RADAR</div><h2>Your price watch.</h2></div><button class="btn btn-white" data-view="deals">Open price watch →</button></div>'+targetRows+'</section>'+
+  '<section class="app-story reveal"><div class="app-story-copy"><div class="eyebrow">YOUR SHOPPING, ORGANISED</div><h2>One place to come back to.</h2><p>Keep comparisons, targets, budgets, returns and product records together. Your workspace saves in this browser, and you can export a backup any time.</p><button class="btn btn-soft" data-view="overview">Explore your MODO home →</button></div><div class="app-story-visual"><div class="phone-shell"><div class="phone-screen"><div class="phone-brand">MO<span>DO.</span></div><div class="phone-greeting">YOUR SHOPPING OVERVIEW</div>'+moneyView+'<div class="phone-list"><div><i>↘</i> Price watch <b>'+db.targets.length+'</b></div><div><i>↩</i> Returns <b>'+db.returns.length+'</b></div><div><i>▣</i> Products <b>'+db.passports.length+'</b></div><div><i>€</i> Subscriptions <b>'+db.subscriptions.length+'</b></div></div></div></div><div class="app-story-note">'+attention+' item'+(attention===1?'':'s')+' need attention</div></div></section>'+
+  '<section class="how-it-works reveal"><article class="step-card"><div class="step-num">01</div><h3>Find something</h3><p>Paste a product link or enter details from an offer you found.</p></article><article class="step-card"><div class="step-num">02</div><h3>Compare and plan</h3><p>Check total prices, set a target and see how a purchase fits your budget.</p></article><article class="step-card"><div class="step-num">03</div><h3>Keep the details</h3><p>Save warranty notes, return deadlines and reminders for later.</p></article></section>'+
+  '<section class="final-cta reveal"><div class="final-cta-copy"><h2>Make your next purchase a smarter one.</h2><p>Start with a product you are already thinking about.</p></div><button class="btn btn-dark" data-view="offers">Compare your first product →</button></section>'+
+  '<footer class="home-footer"><div class="footer-brand">MO<span>DO.</span><p>Your personal shopping and purchase workspace.</p></div><div class="footer-col"><b>SHOP</b><button data-view="offers">Compare offers</button><button data-view="deals">Price watch</button><button data-view="basket">Basket optimiser</button><button data-view="groups">Group lists</button></div><div class="footer-col"><b>MONEY & OWNED</b><button data-view="money">Budget</button><button data-view="subscriptions">Subscriptions</button><button data-view="passport">Products & warranties</button><button data-view="returns">Returns</button></div><div class="footer-col"><b>YOUR SPACE</b><button data-view="reminders">Reminders</button><button data-view="memory">Preferences</button><button data-view="negotiator">Negotiator</button></div></footer>'+
+  '<div class="footer-note"><span>© '+new Date().getFullYear()+' MODO. Personal shopping, made clearer.</span><span>Saved locally in your browser · No bank connection</span></div>'+
  '</div>';
-}
-function offersPage(){
+}function offersPage(){
  const seededProduct=prefillOfferProduct;prefillOfferProduct='';
  const list=db.offers.filter(x=>filterOffers==='All'||x.condition===filterOffers).sort((a,b)=>(Number(a.price)+Number(a.delivery))-(Number(b.price)+Number(b.delivery)));
  const form='<form data-form="offer"><div class="form-grid">'+field('Product name','product','e.g. Coffee machine','text',seededProduct,{required:true})+field('Seller / shop','seller','Where you found it','text','',{required:true})+field('Item price (€)','price','0.00','number','',{required:true,min:0,step:'0.01'})+field('Delivery (€)','delivery','0.00','number','0',{min:0,step:'0.01'})+selectField('Condition','condition',[['New','New'],['Refurbished','Refurbished'],['Open-box','Open-box'],['Used','Used']])+field('Return period (days)','returnDays','e.g. 30','number','',{min:0,step:1})+field('Offer link (optional)','url','https://…','url','',{full:true})+field('Notes (optional)','notes','Warranty, seller details, delivery estimate…','textarea','',{full:true})+'</div>'+submitButton('Add offer')+'</form>';
@@ -866,6 +839,24 @@ function renderSectionNav(){
  nav.innerHTML=links.length?'<div class="section-nav-inner">'+links.map(x=>'<button data-view="'+x[0]+'" class="'+(view===x[0]?'active':'')+'" '+(view===x[0]?'aria-current="page"':'')+'>'+x[1]+'</button>').join('')+'</div>':'';
  nav.classList.toggle('is-empty',!links.length);
 }
+
+let motionObserver=null;
+function initViewMotion(){
+ if(motionObserver){motionObserver.disconnect();motionObserver=null;}
+ const items=document.querySelectorAll('#viewRoot .reveal');
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(x=>x.classList.add('is-visible'));return;}
+ if(!('IntersectionObserver' in window)){items.forEach(x=>x.classList.add('is-visible'));return;}
+ motionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');motionObserver.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ items.forEach(el=>motionObserver.observe(el));
+}
+function updatePageProgress(){
+ const el=$('#pageProgress');if(!el)return;
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ el.style.transform='scaleX('+(max>0?Math.min(1,window.scrollY/max):0)+')';
+}
+window.addEventListener('scroll',updatePageProgress,{passive:true});
+window.addEventListener('resize',updatePageProgress);
+
 function render(){
  const pages={overview,offers:offersPage,deals:dealsPage,memory:memoryPage,basket:basketPage,money:moneyPage,returns:returnsPage,subscriptions:subscriptionsPage,passport:passportPage,reminders:remindersPage,negotiator:negotiatorPage,groups:groupsPage};
  $('#viewRoot').innerHTML=(pages[view]||overview)();
@@ -876,6 +867,7 @@ function render(){
  const due=db.reminders.filter(x=>!x.done&&daysUntil(x.date)!==null&&daysUntil(x.date)<=7).length;
  const count=$('#reminderCount');if(count){count.textContent=due?String(due):'';count.hidden=!due}
  if(view==='negotiator')$('#copyNegotiation').onclick=copyDraft;
+ initViewMotion();updatePageProgress();
 }
 function formObject(form){return Object.fromEntries(new FormData(form).entries())}
 function id(){return (crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))}
