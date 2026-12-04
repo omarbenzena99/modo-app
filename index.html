@@ -449,6 +449,32 @@ td{font-variant-numeric:tabular-nums}
  *,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 
+
+.compare-layout{display:grid;grid-template-columns:minmax(290px,.78fr) minmax(0,1.42fr);gap:22px;align-items:start}
+.compare-form{position:sticky;top:125px}
+.compare-results{min-width:0}
+.compare-results-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:2px 0 12px}
+.compare-results-head .eyebrow{font-size:9px;color:#9a6b26;letter-spacing:.14em;margin-bottom:5px}
+.compare-results-head h2{font:700 20px 'DM Sans',sans-serif;letter-spacing:-.7px;margin:0}
+.compare-results-head .filters{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.compare-results-head .filters .btn{padding:7px 9px;font-size:9px}
+.offer-ranking{border-top:1px solid #e7e6e3}
+.offer-rank-row{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(120px,auto);gap:14px;align-items:center;padding:17px 2px;border-bottom:1px solid #e7e6e3}
+.offer-rank-index{font:700 11px 'DM Sans';font-variant-numeric:tabular-nums;color:#a19f98;align-self:start;padding-top:3px}
+.offer-rank-main{min-width:0}
+.offer-title-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.offer-title-line>b{font-size:12px;overflow-wrap:anywhere}
+.offer-rank-main p{margin:6px 0 0;color:#77777f;font-size:10px;line-height:1.5}
+.offer-rank-main>small{display:block;color:#88877f;font-size:9px;margin-top:5px}
+.offer-rank-main .inline-link{display:inline-block;margin-top:7px}
+.lowest-label{font-size:8px;letter-spacing:.08em;font-weight:800;color:#93641c;background:#fbf1db;padding:4px 6px;border-radius:4px}
+.offer-rank-price{display:grid;justify-items:end;gap:4px;white-space:nowrap}
+.offer-rank-price>span{font-size:9px;color:#85847d}
+.offer-rank-price>strong{font:700 17px 'DM Sans';font-variant-numeric:tabular-nums}
+.offer-rank-price .row-action{font-size:9px;color:#89877f}
+@media(max-width:900px){.compare-layout{grid-template-columns:1fr}.compare-form{position:static}.compare-results-head{align-items:flex-start;flex-direction:column}.compare-results-head .filters{justify-content:flex-start}}
+@media(max-width:540px){.offer-rank-row{grid-template-columns:23px minmax(0,1fr);gap:9px;padding:13px 0}.offer-rank-price{grid-column:2;display:flex;justify-items:initial;align-items:center;justify-content:space-between;gap:9px}.offer-rank-price>span{font-size:8px}.offer-rank-price>strong{font-size:16px}.offer-title-line>b{font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -653,10 +679,15 @@ function overview(){
 function offersPage(){
  const seededProduct=prefillOfferProduct;prefillOfferProduct='';
  const list=db.offers.filter(x=>filterOffers==='All'||x.condition===filterOffers).sort((a,b)=>(Number(a.price)+Number(a.delivery))-(Number(b.price)+Number(b.delivery)));
- const form='<form data-form="offer"><div class="form-grid">'+field('Product name','product','e.g. Coffee machine','text',seededProduct,{required:true})+field('Seller / shop','seller','Where you found it','text','',{required:true})+field('Item price (€)','price','0.00','number','',{required:true,min:0,step:'0.01'})+field('Delivery (€)','delivery','0.00','number','0',{min:0,step:'0.01'})+selectField('Condition','condition',[['New','New'],['Refurbished','Refurbished'],['Open-box','Open-box'],['Used','Used']]) +field('Return period (days)','returnDays','e.g. 30','number','',{min:0,step:1})+field('Offer link (optional)','url','https://…','url','',{full:true})+field('Notes (optional)','notes','Warranty, seller details, delivery estimate…','textarea','',{full:true})+'</div>'+submitButton('Add offer')+'</form>';
- const rows=list.length?'<div class="table-wrap"><table><thead><tr><th>Product / seller</th><th>Condition</th><th>Item price</th><th>Delivery</th><th>Total</th><th></th></tr></thead><tbody>'+list.map(x=>'<tr><td><b>'+esc(x.product)+'</b><br><span class="muted">'+esc(x.seller)+'</span>'+(x.url?'<br><a class="inline-link" href="'+esc(x.url)+'" target="_blank" rel="noopener">Open offer ↗</a>':'')+'</td><td><span class="badge">'+esc(x.condition)+'</span></td><td>'+money(x.price)+'</td><td>'+money(x.delivery)+'</td><td><b>'+money(Number(x.price)+Number(x.delivery))+'</b></td><td>'+removeButton('offers',x.id)+'</td></tr>').join('')+'</tbody></table></div>':empty('No offers added yet','Add offers you find online or in stores. MODO will compare their total cost using the details you enter.');
- return pageHead('SHOPPING','Find & compare','Collect real offers you have found and compare the total price, product condition and return details. No prices are invented or presented as live feeds.')+
- '<div class="notice blue" style="margin-bottom:14px"><strong>Offer accuracy:</strong> totals are calculated from the prices you enter. MODO does not verify seller identity, stock, price history or product condition automatically.</div><div class="grid columns">'+panel('Add an offer','Enter details from a product listing',form)+panel('Your comparison','Lowest total cost first · '+list.length+' offer'+(list.length===1?'':'s'),'<div class="filters"><button class="btn btn-small '+(filterOffers==='All'?'btn-dark':'btn-white')+'" data-filter="All">All</button><button class="btn btn-small '+(filterOffers==='New'?'btn-dark':'btn-white')+'" data-filter="New">New</button><button class="btn btn-small '+(filterOffers==='Refurbished'?'btn-dark':'btn-white')+'" data-filter="Refurbished">Refurbished</button><button class="btn btn-small '+(filterOffers==='Open-box'?'btn-dark':'btn-white')+'" data-filter="Open-box">Open-box</button><button class="btn btn-small '+(filterOffers==='Used'?'btn-dark':'btn-white')+'" data-filter="Used">Used</button></div>'+rows)+'</div>';
+ const form='<form data-form="offer"><div class="form-grid">'+field('Product name','product','e.g. Coffee machine','text',seededProduct,{required:true})+field('Seller / shop','seller','Where you found it','text','',{required:true})+field('Item price (€)','price','0.00','number','',{required:true,min:0,step:'0.01'})+field('Delivery (€)','delivery','0.00','number','0',{min:0,step:'0.01'})+selectField('Condition','condition',[['New','New'],['Refurbished','Refurbished'],['Open-box','Open-box'],['Used','Used']])+field('Return period (days)','returnDays','e.g. 30','number','',{min:0,step:1})+field('Offer link (optional)','url','https://…','url','',{full:true})+field('Notes (optional)','notes','Warranty, seller details, delivery estimate…','textarea','',{full:true})+'</div>'+submitButton('Add offer')+'</form>';
+ const rows=list.length?'<div class="offer-ranking">'+list.map((x,i)=>{
+  const total=Number(x.price)+Number(x.delivery);
+  return '<article class="offer-rank-row"><div class="offer-rank-index">'+String(i+1).padStart(2,'0')+'</div><div class="offer-rank-main"><div class="offer-title-line"><b>'+esc(x.product)+'</b><span class="badge">'+esc(x.condition)+'</span>'+(i===0?'<span class="lowest-label">LOWEST TOTAL</span>':'')+'</div><p>'+esc(x.seller)+' · '+money(x.price)+' item + '+money(x.delivery)+' delivery'+(x.returnDays!==''?' · '+esc(x.returnDays)+'-day returns':'')+'</p>'+(x.notes?'<small>'+esc(x.notes)+'</small>':'')+(x.url?'<a class="inline-link" href="'+esc(x.url)+'" target="_blank" rel="noopener">Open original offer ↗</a>':'')+'</div><div class="offer-rank-price"><span>Total incl. delivery</span><strong>'+money(total)+'</strong><button class="row-action" data-action="remove" data-kind="offers" data-id="'+esc(x.id)+'">Remove</button></div></article>';
+ }).join('')+'</div>':empty('No offers added yet','Add offers you find online or in stores. MODO compares the total using the details you enter.');
+ return pageHead('SHOPPING','Find & compare','Collect the offers you find and compare their full cost, condition and return terms. Prices are entered by you, not pulled from live retailer feeds.')+
+ '<div class="notice blue" style="margin-bottom:14px"><strong>Offer accuracy:</strong> totals include the item price and delivery you enter. MODO does not verify seller identity, stock or advertised prices.</div>'+
+ '<div class="compare-layout"><section class="panel compare-form"><div class="panel-head"><div><h2>Add an offer</h2><div class="panel-sub">Enter details from a product listing</div></div></div>'+form+'</section>'+
+ '<section class="compare-results"><div class="compare-results-head"><div><div class="eyebrow">YOUR SHORTLIST</div><h2>Offers saved <span class="count-label">'+list.length+'</span></h2></div><div class="filters"><button class="btn btn-small '+(filterOffers==='All'?'btn-dark':'btn-white')+'" data-filter="All">All</button><button class="btn btn-small '+(filterOffers==='New'?'btn-dark':'btn-white')+'" data-filter="New">New</button><button class="btn btn-small '+(filterOffers==='Refurbished'?'btn-dark':'btn-white')+'" data-filter="Refurbished">Refurbished</button><button class="btn btn-small '+(filterOffers==='Open-box'?'btn-dark':'btn-white')+'" data-filter="Open-box">Open-box</button><button class="btn btn-small '+(filterOffers==='Used'?'btn-dark':'btn-white')+'" data-filter="Used">Used</button></div></div>'+rows+'</section></div>';
 }
 function dealsPage(){
  const form='<form data-form="target"><div class="form-grid">'+field('Product or model','product','e.g. Sony WH-1000XM5','text','',{required:true})+field('Target price (€)','target','Your maximum price','number','',{required:true,min:0,step:'0.01'})+field('Current observed price (€)','current','Optional price you saw','number','',{min:0,step:'0.01'})+field('Source / link','source','Shop or URL','text','')+'</div><p class="hint">MODO can compare an entered observed price with your target. It cannot monitor retailer prices in the background in this prototype.</p>'+submitButton('Save price target')+'</form>';
