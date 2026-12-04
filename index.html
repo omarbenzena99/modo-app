@@ -1680,6 +1680,236 @@ html[data-theme="dark"] .modo-chat-panel{background:var(--surface)!important;col
 @media(max-width:390px){#viewRoot .modo-home-v3 .home-hero h1{font-size:38px!important}#viewRoot .modo-home-v3 .home-feature{grid-template-columns:35% minmax(0,1fr)!important}#viewRoot .modo-home-v3 .home-feature-copy h3{font-size:17px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#viewRoot .modo-journey-stage{position:relative!important}}
 
+
+/* MODO COLOR BOOST — saturated pink / red / cyan on the real surfaces */
+:root{
+ --modo-pink:#FF2587;--modo-red:#FF405B;--modo-cyan:#00C5DC;
+ --modo-pink-soft:#FFE0EF;--modo-red-soft:#FFE2E5;--modo-cyan-soft:#D9F8FC;
+ --modo-violet:#FF2587;--modo-teal:#00AFC5;--modo-coral:#FF405B;
+ --modo-lilac:#FFE0EF;--modo-mint:#D9F8FC;--modo-peach:#FFE2E5;--modo-lemon:#FFF0A8;
+}
+html:not([data-theme="dark"]){--canvas:#F4F8FC;--surface:#FFFFFF;--surface-subtle:#EAF2F8;--line:#D9E5EF}
+body,.app,.main,.content,#viewRoot{background:var(--canvas)!important}
+.modo-wordmark .brand-period{color:#FF2587!important}
+.topbar{background:#FFFFFF!important;border-bottom:2px solid #D9E5EF!important}
+.desktop-nav button.active{background:#FF2587!important;color:#FFFFFF!important}
+.desktop-nav button:hover{background:#D9F8FC!important;color:#007B8B!important}
+.top-actions #quickAddBtn,.mobile-nav .mobile-add{background:#FF2587!important;color:#fff!important}
+.section-nav-inner button.active{color:#FF2587!important;border-color:#FF2587!important}
+.mobile-nav button.active{color:#FF2587!important}
+
+/* Every tool gets a proper colour header and coloured card hierarchy */
+#viewRoot .page-head{
+ background:#00C5DC!important;border:0!important;border-radius:26px!important;
+ padding:clamp(28px,3.8vw,48px)!important;margin:clamp(24px,3vw,42px) 0 25px!important;
+ box-shadow:0 12px 30px #00AFC522!important;
+}
+#viewRoot .page-head:after{width:280px!important;height:280px!important;right:-65px!important;top:-155px!important;background:#FFFFFF3D!important}
+#viewRoot .page-head .eyebrow{color:#C51F68!important;position:relative;z-index:2}
+#viewRoot .page-head h1{color:#102334!important;position:relative;z-index:2}
+#viewRoot .page-head p{color:#183D4A!important;position:relative;z-index:2}
+#viewRoot .page-head .head-actions{position:relative;z-index:2}
+#viewRoot .panel{border:1px solid #D6E4EE!important;border-top:5px solid #FF2587!important;background:#FFFFFF!important;box-shadow:0 12px 26px #1D47600D!important}
+#viewRoot .panel:nth-child(even){border-top-color:#00BBD2!important}
+#viewRoot .panel:nth-child(3n){border-top-color:#FF405B!important}
+#viewRoot .panel-head{padding:13px 15px!important;margin:-5px -5px 19px!important;border-radius:13px!important;background:#FFE0EF!important}
+#viewRoot .panel:nth-child(even) .panel-head{background:#D9F8FC!important}
+#viewRoot .panel:nth-child(3n) .panel-head{background:#FFE2E5!important}
+#viewRoot .panel h2,#viewRoot .panel h3{color:#182433!important}
+#viewRoot .stat{border:0!important;box-shadow:0 10px 24px #102C421A!important}
+#viewRoot .stats .stat:nth-child(4n+1),#viewRoot .snapshot-grid .snapshot-card:nth-child(4n+1){background:#FF2587!important}
+#viewRoot .stats .stat:nth-child(4n+2),#viewRoot .snapshot-grid .snapshot-card:nth-child(4n+2){background:#00C5DC!important}
+#viewRoot .stats .stat:nth-child(4n+3),#viewRoot .snapshot-grid .snapshot-card:nth-child(4n+3){background:#FF405B!important}
+#viewRoot .stats .stat:nth-child(4n),#viewRoot .snapshot-grid .snapshot-card:nth-child(4n){background:#FFD84D!important}
+#viewRoot .stats .stat .stat-label,#viewRoot .stats .stat .stat-value,#viewRoot .stats .stat .stat-foot{color:#142333!important}
+#viewRoot .stats .stat:first-child .stat-label,#viewRoot .stats .stat:first-child .stat-value,#viewRoot .stats .stat:first-child .stat-foot,
+#viewRoot .stats .stat:nth-child(3) .stat-label,#viewRoot .stats .stat:nth-child(3) .stat-value,#viewRoot .stats .stat:nth-child(3) .stat-foot{color:#FFFFFF!important}
+#viewRoot .list-row{border-left:5px solid #FF2587!important;background:#FFFFFF!important}
+#viewRoot .list-row:nth-child(even){border-left-color:#00BBD2!important}
+#viewRoot .list-row:nth-child(3n){border-left-color:#FF405B!important}
+#viewRoot .btn-dark{background:#FF2587!important;color:#FFFFFF!important}
+#viewRoot .btn-dark:hover{background:#E91670!important}
+#viewRoot .btn-soft{background:#00BBD2!important;color:#092B35!important}
+#viewRoot .btn-white{border:1px solid #D7E4EE!important}
+#viewRoot .notice{border:0!important;background:#FFE0EF!important;color:#6D1740!important}
+#viewRoot .notice.blue{background:#D9F8FC!important;color:#074B57!important}
+#viewRoot .notice.green{background:#E4F7CA!important;color:#31541B!important}
+#viewRoot .calc{background:#FFE99A!important;border:0!important;color:#352B12!important}
+#viewRoot .calc .big,#viewRoot .calc-cell b{color:#232B34!important}
+#viewRoot .calc-cell{background:#FFFFFF!important}
+#viewRoot .activity-icon{background:#FF2587!important;color:#FFFFFF!important}
+#viewRoot .activity:nth-child(even) .activity-icon{background:#00BBD2!important;color:#062E36!important}
+#viewRoot .activity:nth-child(3n) .activity-icon{background:#FF405B!important;color:#FFFFFF!important}
+#viewRoot .badge.good{background:#DDF5C6!important;color:#31591F!important}
+#viewRoot .badge.warn{background:#FFF0A8!important;color:#6B4E00!important}
+#viewRoot .badge.bad{background:#FFE0E5!important;color:#A31437!important}
+#viewRoot .field input:focus,#viewRoot .field select:focus,#viewRoot .field textarea:focus{border-color:#00BBD2!important;box-shadow:0 0 0 4px #00BBD228!important}
+#viewRoot .discover-next-step{background:#FF2587!important;color:#FFFFFF!important}
+#viewRoot .discover-next-step b,#viewRoot .discover-next-step p{color:#FFFFFF!important}
+#viewRoot .discovery-shop-index{background:#00C5DC!important;color:#092B35!important}
+#viewRoot .quick-card{border:1px solid #D9E5EF!important;border-bottom:5px solid #FF2587!important}
+#viewRoot .quick-card:nth-child(3n+2){border-bottom-color:#00BBD2!important}
+#viewRoot .quick-card:nth-child(3n){border-bottom-color:#FF405B!important}
+#viewRoot .welcome{background:#FF2587!important;color:#FFFFFF!important}
+#viewRoot .welcome h2,#viewRoot .welcome p{color:#FFFFFF!important}
+
+/* Homepage: replace barely visible tints with colourful, confident blocks */
+#viewRoot .modo-home-v3 .home-hero{background:#FF2587!important;border:0!important;box-shadow:0 16px 38px #D3136B25!important}
+#viewRoot .modo-home-v3 .home-kicker,#viewRoot .modo-home-v3 .home-overline{color:#C51F68!important}
+#viewRoot .modo-home-v3 .home-hero .home-kicker{color:#FFFFFF!important}
+#viewRoot .modo-home-v3 .home-kicker>span{background:#00D3E8!important}
+#viewRoot .modo-home-v3 .home-hero h1{color:#FFFFFF!important}
+#viewRoot .modo-home-v3 .home-hero h1 em{color:#8BF5FF!important}
+#viewRoot .modo-home-v3 .home-hero-copy>p{color:#FFFFFFE8!important}
+#viewRoot .modo-home-v3 .home-product-search{border:2px solid #FFFFFF!important;background:#FFFFFF!important;box-shadow:0 10px 26px #94134B30!important}
+#viewRoot .modo-home-v3 .home-product-search button{background:#00BBD2!important;color:#062D36!important}
+#viewRoot .modo-home-v3 .home-hero-quick button{background:#FFFFFF!important;border:1px solid #FFFFFF!important;color:#A31856!important}
+#viewRoot .modo-home-v3 .home-btn-primary{background:#102334!important;color:#FFFFFF!important}
+#viewRoot .modo-home-v3 .home-btn-link{color:#FFFFFF!important}
+#viewRoot .modo-home-v3 .home-hero-visual{background:#00C5DC!important;border:5px solid #FFFFFF!important}
+#viewRoot .modo-home-v3 .home-hero-sticker{border:2px solid #00C5DC!important}
+#viewRoot .modo-home-v3 .home-category{border:0!important;box-shadow:0 9px 18px #1C374018!important}
+#viewRoot .modo-home-v3 .home-category:nth-child(6n+1){background:#FF2587!important;color:#FFFFFF!important}
+#viewRoot .modo-home-v3 .home-category:nth-child(6n+2){background:#00C5DC!important;color:#092F39!important}
+#viewRoot .modo-home-v3 .home-category:nth-child(6n+3){background:#FF405B!important;color:#FFFFFF!important}
+#viewRoot .modo-home-v3 .home-category:nth-child(6n+4){background:#FFD84D!important;color:#332A0D!important}
+#viewRoot .modo-home-v3 .home-category:nth-child(6n+5){background:#FF86B8!important;color:#55203A!important}
+#viewRoot .modo-home-v3 .home-category:nth-child(6n){background:#9CECF4!important;color:#093C47!important}
+#viewRoot .modo-home-v3 .home-category span{background:#FFFFFF!important;color:#FF2587!important}
+#viewRoot .modo-home-v3 .home-store-rail .retailer-word{border:0!important;border-bottom:5px solid #FF2587!important;background:#FFFFFF!important}
+#viewRoot .modo-home-v3 .home-store-rail .retailer-word:nth-child(3n+2){border-bottom-color:#00BBD2!important}
+#viewRoot .modo-home-v3 .home-store-rail .retailer-word:nth-child(3n){border-bottom-color:#FF405B!important}
+#viewRoot .modo-home-v3 .home-feature-lilac{background:#FF2587!important}
+#viewRoot .modo-home-v3 .home-feature-mint{background:#00BBD2!important}
+#viewRoot .modo-home-v3 .home-feature-peach{background:#FF405B!important}
+#viewRoot .modo-home-v3 .home-feature-lilac .home-feature-number,
+#viewRoot .modo-home-v3 .home-feature-peach .home-feature-number{color:#FFFFFF!important}
+#viewRoot .modo-home-v3 .home-feature-mint .home-feature-number{color:#07505B!important}
+#viewRoot .modo-home-v3 .home-feature-lilac .home-feature-copy h3,
+#viewRoot .modo-home-v3 .home-feature-peach .home-feature-copy h3,
+#viewRoot .modo-home-v3 .home-feature-lilac .home-feature-copy>p,
+#viewRoot .modo-home-v3 .home-feature-peach .home-feature-copy>p,
+#viewRoot .modo-home-v3 .home-feature-lilac .home-feature-links button,
+#viewRoot .modo-home-v3 .home-feature-peach .home-feature-links button{color:#FFFFFF!important}
+#viewRoot .modo-home-v3 .home-feature-mint .home-feature-copy h3,
+#viewRoot .modo-home-v3 .home-feature-mint .home-feature-copy>p,
+#viewRoot .modo-home-v3 .home-feature-mint .home-feature-links button{color:#073C47!important}
+#viewRoot .modo-home-v3 .home-feature-links button{border-color:#FFFFFF66!important}
+#viewRoot .modo-home-v3 .home-feature-links button span{color:#FFFFFF!important}
+#viewRoot .modo-home-v3 .home-feature-mint .home-feature-links button span{color:#073C47!important}
+#viewRoot .modo-home-v3 .home-mini-metric b,#viewRoot .modo-home-v3 .home-mini-metric small{color:inherit!important}
+#viewRoot .modo-home-v3 .home-tools-band{background:#FF405B!important;border:0!important;box-shadow:0 14px 34px #CF263B24!important}
+#viewRoot .modo-home-v3 .home-tools-copy h2,#viewRoot .modo-home-v3 .home-tools-copy>p,
+#viewRoot .modo-home-v3 .home-tools-band .home-overline{color:#FFFFFF!important}
+#viewRoot .modo-home-v3 .home-tools-copy .home-btn-primary{background:#102334!important;color:#FFFFFF!important}
+#viewRoot .modo-home-v3 .home-tools-list>button{background:#FFFFFF!important;border:0!important;border-left:5px solid #FF2587!important}
+#viewRoot .modo-home-v3 .home-tools-list>button:nth-child(even){border-left-color:#00BBD2!important}
+#viewRoot .modo-home-v3 .home-faq-intro{padding:clamp(22px,3vw,38px)!important;border-radius:24px!important;background:#00C5DC!important}
+#viewRoot .modo-home-v3 .home-faq-intro h2,#viewRoot .modo-home-v3 .home-faq-intro p,
+#viewRoot .modo-home-v3 .home-faq-intro .home-overline{color:#073641!important}
+#viewRoot .modo-home-v3 .home-faq-intro .home-btn-link{color:#C51F68!important}
+#viewRoot .modo-home-v3 .home-faq-item{border-color:#C9DDE8!important}
+#viewRoot .modo-home-v3 .home-faq-item:nth-child(3n+1) summary span{color:#FF2587!important}
+#viewRoot .modo-home-v3 .home-faq-item:nth-child(3n+2) summary span{color:#00AFC5!important}
+#viewRoot .modo-home-v3 .home-faq-item:nth-child(3n) summary span{color:#FF405B!important}
+#viewRoot .modo-home-v3 .home-footer{background:#172B3B!important;color:#FFFFFF!important}
+#viewRoot .modo-home-v3 .home-footer-lockup .modo-wordmark,
+#viewRoot .modo-home-v3 .home-footer-column>b,#viewRoot .modo-home-v3 .home-footer-share>b{color:#FFFFFF!important}
+#viewRoot .modo-home-v3 .home-footer-brand p,#viewRoot .modo-home-v3 .home-footer-brand>small,
+#viewRoot .modo-home-v3 .home-footer-column button,#viewRoot .modo-home-v3 .home-footer-bottom{color:#DBEAF3!important}
+#viewRoot .modo-home-v3 .home-footer-bottom{border-color:#FFFFFF44!important}
+#viewRoot .modo-home-v3 .home-footer-bottom button{color:#69E8F4!important}
+#viewRoot .modo-home-v3 .social-share button{background:#FFFFFF!important;border-color:#FFFFFF!important;color:#172B3B!important}
+
+/* Make the scroll-story area read as a vivid product campaign */
+#viewRoot .modo-journey{background:#E2F9FC!important;border:0!important;box-shadow:0 14px 34px #00AFC51B!important}
+#viewRoot .modo-journey-head h2 em{color:#FF2587!important}
+#viewRoot .modo-journey-stage{border:5px solid #FFFFFF!important;box-shadow:0 12px 30px #0B6A7B22!important}
+#viewRoot .modo-journey-step{border-color:#B1E8EF!important}
+#viewRoot .modo-journey-step.is-active .modo-step-number{background:#FF2587!important;color:#FFFFFF!important}
+#viewRoot .modo-journey-step[data-step="compare"].is-active .modo-step-number{background:#FF405B!important;color:#FFFFFF!important}
+#viewRoot .modo-journey-step[data-step="own"].is-active .modo-step-number{background:#00BBD2!important;color:#073641!important}
+#viewRoot .modo-journey-step button{color:#D71970!important;border-color:#D71970!important}
+
+/* Dark mode keeps the same vivid colour identity, not a separate purple theme */
+html[data-theme="dark"]{
+ --canvas:#0D1924;--surface:#172B3B;--surface-subtle:#20394B;--line:#315064;
+ --ink:#F4FBFF;--ink-2:#C5DCE7;--ink-3:#9CB7C5;
+ --modo-pink:#FF65A7;--modo-red:#FF727F;--modo-cyan:#43DCEC;
+ --modo-pink-soft:#48243A;--modo-red-soft:#48252D;--modo-cyan-soft:#17434E;
+ --modo-violet:#FF65A7;--modo-teal:#43DCEC;--modo-coral:#FF727F;
+ --modo-lilac:#48243A;--modo-mint:#17434E;--modo-peach:#48252D;--modo-lemon:#514522;
+}
+html[data-theme="dark"] body,html[data-theme="dark"] .app,html[data-theme="dark"] .main,
+html[data-theme="dark"] .content,html[data-theme="dark"] #viewRoot{background:var(--canvas)!important;color:var(--ink)!important}
+html[data-theme="dark"] .topbar,html[data-theme="dark"] .mobile-nav,html[data-theme="dark"] .section-nav{background:var(--surface)!important;border-color:var(--line)!important}
+html[data-theme="dark"] #viewRoot .page-head{background:#087F91!important;box-shadow:0 12px 28px #00C5DC18!important}
+html[data-theme="dark"] #viewRoot .page-head h1{color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .page-head p{color:#E0F9FC!important}
+html[data-theme="dark"] #viewRoot .page-head .eyebrow{color:#FFB8D5!important}
+html[data-theme="dark"] #viewRoot .panel{background:var(--surface)!important;border-color:var(--line)!important}
+html[data-theme="dark"] #viewRoot .panel-head{background:#48243A!important}
+html[data-theme="dark"] #viewRoot .panel:nth-child(even) .panel-head{background:#17434E!important}
+html[data-theme="dark"] #viewRoot .panel:nth-child(3n) .panel-head{background:#48252D!important}
+html[data-theme="dark"] #viewRoot .panel h2,html[data-theme="dark"] #viewRoot .panel h3{color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .stats .stat:nth-child(4n+1){background:#9E2359!important}
+html[data-theme="dark"] #viewRoot .stats .stat:nth-child(4n+2){background:#086F7D!important}
+html[data-theme="dark"] #viewRoot .stats .stat:nth-child(4n+3){background:#A62B3E!important}
+html[data-theme="dark"] #viewRoot .stats .stat:nth-child(4n){background:#90721B!important}
+html[data-theme="dark"] #viewRoot .stats .stat .stat-label,html[data-theme="dark"] #viewRoot .stats .stat .stat-value,html[data-theme="dark"] #viewRoot .stats .stat .stat-foot{color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .list-row,html[data-theme="dark"] #viewRoot .quick-card{background:var(--surface)!important;border-color:var(--line)!important;color:var(--ink)!important}
+html[data-theme="dark"] #viewRoot .list-row b,html[data-theme="dark"] #viewRoot .quick-card b{color:var(--ink)!important}
+html[data-theme="dark"] #viewRoot .notice{background:#48243A!important;color:#FFE5F0!important}
+html[data-theme="dark"] #viewRoot .notice.blue{background:#17434E!important;color:#DFFBFF!important}
+html[data-theme="dark"] #viewRoot .notice.green{background:#244A35!important;color:#E5FFD9!important}
+html[data-theme="dark"] #viewRoot .calc{background:#55491E!important;color:#FFF4C7!important}
+html[data-theme="dark"] #viewRoot .calc .big,html[data-theme="dark"] #viewRoot .calc-cell b{color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .calc-cell{background:var(--surface)!important}
+html[data-theme="dark"] #viewRoot .welcome{background:#9E2359!important}
+html[data-theme="dark"] #viewRoot .welcome h2,html[data-theme="dark"] #viewRoot .welcome p{color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .discovery-shop,html[data-theme="dark"] #viewRoot .discover-search-panel{background:var(--surface)!important;border-color:var(--line)!important}
+html[data-theme="dark"] #viewRoot .discover-next-step{background:#9E2359!important}
+html[data-theme="dark"] #viewRoot .discover-next-step b,html[data-theme="dark"] #viewRoot .discover-next-step p{color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-hero{background:#A92260!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-hero h1,html[data-theme="dark"] #viewRoot .modo-home-v3 .home-hero-copy>p,html[data-theme="dark"] #viewRoot .modo-home-v3 .home-hero .home-kicker{color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-hero h1 em{color:#8BF5FF!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-category:nth-child(6n+1){background:#9E2359!important;color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-category:nth-child(6n+2){background:#086F7D!important;color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-category:nth-child(6n+3){background:#A62B3E!important;color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-category:nth-child(6n+4){background:#90721B!important;color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-category:nth-child(6n+5){background:#9E3C70!important;color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-category:nth-child(6n){background:#086F7D!important;color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-feature-lilac{background:#9E2359!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-feature-mint{background:#086F7D!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-feature-peach{background:#A62B3E!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-feature-copy h3,html[data-theme="dark"] #viewRoot .modo-home-v3 .home-feature-copy>p,html[data-theme="dark"] #viewRoot .modo-home-v3 .home-feature-number,html[data-theme="dark"] #viewRoot .modo-home-v3 .home-feature-links button{color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-tools-band{background:#A62B3E!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-tools-copy h2,html[data-theme="dark"] #viewRoot .modo-home-v3 .home-tools-copy>p,html[data-theme="dark"] #viewRoot .modo-home-v3 .home-tools-band .home-overline{color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-faq-intro{background:#086F7D!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-faq-intro h2,html[data-theme="dark"] #viewRoot .modo-home-v3 .home-faq-intro p,html[data-theme="dark"] #viewRoot .modo-home-v3 .home-faq-intro .home-overline{color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-footer{background:#101F2B!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-footer-lockup .modo-wordmark,html[data-theme="dark"] #viewRoot .modo-home-v3 .home-footer-column>b,html[data-theme="dark"] #viewRoot .modo-home-v3 .home-footer-share>b{color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .modo-home-v3 .home-footer-column button,html[data-theme="dark"] #viewRoot .modo-home-v3 .home-footer-brand p,html[data-theme="dark"] #viewRoot .modo-home-v3 .home-footer-brand>small,html[data-theme="dark"] #viewRoot .modo-home-v3 .home-footer-bottom{color:#C5DCE7!important}
+html[data-theme="dark"] #viewRoot .modo-journey{background:#153B47!important}
+html[data-theme="dark"] #viewRoot .modo-journey-step h3{color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .modo-journey-step p{color:#D5EAF1!important}
+html[data-theme="dark"] #viewRoot .modo-journey-step.is-active .modo-step-number{background:#FF65A7!important;color:#FFFFFF!important}
+html[data-theme="dark"] #viewRoot .modo-journey-step button{color:#FF8CBF!important;border-color:#FF8CBF!important}
+
+/* The colour system still fits smaller screens without shrinking controls */
+@media(max-width:700px){
+ #viewRoot .page-head{padding:25px 20px!important;margin:17px 0 17px!important;border-radius:20px!important}
+ #viewRoot .page-head h1{font-size:clamp(32px,8.5vw,43px)!important}
+ #viewRoot .page-head p{font-size:13px!important}
+ #viewRoot .panel-head{padding:11px 12px!important;margin:0 0 16px!important}
+ #viewRoot .stats .stat{padding:14px!important}
+ #viewRoot .modo-home-v3 .home-hero{background:#FF2587!important}
+ #viewRoot .modo-home-v3 .home-feature-copy{padding:15px 13px!important}
+ #viewRoot .modo-home-v3 .home-feature-copy h3{font-size:17px!important}
+ #viewRoot .modo-home-v3 .home-tools-band{background:#FF405B!important}
+ #viewRoot .modo-home-v3 .home-faq-intro{padding:22px!important}
+}
+
 </style>
 </head>
 <body>
