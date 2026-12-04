@@ -689,13 +689,73 @@ html{scroll-behavior:smooth}body{background:var(--canvas);color:var(--ink);font:
  .final-cta{background:var(--modo-peach)}
 }
 
+
+:root{
+ --ink:#19162D;--ink-2:#403B59;--ink-3:#77728B;--canvas:#F7F5EF;--surface:#fff;--surface-subtle:#EFEEE9;--line:#E4E0D7;
+ --pink:#FF765E;--pink-strong:#7865FF;--pink-deep:#7865FF;--pink-soft:#EAE7FF;--eggplant:#292441;--balloon:#A69AF5;--herring:#E7E3D9;--sticky:#D9EF78;
+ --pos:#247C66;--pos-soft:#DDF2E9;--neg:#B84848;--neg-soft:#FBE5DF;
+ --modo-violet:#7865FF;--modo-teal:#21C8BF;--modo-coral:#FF765E;--modo-apricot:#FFB86A;--modo-mint:#DDF2E9;--modo-lilac:#EAE7FF;--modo-peach:#FFE7D8;--modo-lemon:#D9EF78;
+ --font:ui-rounded,"Avenir Next","Arial Rounded MT Bold",system-ui,sans-serif;
+}
+html{color-scheme:light}
+.modo-wordmark{font-family:ui-rounded,"Avenir Next","Arial Rounded MT Bold",system-ui,sans-serif!important;font-weight:850!important;font-size:30px!important;letter-spacing:-2.2px!important;text-transform:lowercase}
+.modo-wordmark .brand-period{color:var(--modo-teal)!important}
+.mobile-brand .modo-wordmark{font-size:26px!important}.phone-brand .modo-wordmark{font-size:15px!important}.footer-brand .modo-wordmark{font-size:29px!important}
+.theme-toggle{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-width:42px;width:auto;height:40px;padding:0 12px!important;border:1px solid var(--line)!important;border-radius:999px!important;background:var(--surface)!important;color:var(--ink)!important;font-size:12px!important;font-weight:800!important;white-space:nowrap}
+.theme-toggle>span:first-child{font-size:17px;line-height:1}.theme-toggle:hover{background:var(--modo-lilac)!important;border-color:var(--modo-violet)!important}.theme-toggle-label{font-size:11px}
+.campaign-hero{background:var(--modo-coral)}.campaign-copy h1{letter-spacing:-.055em}.campaign-kicker{background:rgba(255,255,255,.82);border-color:#19162D22;color:#19162D}
+.hero-note.one{background:#fff}.hero-note.two{background:var(--modo-lemon)}
+.category-rail button:nth-child(1) .category-icon{background:var(--modo-lilac)}.category-rail button:nth-child(2) .category-icon{background:var(--modo-lemon)}.category-rail button:nth-child(3) .category-icon{background:var(--modo-peach)}.category-rail button:nth-child(4) .category-icon{background:var(--modo-mint)}.category-rail button:nth-child(5) .category-icon{background:#F8DDD7}
+.feature-band{background:var(--modo-lemon)}.feature-band-copy .eyebrow{color:#59612C}.split-feature.budget{background:var(--modo-lilac)}.split-feature.owned{background:var(--modo-mint)}.split-feature .eyebrow{color:var(--modo-violet)}
+.app-story{background:var(--eggplant)}.app-story:after{background:var(--modo-teal)}.app-story-note{background:var(--modo-lemon);color:#19162D}.phone-widget{background:var(--modo-lilac)}.phone-widget b{color:#19162D}.phone-list i{background:var(--modo-peach)}
+.final-cta{background:var(--modo-peach)}.final-cta:after{color:var(--modo-apricot)}.final-cta p{color:#5C4B50}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#393258}.btn-soft{background:var(--modo-lilac);color:var(--ink)}.badge.good{background:var(--pos-soft);color:var(--pos)}.badge.warn{background:var(--modo-lemon);color:var(--ink)}.status-text.status-good{color:var(--pos)}
+.attention-panel,.attention-section{background:var(--modo-lemon)}.attention-panel h3{border-bottom-color:#C5D97D}.attention-item{border-bottom-color:#C5D97D}.attention-section .attention-list{border-top-color:#C5D97D}.attention-section .attention-row{border-bottom-color:#C5D97D}
+.home-search button{background:var(--modo-violet)}.home-search button:hover{background:#5A48E6}.category-rail button:hover{border-color:var(--modo-violet)}
+.shop-shortcuts button:nth-child(1) .shortcut-icon{background:var(--modo-lilac)}.shop-shortcuts button:nth-child(2) .shortcut-icon{background:var(--modo-lemon)}.shop-shortcuts button:nth-child(3) .shortcut-icon{background:var(--modo-peach)}.shop-shortcuts button:nth-child(4) .shortcut-icon{background:var(--modo-mint)}.shop-shortcuts button:nth-child(5) .shortcut-icon{background:#F8DDD7}
+html[data-theme="dark"]{
+ color-scheme:dark;--ink:#F4F1FF;--ink-2:#D3CFE1;--ink-3:#A39EB8;--canvas:#11111B;--surface:#1B1B29;--surface-subtle:#242435;--line:#37364A;
+ --pink:#FF8D79;--pink-strong:#A194FF;--pink-deep:#A194FF;--pink-soft:#302B4A;--eggplant:#1B1930;--balloon:#A69AF5;--herring:#323244;--sticky:#3A4727;
+ --pos:#77D8B1;--pos-soft:#1E3C34;--neg:#FF9A91;--neg-soft:#482B35;
+ --modo-violet:#A194FF;--modo-teal:#53DDD1;--modo-coral:#FF907D;--modo-apricot:#FFC47D;--modo-mint:#1C3C33;--modo-lilac:#302B4A;--modo-peach:#49312D;--modo-lemon:#3A4727;
+}
+html[data-theme="dark"] body,html[data-theme="dark"] .app,html[data-theme="dark"] .main,html[data-theme="dark"] .content{background:var(--canvas);color:var(--ink)}
+html[data-theme="dark"] .topbar,html[data-theme="dark"] .section-nav,html[data-theme="dark"] .mobile-nav{background:rgba(22,21,34,.97);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .desktop-nav button{color:var(--ink-2)}html[data-theme="dark"] .desktop-nav button:hover,html[data-theme="dark"] .section-nav-inner button:hover{background:var(--surface-subtle);color:var(--ink)}html[data-theme="dark"] .desktop-nav button.active{background:var(--modo-violet);color:#17142C}
+html[data-theme="dark"] .section-nav-inner button{color:var(--ink-3)}html[data-theme="dark"] .section-nav-inner button.active{border-bottom-color:var(--modo-teal);color:var(--ink)}
+html[data-theme="dark"] .top-actions button,html[data-theme="dark"] .tools-menu summary,html[data-theme="dark"] .tools-menu-pop,html[data-theme="dark"] .tools-menu-pop button,html[data-theme="dark"] .panel,html[data-theme="dark"] .stat,html[data-theme="dark"] .home-bottom .home-section,html[data-theme="dark"] .watch-section,html[data-theme="dark"] .category-rail button,html[data-theme="dark"] .offer-rank-row,html[data-theme="dark"] .target-row,html[data-theme="dark"] .product-card,html[data-theme="dark"] .modal,html[data-theme="dark"] .table-wrap{background:var(--surface);border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .tools-menu-pop button:hover{background:var(--surface-subtle)}html[data-theme="dark"] .tools-menu summary{color:var(--ink)}
+html[data-theme="dark"] .theme-toggle{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}html[data-theme="dark"] .theme-toggle:hover{background:var(--surface-subtle)!important}
+html[data-theme="dark"] .page-head h1,html[data-theme="dark"] .page-head p,html[data-theme="dark"] .panel h2,html[data-theme="dark"] .panel h3,html[data-theme="dark"] .stat-value,html[data-theme="dark"] .list-row b,html[data-theme="dark"] .list-row strong,html[data-theme="dark"] .section-topline h2,html[data-theme="dark"] .story-copy h2,html[data-theme="dark"] .home-section-heading h2,html[data-theme="dark"] .compare-results-head h2,html[data-theme="dark"] .offer-rank-price>strong,html[data-theme="dark"] .target-price b,html[data-theme="dark"] .target-row strong,html[data-theme="dark"] .step-card h3,html[data-theme="dark"] .final-cta h2{color:var(--ink)}
+html[data-theme="dark"] .field label,html[data-theme="dark"] .hint,html[data-theme="dark"] .list-row small,html[data-theme="dark"] .section-topline p,html[data-theme="dark"] .story-copy p,html[data-theme="dark"] .offer-rank-main p,html[data-theme="dark"] .offer-rank-main>small,html[data-theme="dark"] .step-card p,html[data-theme="dark"] .watch-main small,html[data-theme="dark"] .empty{color:var(--ink-3)}
+html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .field textarea,html[data-theme="dark"] .home-search,html[data-theme="dark"] .product-card,html[data-theme="dark"] .product-photo{background:var(--surface-subtle);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .field input::placeholder,html[data-theme="dark"] .field textarea::placeholder,html[data-theme="dark"] .home-search input::placeholder{color:#9C97AB}html[data-theme="dark"] .home-search input{color:var(--ink)}
+html[data-theme="dark"] .home-search button{background:var(--modo-violet);color:#151327}html[data-theme="dark"] .btn-dark{background:var(--modo-violet);color:#17142B}html[data-theme="dark"] .btn-dark:hover{background:#B1A6FF}
+html[data-theme="dark"] .btn-soft{background:var(--modo-lilac);color:var(--ink)}html[data-theme="dark"] .btn-white{background:var(--surface);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .badge{background:var(--herring);color:var(--ink-2)}html[data-theme="dark"] .badge.good{background:var(--pos-soft);color:var(--pos)}html[data-theme="dark"] .badge.bad{background:var(--neg-soft);color:var(--neg)}html[data-theme="dark"] .badge.warn{background:var(--modo-lemon);color:#212319}
+html[data-theme="dark"] .lowest-label{background:var(--modo-violet);color:#16142A}html[data-theme="dark"] .offer-rank-row:first-child{background:#29253F;border-color:#494264}html[data-theme="dark"] .offer-rank-index{color:#C1B8FF}
+html[data-theme="dark"] .attention-section,html[data-theme="dark"] .attention-panel{background:var(--modo-lemon);color:#23251A}
+html[data-theme="dark"] .attention-section h2,html[data-theme="dark"] .attention-section .eyebrow,html[data-theme="dark"] .attention-section .attention-copy b,html[data-theme="dark"] .attention-section .attention-copy small,html[data-theme="dark"] .attention-panel h3{color:#23251A}
+html[data-theme="dark"] .attention-section .attention-row,html[data-theme="dark"] .attention-panel h3,html[data-theme="dark"] .attention-item{border-color:#6D7E40}html[data-theme="dark"] .attention-section .row-action{background:#F5F7E5;color:#23251A}
+html[data-theme="dark"] .money-summary{background:#302B4A;color:var(--ink)}html[data-theme="dark"] .money-summary-main>span,html[data-theme="dark"] .money-summary-main small,html[data-theme="dark"] .money-summary-side span{color:#CEC8E8}html[data-theme="dark"] .money-summary-side b{color:#fff}html[data-theme="dark"] .money-number{color:#fff}
+html[data-theme="dark"] .notice{background:var(--surface-subtle);border-color:var(--line);color:var(--ink-2)}html[data-theme="dark"] .notice strong{color:var(--ink)}html[data-theme="dark"] .notice.green{background:var(--pos-soft);border-color:#315746;color:var(--ink-2)}html[data-theme="dark"] .notice.blue{background:#25263C;border-color:#3D3F61;color:var(--ink-2)}
+html[data-theme="dark"] .calc{background:#302B4A;color:var(--ink)}html[data-theme="dark"] .calc .big{color:var(--ink)}html[data-theme="dark"] .calc-cell{background:#191829}html[data-theme="dark"] .calc-cell span{color:#D0CBE0}html[data-theme="dark"] .calc-cell b{color:#fff}
+html[data-theme="dark"] .table-wrap th{color:var(--ink-3);border-color:var(--line)}html[data-theme="dark"] .table-wrap td{color:var(--ink-2);border-color:var(--line)}html[data-theme="dark"] .table-wrap tr{background:var(--surface)}
+html[data-theme="dark"] .product-care-links .inline-link{color:var(--modo-teal);border-color:var(--modo-teal)}html[data-theme="dark"] .product-photo figcaption{background:#19162D;color:#fff}html[data-theme="dark"] .product-card-body{background:var(--surface)}html[data-theme="dark"] .empty-visual{background:var(--modo-lilac)}
+html[data-theme="dark"] .app-story{background:#25213C}html[data-theme="dark"] .app-story:after{background:var(--modo-teal)}
+html[data-theme="dark"] .final-cta{background:var(--modo-peach)}html[data-theme="dark"] .final-cta h2,html[data-theme="dark"] .final-cta p{color:#2D2031}
+html[data-theme="dark"] .home-footer{border-color:var(--line)}html[data-theme="dark"] .footer-col button,html[data-theme="dark"] .footer-note,html[data-theme="dark"] .footer-brand p{color:var(--ink-3)}
+html[data-theme="dark"] .modal-bg{background:#080812C9}html[data-theme="dark"] .modal h2,html[data-theme="dark"] .modal p{color:var(--ink)}html[data-theme="dark"] .toast{background:var(--modo-violet);color:#17142B}
+html[data-theme="dark"] :focus-visible{outline-color:var(--modo-teal)}
+@media(max-width:700px){.theme-toggle{width:37px;min-width:37px;height:36px;padding:0!important;border-radius:50%!important}.theme-toggle-label{display:none}.modo-wordmark{font-size:24px!important}}
+
 </style>
 </head>
 <body>
 <div id="pageProgress" aria-hidden="true"></div>
 <div class="app">
 <aside class="sidebar">
- <a class="brand-lockup sidebar-brand" href="#" data-view="overview" aria-label="MODO home"><svg class="modo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 34V16.4c0-4.1 5.1-5.8 7.7-2.6L24 26" fill="none" stroke="#655BE9" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26l9.3-12.2c2.7-3.5 7.7-1.6 7.7 2.8V34" fill="none" stroke="#FF826F" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="37" r="3.1" fill="#FFB86A"/></svg><span class="modo-wordmark">MODO<span class="brand-period">.</span></span></a>
+ <a class="brand-lockup sidebar-brand" href="#" data-view="overview" aria-label="MODO home"><svg class="modo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 34V16.4c0-4.1 5.1-5.8 7.7-2.6L24 26" fill="none" stroke="#7865FF" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26l9.3-12.2c2.7-3.5 7.7-1.6 7.7 2.8V34" fill="none" stroke="#21C8BF" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="37" r="3.1" fill="#FF765E"/></svg><span class="modo-wordmark">modo<span class="brand-period">.</span></span></a>
  <div class="workspace-label">Your workspace</div>
  <nav class="nav" id="sideNav">
   <button class="active" data-view="overview"><span class="ico">⌂</span>Overview</button>
@@ -721,7 +781,7 @@ html{scroll-behavior:smooth}body{background:var(--canvas);color:var(--ink);font:
 </aside>
 <main class="main">
  <header class="topbar">
-  <a class="brand-lockup mobile-brand" href="#" data-view="overview" aria-label="MODO home"><svg class="modo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 34V16.4c0-4.1 5.1-5.8 7.7-2.6L24 26" fill="none" stroke="#655BE9" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26l9.3-12.2c2.7-3.5 7.7-1.6 7.7 2.8V34" fill="none" stroke="#FF826F" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="37" r="3.1" fill="#FFB86A"/></svg><span class="modo-wordmark">MODO<span class="brand-period">.</span></span></a>
+  <a class="brand-lockup mobile-brand" href="#" data-view="overview" aria-label="MODO home"><svg class="modo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 34V16.4c0-4.1 5.1-5.8 7.7-2.6L24 26" fill="none" stroke="#7865FF" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26l9.3-12.2c2.7-3.5 7.7-1.6 7.7 2.8V34" fill="none" stroke="#21C8BF" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="37" r="3.1" fill="#FF765E"/></svg><span class="modo-wordmark">modo<span class="brand-period">.</span></span></a>
   <nav class="desktop-nav primary-nav" aria-label="Main navigation">
    <button class="active" data-view="overview" data-section="home">Home</button>
    <button data-view="offers" data-section="shop">Shop</button>
@@ -729,6 +789,7 @@ html{scroll-behavior:smooth}body{background:var(--canvas);color:var(--ink);font:
    <button data-view="passport" data-section="owned">Owned</button>
   </nav>
   <div class="top-actions">
+   <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span aria-hidden="true">☾</span><span class="theme-toggle-label">Dark</span></button>
    <button id="globalSearchBtn" aria-label="Search MODO">⌕ <span class="search-label">Paste a link or search</span> <kbd>⌘K</kbd></button>
    <button id="quickAddBtn" aria-label="Quick add">＋ <span>Add</span></button>
    <button class="reminder-link" id="remindersBtn" data-view="reminders" aria-label="Reminders">♧ <span>Reminders</span><i id="reminderCount"></i></button>
@@ -768,6 +829,7 @@ html{scroll-behavior:smooth}body{background:var(--canvas);color:var(--ink);font:
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-bg" id="confirmBg"><div class="modal"><h2 id="confirmTitle">Confirm action</h2><p id="confirmText"></p><div class="modal-actions"><button class="btn btn-white" id="confirmNo">Cancel</button><button class="btn btn-dark" id="confirmYes">Confirm</button></div></div></div>
 <script>
+
 (() => {
 'use strict';
 const KEY='modo_workspace_v2';
@@ -778,6 +840,34 @@ const defaults={
 };
 let db=loadData(),view='overview',filterOffers='All',pendingConfirm=null,prefillOfferProduct='',commandIndex=0,commandItems=[];
 const $=s=>document.querySelector(s);
+
+const APPEARANCE_KEY='modo_appearance_v1';
+function preferredAppearance(){
+ try{const saved=localStorage.getItem(APPEARANCE_KEY);if(saved==='light'||saved==='dark')return saved;}catch(e){}
+ return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+}
+function applyAppearance(theme,persist=false){
+ const next=theme==='dark'?'dark':'light';
+ document.documentElement.dataset.theme=next;
+ document.documentElement.style.colorScheme=next;
+ const button=$('#themeToggle');
+ if(button){
+  const dark=next==='dark';
+  button.innerHTML=dark?'<span aria-hidden="true">☀</span><span class="theme-toggle-label">Light</span>':'<span aria-hidden="true">☾</span><span class="theme-toggle-label">Dark</span>';
+  button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+  button.title=dark?'Switch to light mode':'Switch to dark mode';
+  button.setAttribute('aria-pressed',String(dark));
+ }
+ if(persist){try{localStorage.setItem(APPEARANCE_KEY,next)}catch(e){toast('Theme changed, but this browser could not save the preference.')}}
+}
+applyAppearance(preferredAppearance());
+$('#themeToggle')?.addEventListener('click',()=>applyAppearance(document.documentElement.dataset.theme==='dark'?'light':'dark',true));
+if(window.matchMedia){
+ const systemAppearance=window.matchMedia('(prefers-color-scheme: dark)');
+ const onSystemAppearance=e=>{let saved=null;try{saved=localStorage.getItem(APPEARANCE_KEY)}catch(err){}if(saved!=='light'&&saved!=='dark')applyAppearance(e.matches?'dark':'light')};
+ if(systemAppearance.addEventListener)systemAppearance.addEventListener('change',onSystemAppearance);
+}
+
 const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(Number(n)||0);
 const shortMoney=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(n)||0);
 const today=()=>new Date().toISOString().slice(0,10);
@@ -858,10 +948,10 @@ function overview(){
   '<section class="editorial-section reveal"><div class="section-topline"><div><div class="eyebrow">AFTER CHECKOUT</div><h2>More than a purchase.</h2></div><p>Keep useful details together after you buy — from return deadlines to the warranty information you save.</p></div><div class="split-feature-grid"><article class="split-feature budget"><div><div class="eyebrow">YOUR PRICE WATCH</div><h3>Buy when it feels right.</h3><p>Set a target price and record what you spot. MODO compares the numbers you enter.</p></div><img class="feature-visual" src="https://images.pexels.com/photos/8038326/pexels-photo-8038326.jpeg?cs=srgb&dl=pexels-pavel-danilyuk-8038326.jpg&fm=jpg" alt="Headphones"><button class="feature-link" data-view="deals">Track a product →</button></article><article class="split-feature owned"><div><div class="eyebrow">YOUR PRODUCT RECORDS</div><h3>Know what you own.</h3><p>Save model details, serial numbers, manuals and warranty dates in one place.</p></div><img class="feature-visual" src="https://images.pexels.com/photos/36040627/pexels-photo-36040627.jpeg?cs=srgb&dl=pexels-nguyendesigner-36040627.jpg&fm=jpg" alt="Cream espresso machine"><button class="feature-link" data-view="passport">Add a product →</button></article></div></section>'+
   '<section class="user-data-section reveal"><div class="section-topline"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Everything in its place.</h2></div><p>Things MODO can organise using the information you add.</p></div><div class="data-list"><article class="data-item"><span class="data-icon">⌕</span><b>Comparisons</b><p>'+db.offers.length+' offer'+(db.offers.length===1?'':'s')+' saved in this browser</p></article><article class="data-item"><span class="data-icon">↘</span><b>Price targets</b><p>'+db.targets.length+' product'+(db.targets.length===1?'':'s')+' on your watchlist</p></article><article class="data-item"><span class="data-icon">▣</span><b>Products owned</b><p>'+db.passports.length+' product record'+(db.passports.length===1?'':'s')+' saved</p></article></div></section>'+
   '<section class="editorial-section reveal"><div class="section-topline"><div><div class="eyebrow">ON YOUR RADAR</div><h2>Your price watch.</h2></div><button class="btn btn-white" data-view="deals">Open price watch →</button></div>'+targetRows+'</section>'+
-  '<section class="app-story reveal"><div class="app-story-copy"><div class="eyebrow">YOUR SHOPPING, ORGANISED</div><h2>One place to come back to.</h2><p>Keep comparisons, targets, budgets, returns and product records together. Your workspace saves in this browser, and you can export a backup any time.</p><button class="btn btn-soft" data-view="overview">Explore your MODO home →</button></div><div class="app-story-visual"><div class="phone-shell"><div class="phone-screen"><div class="phone-brand"><svg class="modo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 34V16.4c0-4.1 5.1-5.8 7.7-2.6L24 26" fill="none" stroke="#655BE9" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26l9.3-12.2c2.7-3.5 7.7-1.6 7.7 2.8V34" fill="none" stroke="#FF826F" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="37" r="3.1" fill="#FFB86A"/></svg><span class="modo-wordmark">MODO<span class="brand-period">.</span></span></div><div class="phone-greeting">YOUR SHOPPING OVERVIEW</div>'+moneyView+'<div class="phone-list"><div><i>↘</i> Price watch <b>'+db.targets.length+'</b></div><div><i>↩</i> Returns <b>'+db.returns.length+'</b></div><div><i>▣</i> Products <b>'+db.passports.length+'</b></div><div><i>€</i> Subscriptions <b>'+db.subscriptions.length+'</b></div></div></div></div><div class="app-story-note">'+attention+' item'+(attention===1?'':'s')+' need attention</div></div></section>'+
+  '<section class="app-story reveal"><div class="app-story-copy"><div class="eyebrow">YOUR SHOPPING, ORGANISED</div><h2>One place to come back to.</h2><p>Keep comparisons, targets, budgets, returns and product records together. Your workspace saves in this browser, and you can export a backup any time.</p><button class="btn btn-soft" data-view="overview">Explore your MODO home →</button></div><div class="app-story-visual"><div class="phone-shell"><div class="phone-screen"><div class="phone-brand"><svg class="modo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 34V16.4c0-4.1 5.1-5.8 7.7-2.6L24 26" fill="none" stroke="#7865FF" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26l9.3-12.2c2.7-3.5 7.7-1.6 7.7 2.8V34" fill="none" stroke="#21C8BF" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="37" r="3.1" fill="#FF765E"/></svg><span class="modo-wordmark">modo<span class="brand-period">.</span></span></div><div class="phone-greeting">YOUR SHOPPING OVERVIEW</div>'+moneyView+'<div class="phone-list"><div><i>↘</i> Price watch <b>'+db.targets.length+'</b></div><div><i>↩</i> Returns <b>'+db.returns.length+'</b></div><div><i>▣</i> Products <b>'+db.passports.length+'</b></div><div><i>€</i> Subscriptions <b>'+db.subscriptions.length+'</b></div></div></div></div><div class="app-story-note">'+attention+' item'+(attention===1?'':'s')+' need attention</div></div></section>'+
   '<section class="how-it-works reveal"><article class="step-card"><div class="step-num">01</div><h3>Find something</h3><p>Paste a product link or enter details from an offer you found.</p></article><article class="step-card"><div class="step-num">02</div><h3>Compare and plan</h3><p>Check total prices, set a target and see how a purchase fits your budget.</p></article><article class="step-card"><div class="step-num">03</div><h3>Keep the details</h3><p>Save warranty notes, return deadlines and reminders for later.</p></article></section>'+
   '<section class="final-cta reveal"><div class="final-cta-copy"><h2>Make your next purchase a smarter one.</h2><p>Start with a product you are already thinking about.</p></div><button class="btn btn-dark" data-view="offers">Compare your first product →</button></section>'+
-  '<footer class="home-footer"><div class="footer-brand"><span class="brand-lockup footer-lockup"><svg class="modo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 34V16.4c0-4.1 5.1-5.8 7.7-2.6L24 26" fill="none" stroke="#655BE9" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26l9.3-12.2c2.7-3.5 7.7-1.6 7.7 2.8V34" fill="none" stroke="#FF826F" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="37" r="3.1" fill="#FFB86A"/></svg><span class="modo-wordmark">MODO<span class="brand-period">.</span></span></span><p>Your personal shopping and purchase workspace.</p></div><div class="footer-col"><b>SHOP</b><button data-view="offers">Compare offers</button><button data-view="deals">Price watch</button><button data-view="basket">Basket optimiser</button><button data-view="groups">Group lists</button></div><div class="footer-col"><b>MONEY & OWNED</b><button data-view="money">Budget</button><button data-view="subscriptions">Subscriptions</button><button data-view="passport">Products & warranties</button><button data-view="returns">Returns</button></div><div class="footer-col"><b>YOUR SPACE</b><button data-view="reminders">Reminders</button><button data-view="memory">Preferences</button><button data-view="negotiator">Negotiator</button></div></footer>'+
+  '<footer class="home-footer"><div class="footer-brand"><span class="brand-lockup footer-lockup"><svg class="modo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 34V16.4c0-4.1 5.1-5.8 7.7-2.6L24 26" fill="none" stroke="#7865FF" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26l9.3-12.2c2.7-3.5 7.7-1.6 7.7 2.8V34" fill="none" stroke="#21C8BF" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="37" r="3.1" fill="#FF765E"/></svg><span class="modo-wordmark">modo<span class="brand-period">.</span></span></span><p>Your personal shopping and purchase workspace.</p></div><div class="footer-col"><b>SHOP</b><button data-view="offers">Compare offers</button><button data-view="deals">Price watch</button><button data-view="basket">Basket optimiser</button><button data-view="groups">Group lists</button></div><div class="footer-col"><b>MONEY & OWNED</b><button data-view="money">Budget</button><button data-view="subscriptions">Subscriptions</button><button data-view="passport">Products & warranties</button><button data-view="returns">Returns</button></div><div class="footer-col"><b>YOUR SPACE</b><button data-view="reminders">Reminders</button><button data-view="memory">Preferences</button><button data-view="negotiator">Negotiator</button></div></footer>'+
   '<div class="footer-note"><span>© '+new Date().getFullYear()+' MODO. Personal shopping, made clearer.</span><span>Saved locally in your browser · No bank connection</span></div>'+
  '</div>';
 }function offersPage(){
@@ -1029,6 +1119,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());const next=obj.data||obj;const arrays=['targets','offers','basketStores','returns','subscriptions','passports','reminders','groups'];if(!next||typeof next!=='object'||arrays.some(k=>!Array.isArray(next[k])))throw new Error('Invalid MODO backup');ask('Replace this browser workspace?','Importing will replace the data currently saved in this browser.',()=>{db={...structuredClone(defaults),...next,profile:{...defaults.profile,...(next.profile||{})},money:{...defaults.money,...(next.money||{})}};save();render();toast('MODO backup imported.')})}catch(err){toast('That file does not look like a complete MODO backup.')}e.target.value=''});
 render();
 })();
+
 </script>
 </body>
 </html>
