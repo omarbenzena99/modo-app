@@ -222,6 +222,233 @@ body{background:radial-gradient(ellipse at 2% 5%,#ffe4ee 0,transparent 25%),radi
  .panel{padding:17px}
 }
 
+
+/* MODO editorial commerce system — neutral, useful, data-first */
+:root{
+ --ink:#19191d;--muted:#77777f;--line:#e7e6e3;--paper:#faf9f6;--white:#fff;
+ --amber:#e0a12a;--amber-soft:#fbf1db;--green:#287a54;--red:#b94747;--shadow:none;
+ --radius:12px;--modo-layout-radius:12px;
+}
+html{scroll-behavior:smooth}
+body{
+ background:#faf9f6;
+ color:#19191d;
+ font-family:'DM Sans',sans-serif;
+}
+body:before{display:none}
+.app{background:#faf9f6}
+.topbar{
+ position:sticky;top:0;z-index:50;
+ height:70px;padding:0 clamp(16px,4.5vw,68px);
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:30px;
+ background:rgba(250,249,246,.96);
+ border-bottom:1px solid #e7e6e3;box-shadow:none;
+ backdrop-filter:blur(16px);
+}
+.mobile-brand{display:block;color:#18181c;text-decoration:none;font:800 25px Manrope,sans-serif;letter-spacing:-1.7px;white-space:nowrap}
+.mobile-brand span{color:#d79525}
+.desktop-nav{display:flex;justify-content:center;align-items:center;gap:8px;min-width:0;overflow:visible}
+.desktop-nav button{
+ padding:9px 14px;border:0;border-radius:8px;background:transparent;
+ color:#66666d;font-size:12px;font-weight:700;white-space:nowrap;
+}
+.desktop-nav button:hover{background:#efeee9;color:#19191d}
+.desktop-nav button.active{background:#19191d;color:#fff}
+.top-actions{display:flex;align-items:center;gap:7px;justify-self:end}
+.top-actions button{height:36px;border:1px solid #e5e3df;background:#fff;color:#25252a;border-radius:8px;padding:0 12px;font-size:11px;font-weight:700;white-space:nowrap}
+.top-actions #globalSearchBtn{display:flex;align-items:center;gap:9px;min-width:205px;text-align:left;background:#fff;color:#77777f}
+.top-actions #globalSearchBtn kbd{margin-left:auto;border:1px solid #e9e7e3;background:#f8f7f4;padding:2px 5px;border-radius:4px;font:600 9px 'DM Sans';color:#888}
+.top-actions #quickAddBtn{background:#19191d;color:#fff;border-color:#19191d}
+.top-actions .reminder-link{position:relative;display:flex;align-items:center;gap:7px}
+.top-actions .reminder-link i{font-style:normal;color:#fff;background:#d79525;border-radius:10px;min-width:16px;height:16px;display:grid;place-items:center;font-size:9px}
+.top-actions .reminder-link i[hidden]{display:none}
+.top-actions .avatar{width:34px;min-width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center;background:#eeeae2;color:#29251d;font-size:11px}
+.tools-menu{position:relative}
+.tools-menu summary{list-style:none;width:36px;height:36px;border:1px solid #e5e3df;border-radius:8px;background:#fff;display:grid;place-items:center;cursor:pointer;color:#777;font-weight:800;letter-spacing:1px}
+.tools-menu summary::-webkit-details-marker{display:none}
+.tools-menu[open] .tools-menu-pop{display:grid}
+.tools-menu-pop{display:none;position:absolute;right:0;top:43px;z-index:70;width:170px;padding:6px;border:1px solid #e7e6e3;border-radius:10px;background:#fff;box-shadow:0 12px 30px #19191912;gap:3px}
+.tools-menu-pop button{border:0;background:#fff;text-align:left;height:auto;padding:10px;border-radius:7px;font-size:11px}
+.tools-menu-pop button:hover{background:#f5f4f0}
+.section-nav{position:sticky;top:70px;z-index:35;background:#faf9f6;border-bottom:1px solid #eceae5}
+.section-nav.is-empty{display:none}
+.section-nav-inner{max-width:1320px;margin:0 auto;padding:0 clamp(18px,3vw,34px);display:flex;align-items:center;gap:22px;min-height:45px}
+.section-nav-inner button{height:45px;border:0;border-bottom:2px solid transparent;background:transparent;color:#77777f;font-size:11px;font-weight:600;padding:0 2px}
+.section-nav-inner button:hover{color:#19191d}
+.section-nav-inner button.active{border-bottom-color:#19191d;color:#19191d;font-weight:800}
+.content{width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(18px,3vw,34px)}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:32px 0 23px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;min-height:0}
+.page-head:after{display:none}
+.page-head-copy{position:relative;z-index:1;min-width:0}
+.page-head .eyebrow.phase-label{display:inline-flex;width:max-content;padding:0;margin:0 0 6px;background:none;color:#9a6b26;border-radius:0;font-size:9px;letter-spacing:.13em}
+.page-head .eyebrow.phase-spending{background:none;color:#9a6b26}
+.page-head .eyebrow.phase-after{background:none;color:#477257}
+.page-head .eyebrow.phase-overview{background:none;color:#77777f}
+.page-head h1{font:700 clamp(29px,3vw,38px)/1.1 'DM Sans',sans-serif;letter-spacing:-1.5px;margin:5px 0 7px;color:#19191d}
+.page-head p{max-width:690px;color:#77777f;font-size:12px;line-height:1.6}
+.page-head .head-actions{position:relative;z-index:1;align-self:flex-end}
+.panel,.stat{border-radius:12px;background:#fff;border:1px solid #e7e6e3;box-shadow:none;padding:20px}
+.panel h2,.panel h3{font:700 15px 'DM Sans',sans-serif;letter-spacing:-.25px}
+.panel-head{margin-bottom:13px}
+.stat{padding:16px}
+.stat-value{font:700 26px 'DM Sans',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.btn{border-radius:8px;box-shadow:none!important;transform:none!important;padding:10px 14px}
+.btn-dark{background:#19191d;color:#fff}
+.btn-dark:hover{background:#333}
+.btn-soft{background:#fbf1db;color:#805719}
+.btn-white{background:#fff;border:1px solid #e5e3df}
+.field input,.field select,.field textarea{border-radius:8px;border-color:#e4e2de;background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#d6a64c;box-shadow:0 0 0 3px #f6eddb}
+.grid.columns{grid-template-columns:minmax(280px,.78fr) minmax(0,1.42fr);gap:16px;align-items:start}
+.list{gap:0}
+.list-row{border:0;border-bottom:1px solid #eeece7;border-radius:0;padding:14px 2px;background:transparent;box-shadow:none}
+.list-row:last-child{border-bottom:0}
+.notice{border-radius:8px;background:#f3f2ee;border-color:#e8e6e0}
+.badge{border-radius:5px;background:#f2f1ed;color:#696960}
+.badge.good{background:#e8f2eb;color:#287a54}
+.badge.warn{background:#fbf1db;color:#92641c}
+.badge.bad{background:#f8e9e6;color:#a64e43}
+.money,.money-number,.stat-value{font-variant-numeric:tabular-nums}
+.table-wrap table{min-width:540px}
+th{font-variant-numeric:tabular-nums}
+td{font-variant-numeric:tabular-nums}
+.attention-panel{margin:0;padding:0;background:#fff;border:1px solid #e7e6e3;border-radius:12px;box-shadow:none}
+.attention-panel h3{padding:15px 17px;margin:0;border-bottom:1px solid #eeece7}
+.attention-item{padding:12px 17px;border-top:0;border-bottom:1px solid #eeece7;background:#fff}
+.attention-item:last-child{border-bottom:0}
+.attention-item small{font-variant-numeric:tabular-nums}
+.mobile-nav{display:none}
+.home-page{padding-bottom:32px}
+.home-intro{padding:54px 0 36px;border-bottom:1px solid #e7e6e3;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.72fr);align-items:end;gap:40px}
+.home-intro .eyebrow{color:#9a6b26;font-size:9px;letter-spacing:.15em}
+.home-intro h1{font:700 clamp(38px,5vw,60px)/1.02 'DM Sans',sans-serif;letter-spacing:-3px;margin:12px 0 12px;max-width:660px}
+.home-intro h1 span{color:#85837e}
+.home-intro p{margin:0;color:#77777f;max-width:490px;font-size:13px;line-height:1.65}
+.home-search{height:52px;padding:5px;display:flex;align-items:center;gap:9px;border:1px solid #dedcd6;border-radius:9px;background:#fff}
+.home-search>span{padding-left:9px;font-size:18px;color:#777}
+.home-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0 3px;font-size:11px;color:#19191d}
+.home-search input::placeholder{color:#98968f}
+.home-search button{height:40px;padding:0 15px;border:0;border-radius:7px;background:#19191d;color:#fff;font-size:10px;font-weight:800;white-space:nowrap}
+.home-section{min-width:0}
+.home-section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:12px}
+.home-section-heading .eyebrow{font-size:9px;letter-spacing:.14em;color:#9a6b26;margin-bottom:6px}
+.home-section-heading h2{font:700 21px 'DM Sans',sans-serif;letter-spacing:-.7px;margin:0;color:#19191d}
+.count-label{display:inline-grid;place-items:center;margin-left:4px;vertical-align:middle;min-width:22px;height:22px;border-radius:50%;background:#efeee9;color:#5f5e59;font:700 10px 'DM Sans';letter-spacing:0}
+.home-section-heading .text-action{font-size:10px}
+.home-section{margin-top:30px}
+.home-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:38px;margin-top:12px;padding-top:24px;border-top:1px solid #e7e6e3}
+.attention-list,.watch-list,.recent-offers{border-top:1px solid #e7e6e3}
+.attention-row,.watch-row,.recent-offer-row{min-height:62px;display:flex;align-items:center;gap:14px;border-bottom:1px solid #e7e6e3;padding:10px 2px}
+.attention-symbol{width:29px;height:29px;display:grid;place-items:center;background:#f2f1ed;border-radius:7px;color:#55534d;font-size:13px;flex-shrink:0}
+.attention-copy,.watch-main{min-width:0;flex:1}
+.attention-copy b,.watch-main b,.recent-offer-row b{display:block;font-size:11px;font-weight:700;overflow-wrap:anywhere}
+.attention-copy small,.watch-main small,.recent-offer-row small{display:block;margin-top:4px;color:#85847d;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+.row-action,.text-action{border:0;background:transparent;color:#25252a;font-size:10px;font-weight:800;white-space:nowrap;padding:7px 2px}
+.row-action:hover,.text-action:hover{text-decoration:underline;text-underline-offset:3px}
+.watch-target{min-width:82px;display:grid;gap:3px}
+.watch-target span,.money-summary-side span{font-size:9px;color:#85847d}
+.watch-target b{font-size:12px;font-variant-numeric:tabular-nums}
+.status-text{font-size:9px;color:#85847d;white-space:nowrap}
+.status-text.status-good{color:#287a54;font-weight:800}
+.quiet-empty{padding:20px 2px;display:grid;gap:7px;color:#85847d;font-size:10px;line-height:1.5}
+.quiet-empty b{font-size:12px;color:#29292d}
+.quiet-empty .text-action{justify-self:start}
+.money-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.8fr);gap:12px;padding:16px 0;border-top:1px solid #e7e6e3}
+.money-summary-main{display:grid;align-content:start;gap:6px}
+.money-summary-main>span{font-size:9px;color:#85847d;font-weight:800;letter-spacing:.08em}
+.money-number{font:700 26px 'DM Sans',sans-serif;letter-spacing:-.8px;color:#19191d}
+.money-number.negative{color:#b94747}
+.money-summary-main small{font-size:9px;color:#85847d;line-height:1.4}
+.money-summary-side{display:grid;gap:9px;align-content:start}
+.money-summary-side div{display:flex;justify-content:space-between;gap:8px}
+.money-summary-side b{font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.money-summary>.text-action{grid-column:1/-1;justify-self:start;padding:2px 0}
+.recent-offer-row{justify-content:space-between}
+.home-footnote{margin-top:28px;padding-top:14px;border-top:1px solid #e7e6e3;color:#96948d;font-size:9px;line-height:1.5}
+@media(max-width:1050px){
+ .topbar{gap:14px;padding:0 18px}
+ .desktop-nav{gap:2px}
+ .desktop-nav button{padding:8px 10px}
+ .top-actions #globalSearchBtn{min-width:160px}
+ .content{padding:0 22px}
+ .home-intro{gap:22px}
+}
+@media(max-width:820px){
+ .topbar{grid-template-columns:auto minmax(0,1fr) auto;height:66px;gap:10px}
+ .desktop-nav{justify-content:flex-start}
+ .top-actions .reminder-link span{display:none}
+ .top-actions #globalSearchBtn{min-width:36px;width:36px;padding:0;justify-content:center;font-size:0}
+ .top-actions #globalSearchBtn:first-letter{font-size:18px}
+ .top-actions #globalSearchBtn kbd{display:none}
+ .home-intro{grid-template-columns:1fr;gap:20px;padding:40px 0 28px}
+ .home-search{max-width:600px}
+ .home-bottom{gap:24px}
+}
+@media(max-width:700px){
+ .topbar{height:60px;padding:0 15px;display:flex;justify-content:space-between;gap:9px}
+ .topbar .desktop-nav{display:none}
+ .mobile-brand{font-size:23px}
+ .top-actions{gap:5px}
+ .top-actions button{height:34px;padding:0 9px;font-size:10px}
+ .top-actions #globalSearchBtn{width:34px;height:34px;min-width:34px}
+ .top-actions #globalSearchBtn:before{content:'⌕';font-size:18px}
+ .top-actions #quickAddBtn{width:34px;height:34px;padding:0;font-size:0;display:grid;place-items:center}
+ .top-actions #quickAddBtn:before{content:'+';font-size:18px}
+ .top-actions .reminder-link{display:none}
+ .top-actions .avatar{width:32px;min-width:32px;height:32px}
+ .tools-menu summary{width:34px;height:34px}
+ .section-nav{top:60px}
+ .section-nav-inner{min-height:42px;padding:0 15px;gap:17px;overflow-x:auto;scrollbar-width:none}
+ .section-nav-inner::-webkit-scrollbar{display:none}
+ .section-nav-inner button{height:42px;font-size:10px;white-space:nowrap}
+ .content{padding:0 15px}
+ .page-head{display:block;margin:24px 0 18px}
+ .page-head h1{font-size:29px;letter-spacing:-1.1px}
+ .page-head p{font-size:11px}
+ .page-head .head-actions{margin-top:12px}
+ .grid.columns{grid-template-columns:1fr;gap:12px}
+ .panel{padding:16px}
+ .home-intro{padding:31px 0 24px;gap:16px}
+ .home-intro h1{font-size:39px;letter-spacing:-2px}
+ .home-intro p{font-size:11px}
+ .home-search{height:47px;gap:5px}
+ .home-search input{font-size:10px}
+ .home-search button{height:37px;padding:0 11px;font-size:9px}
+ .home-section{margin-top:23px}
+ .home-section-heading h2{font-size:18px}
+ .attention-row,.watch-row,.recent-offer-row{gap:8px;min-height:58px}
+ .attention-copy b,.watch-main b,.recent-offer-row b{font-size:10px}
+ .attention-copy small,.watch-main small,.recent-offer-row small{font-size:9px}
+ .row-action{font-size:9px}
+ .watch-target{min-width:68px}
+ .watch-target b{font-size:10px}
+ .status-text{display:none}
+ .home-bottom{grid-template-columns:1fr;gap:22px;padding-top:15px}
+ .money-summary{grid-template-columns:1fr 1fr}
+ .money-number{font-size:24px}
+ .mobile-nav{
+  display:flex;position:fixed;left:0;right:0;bottom:0;height:65px;z-index:60;
+  justify-content:space-around;align-items:center;padding:5px 10px calc(5px + env(safe-area-inset-bottom));
+  background:rgba(250,249,246,.97);border-top:1px solid #e7e6e3;backdrop-filter:blur(15px)
+ }
+ .mobile-nav button{min-width:48px;display:grid;justify-items:center;align-content:center;gap:3px;border:0;background:transparent;color:#85847d;font-size:9px;padding:4px}
+ .mobile-nav button span{font-size:17px}
+ .mobile-nav button.active{color:#19191d;font-weight:800}
+ .mobile-nav .mobile-add{width:43px;min-width:43px;height:43px;border-radius:50%;background:#19191d;color:#fff;padding:0;transform:translateY(-8px);box-shadow:0 5px 14px #19191920}
+ .mobile-nav .mobile-add span{font-size:25px;line-height:1}
+ .main{padding-bottom:78px}
+ .toast{bottom:76px}
+}
+@media(max-width:380px){
+ .home-intro h1{font-size:35px}
+ .row-action{font-size:8px}
+ .money-summary{grid-template-columns:1fr}
+ .money-summary>.text-action{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
 </style>
 </head>
 <body>
@@ -253,27 +480,35 @@ body{background:radial-gradient(ellipse at 2% 5%,#ffe4ee 0,transparent 25%),radi
 </aside>
 <main class="main">
  <header class="topbar">
-  <a class="mobile-brand" href="#" data-view="overview">MO<span>DO.</span></a>
-  <nav class="desktop-nav" aria-label="Main navigation">
-   <button class="active" data-view="overview">Overview</button>
-   <button data-view="offers">Shop</button>
-   <button data-view="deals">Deals</button>
-   <button data-view="money">Money</button>
-   <button data-view="returns">Aftercare</button>
-   <button data-view="overview" data-scroll="toolkit">All tools</button>
+  <a class="mobile-brand" href="#" data-view="overview" aria-label="MODO home">MO<span>DO.</span></a>
+  <nav class="desktop-nav primary-nav" aria-label="Main navigation">
+   <button class="active" data-view="overview" data-section="home">Home</button>
+   <button data-view="offers" data-section="shop">Shop</button>
+   <button data-view="money" data-section="money">Money</button>
+   <button data-view="passport" data-section="owned">Owned</button>
   </nav>
-  <div class="top-actions"><button id="globalSearchBtn" aria-label="Search MODO">⌕ Search <kbd>Ctrl K</kbd></button><button id="quickAddBtn" aria-label="Quick add">＋ Create</button><button id="backupBtn">↧ Backup</button><button id="importBtn">Import</button><div class="avatar" id="avatar">M</div></div>
+  <div class="top-actions">
+   <button id="globalSearchBtn" aria-label="Search MODO">⌕ <span class="search-label">Paste a link or search</span> <kbd>⌘K</kbd></button>
+   <button id="quickAddBtn" aria-label="Quick add">＋ <span>Add</span></button>
+   <button class="reminder-link" id="remindersBtn" data-view="reminders" aria-label="Reminders">♧ <span>Reminders</span><i id="reminderCount"></i></button>
+   <button class="avatar" id="profileBtn" data-view="memory" title="Shopping preferences" aria-label="Shopping preferences">M</button>
+   <details class="tools-menu"><summary aria-label="More actions">•••</summary><div class="tools-menu-pop"><button id="backupBtn">↓ Export backup</button><button id="importBtn">↑ Import backup</button></div></details>
+  </div>
   <input type="file" id="importFile" accept="application/json" hidden>
  </header>
+ <nav class="section-nav" id="sectionNav" aria-label="Section navigation"></nav>
  <section class="content" id="viewRoot" aria-live="polite"></section>
 </main>
 </div>
-<nav class="mobile-nav" id="mobileNav">
- <button class="active" data-view="overview"><span>⌂</span>Home</button><button data-view="offers"><span>⌕</span>Find</button><button data-view="basket"><span>▤</span>Basket</button><button data-view="money"><span>€</span>Money</button><button data-view="reminders"><span>◷</span>Plan</button><button data-view="overview" data-scroll="toolkit"><span>✦</span>Tools</button>
-
+<nav class="mobile-nav" id="mobileNav" aria-label="Primary navigation">
+ <button class="active" data-view="overview" data-section="home"><span>⌂</span>Home</button>
+ <button data-view="offers" data-section="shop"><span>⌕</span>Shop</button>
+ <button class="mobile-add" id="mobileQuickAddBtn" aria-label="Add something"><span>＋</span></button>
+ <button data-view="money" data-section="money"><span>€</span>Money</button>
+ <button data-view="passport" data-section="owned"><span>▣</span>Owned</button>
 </nav>
 <div class="command-backdrop" id="commandBackdrop" role="dialog" aria-modal="true" aria-label="Search MODO">
- <div class="command-box"><div class="command-top"><span class="glass">⌕</span><input id="commandInput" placeholder="Search features, products, returns, reminders…" autocomplete="off"><kbd>ESC</kbd></div><div class="command-meta" id="commandMeta">QUICK ACCESS</div><div class="command-results" id="commandResults"></div><div class="command-footer"><span>↑ ↓ Navigate · Enter Open</span><span>Search your saved MODO data</span></div></div>
+ <div class="command-box"><div class="command-top"><span class="glass">⌕</span><input id="commandInput" placeholder="Search features, saved items or paste a product link…" autocomplete="off"><kbd>ESC</kbd></div><div class="command-meta" id="commandMeta">QUICK ACCESS</div><div class="command-results" id="commandResults"></div><div class="command-footer"><span>↑ ↓ Navigate · Enter Open</span><span>Search your saved MODO data</span></div></div>
 </div>
 <div class="quick-backdrop" id="quickBackdrop" role="dialog" aria-modal="true" aria-label="Quick actions">
  <div class="quick-box"><div class="quick-head"><div><h2>What would you like to do?</h2><p>Jump straight into a useful action.</p></div><button class="quick-close" id="quickClose" aria-label="Close">×</button></div>
@@ -367,34 +602,52 @@ function launchHeroSearch(value){
  prefillOfferProduct=q;navTo('offers');requestAnimationFrame(()=>{const el=document.querySelector('[name="product"]');if(el){el.value=q;el.focus()}});toast('Ready to compare: '+q);
 }
 function overview(){
- const monthly=db.subscriptions.filter(x=>x.status!=='Cancelled').reduce((s,x)=>s+monthlyCost(x.price,x.frequency),0);
- const upcoming=db.returns.filter(x=>x.status==='Open').length;
- const activeTargets=db.targets.length;
- const m=db.money,available=Number(m.income||0)-Number(m.fixed||0)-Number(m.flexible||0);
- const items=[
- ['⌕','Find & compare','Compare seller offers and total costs.','offers'],
- ['↘','Deal Hunter','Set a target and track observed prices.','deals'],
- ['♡','Personal Memory','Keep your sizes and preferences close.','memory'],
- ['▤','Basket Optimizer','Compare basket totals and delivery costs.','basket'],
- ['€','Financial Intelligence','Plan spending around your monthly budget.','money'],
- ['↩','Returns & refunds','Keep return dates and order status visible.','returns'],
- ['⟳','Subscription Guardian','See recurring costs in one place.','subscriptions'],
- ['▣','Product Passport','Save warranties, serials and manuals.','passport'],
- ['◷','Predictive Shopping','Create reminders for things you may need.','reminders'],
- ['✳','Negotiator','Prepare a thoughtful offer for a seller.','negotiator'],
- ['♧','Group Shopping','Create and share shopping lists.','groups']
- ];
- const recent=[...db.returns.map(x=>({icon:'↩',title:'Return: '+x.item,sub:x.status+' · Return by '+(x.deadline||'not set')})),...db.reminders.filter(x=>!x.done).map(x=>({icon:'◷',title:x.title,sub:'Reminder · '+x.date})),...db.targets.map(x=>({icon:'↘',title:'Price target: '+x.product,sub:'Target '+money(x.target)}))].slice(0,4);
- return '<div class="landing page-shell">'+
- '<section class="landing-hero"><div class="hero-copy"><div class="hero-kicker"><span></span>YOUR PERSONAL SHOPPING COMPANION</div><h1>Make every purchase feel <em>smarter.</em></h1><p>From finding the right thing to keeping track of what comes after. Bring your shopping, spending and product details together with MODO.</p><form class="hero-search" id="heroSearchForm"><input id="heroSearchInput" placeholder="What are you looking for today?" autocomplete="off" aria-label="Describe what you are looking for"><button type="submit">Find it ↗</button></form><div class="hero-prompts"><button type="button" data-prompt="Headphones under €150">Headphones under €150</button><button type="button" data-prompt="Coffee machine">Coffee machine</button><button type="button" data-prompt="Refurbished laptop">Refurbished laptop</button></div><div class="hero-actions"><button class="btn btn-dark" data-view="offers">Explore shopping ↗</button><button class="btn btn-white" data-view="money">See your money</button></div><div class="hero-note">A clearer way to compare. A calmer way to stay in control.</div></div>'+
- '<div class="hero-visual"><div class="hero-orbit"></div><div class="hero-device"><div class="device-top">MO<span>DO.</span><small>✧</small></div><div class="device-greeting">Good finds.<br>Thoughtful choices.</div><div class="device-search">⌕　What are you looking for?</div><div class="device-feature"><small>YOUR SHOPPING OVERVIEW</small><b>Everything in one place.</b><span>Offers · budgets · ownership · aftercare</span></div><div class="device-list"><div class="device-line"><i>⌕</i> Compare your options <b>↗</b></div><div class="device-line"><i>€</i> Check your budget <b>↗</b></div><div class="device-line"><i>↩</i> Track what comes next <b>↗</b></div></div></div><div class="float-note one">A little more clarity<b>Before you buy</b></div><div class="float-note two">Your choices, together<b>All in your MODO space</b></div></div></section>'+
- '<div class="brand-strip"><div class="brand-value"><span class="symbol">⌕</span><div><b>Find with intention</b><small>Compare details that matter</small></div></div><div class="brand-value"><span class="symbol">€</span><div><b>Stay in control</b><small>Understand your spending</small></div></div><div class="brand-value"><span class="symbol">↩</span><div><b>Think beyond checkout</b><small>Keep ownership details close</small></div></div></div>'+attentionHTML() +
- '<section class="showcase-section" id="toolkit"><div class="showcase-heading"><div><div class="eyebrow">ONE SPACE. YOUR WHOLE SHOPPING JOURNEY.</div><h2>Everything that makes buying better.</h2></div><p>Explore the MODO toolkit. Each section opens a working workspace for the things you want to manage.</p></div><div class="tool-grid">'+items.map(x=>'<button class="feature-tile" data-view="'+x[3]+'"><span class="feature-icon">'+x[0]+'</span><span class="tile-arrow">↗</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></button>').join('')+'</div></section>'+
- '<section class="story-band"><article class="story-card"><div class="eyebrow" style="color:#f4b7d4">BEFORE YOU BUY</div><h3>Look beyond the price tag.</h3><p>Bring offers together. Consider delivery, condition and return details. Make the comparison that works for you.</p><button class="btn btn-white" data-view="offers">Compare options ↗</button><div class="story-mark">01</div></article><article class="story-card light"><div class="eyebrow">AFTER YOU BUY</div><h3>Keep the useful details.</h3><p>Track returns, subscriptions, warranties and product information without searching through old messages.</p><button class="btn btn-dark" data-view="passport">Explore ownership ↗</button><div class="story-mark">02</div></article></section>'+
- '<div class="overview-bottom"><div class="panel"><div class="panel-head"><div><h2>Your MODO overview</h2><div class="panel-sub">A summary of the information you have saved</div></div></div><div class="grid stats">'+
- '<div class="stat"><div class="stat-label">Price targets</div><div class="stat-value">'+activeTargets+'</div><div class="stat-foot">Saved on this device</div></div><div class="stat"><div class="stat-label">Open returns</div><div class="stat-value">'+upcoming+'</div><div class="stat-foot">Orders you are tracking</div></div><div class="stat"><div class="stat-label">Monthly subscriptions</div><div class="stat-value">'+shortMoney(monthly)+'</div><div class="stat-foot">From your entries</div></div><div class="stat"><div class="stat-label">Planned balance</div><div class="stat-value">'+(m.income?shortMoney(available):'—')+'</div><div class="stat-foot">After entered monthly costs</div></div></div></div>'+
- '<div class="panel"><div class="panel-head"><div><h2>Recently added</h2><div class="panel-sub">Your latest saved items</div></div></div>'+(recent.length?'<div class="stack">'+recent.map(x=>'<div class="activity"><div class="activity-icon">'+x.icon+'</div><div><b>'+esc(x.title)+'</b><small>'+esc(x.sub)+'</small></div></div>').join('')+'</div>':empty('A fresh start','Your recent activity will appear here as you use MODO.'))+'</div></div>'+
- '<div class="notice" style="margin-top:16px"><strong>Your space, your data.</strong> MODO currently stores your entries in this browser. Live retailer feeds, bank connections, payments and cloud sharing need separate integrations.</div>'+
+ const m=db.money;
+ const income=Number(m.income||0),fixed=Number(m.fixed||0),flexible=Number(m.flexible||0),planned=Number(m.planned||0);
+ const remaining=income-fixed-flexible-planned;
+ const monthlySubs=db.subscriptions.filter(x=>x.status!=='Cancelled').reduce((s,x)=>s+monthlyCost(x.price,x.frequency),0);
+ const needs=[];
+ db.returns.filter(x=>x.status==='Open'&&x.deadline).forEach(x=>{
+  const d=daysUntil(x.deadline);
+  if(d!==null&&d<=7)needs.push({days:d,icon:'↩',title:x.item+' · Return window',detail:d<0?'Overdue':d===0?'Due today':'Closes in '+d+' days',action:'Review return',view:'returns'});
+ });
+ db.reminders.filter(x=>!x.done).forEach(x=>{
+  const d=daysUntil(x.date);
+  if(d!==null&&d<=7)needs.push({days:d,icon:'◷',title:x.title,detail:d<0?'Past due':d===0?'Due today':'Due in '+d+' days',action:'Open reminder',view:'reminders'});
+ });
+ db.targets.filter(x=>x.current!==''&&Number(x.current)<=Number(x.target)).forEach(x=>{
+  needs.push({days:-1,icon:'↘',title:x.product+' · Price target reached',detail:'Observed '+money(x.current)+' · Target '+money(x.target),action:'Review price',view:'deals'});
+ });
+ db.passports.filter(x=>x.warranty).forEach(x=>{
+  const d=daysUntil(x.warranty);
+  if(d!==null&&d>=0&&d<=21)needs.push({days:d,icon:'▣',title:x.product+' · Warranty',detail:d===0?'Warranty ends today':'Ends in '+d+' days',action:'View product',view:'passport'});
+ });
+ db.subscriptions.filter(x=>x.status!=='Cancelled'&&x.nextDate).forEach(x=>{
+  const d=daysUntil(x.nextDate);
+  if(d!==null&&d<=7)needs.push({days:d,icon:'⟳',title:x.name+' · Renewal',detail:d<0?'Renewal date passed':d===0?'Renews today':'Renews in '+d+' days',action:'Review subscription',view:'subscriptions'});
+ });
+ needs.sort((a,b)=>a.days-b.days);
+ const attention=needs.length?'<div class="attention-list">'+needs.slice(0,6).map(x=>'<div class="attention-row"><span class="attention-symbol">'+x.icon+'</span><div class="attention-copy"><b>'+esc(x.title)+'</b><small>'+esc(x.detail)+'</small></div><button class="row-action" data-view="'+x.view+'">'+x.action+' →</button></div>').join('')+'</div>':'<div class="quiet-empty"><b>You’re all caught up.</b><span>Return deadlines, reminders and price targets that need attention will appear here.</span></div>';
+ const targets=db.targets.slice().sort((a,b)=>{
+  const am=a.current!==''&&Number(a.current)<=Number(a.target),bm=b.current!==''&&Number(b.current)<=Number(b.target);
+  return Number(bm)-Number(am);
+ }).slice(0,5);
+ const watching=targets.length?'<div class="watch-list">'+targets.map(x=>{
+  const has=x.current!==''&&x.current!==null,met=has&&Number(x.current)<=Number(x.target);
+  return '<div class="watch-row"><div class="watch-main"><b>'+esc(x.product)+'</b><small>'+(has?'Observed '+money(x.current):'No observed price yet')+(x.source?' · '+esc(x.source):'')+'</small></div><div class="watch-target"><span>Target</span><b>'+money(x.target)+'</b></div><span class="status-text '+(met?'status-good':'')+'">'+(met?'Target reached':'Watching')+'</span><button class="row-action" data-view="deals">Open →</button></div>';
+ }).join('')+'</div>':'<div class="quiet-empty"><b>No price watches yet.</b><span>Save a target price and keep an eye on the products you care about.</span><button class="text-action" data-view="deals">Add a price target →</button></div>';
+ const budget=income>0
+  ?'<div class="money-summary"><div class="money-summary-main"><span>ESTIMATED REMAINING</span><strong class="money-number '+(remaining>=0?'':'negative')+'">'+money(remaining)+'</strong><small>After the costs and planned purchase you entered</small></div><div class="money-summary-side"><div><span>Monthly income</span><b>'+money(income)+'</b></div><div><span>Entered monthly costs</span><b>'+money(fixed+flexible)+'</b></div><div><span>Subscriptions listed</span><b>'+money(monthlySubs)+'/mo</b></div></div><button class="text-action" data-view="money">Review budget →</button></div>'
+  :'<div class="quiet-empty"><b>Your monthly picture starts here.</b><span>Add income and costs to see an estimate based on your own numbers.</span><button class="text-action" data-view="money">Set up your budget →</button></div>';
+ const recentOffers=db.offers.slice(0,3);
+ const offerRows=recentOffers.length?'<div class="recent-offers">'+recentOffers.map(x=>'<div class="recent-offer-row"><div><b>'+esc(x.product)+'</b><small>'+esc(x.seller)+' · '+esc(x.condition)+'</small></div><strong class="money-number">'+money(Number(x.price)+Number(x.delivery))+'</strong></div>').join('')+'</div>':'';
+ return '<div class="home-page">'+
+  '<section class="home-intro"><div class="home-intro-copy"><div class="eyebrow">YOUR SHOPPING HOME</div><h1>A little more clarity.<br><span>Before and after checkout.</span></h1><p>Compare what you find, keep your spending in view and stay on top of the things you own.</p></div><form class="home-search" id="heroSearchForm"><span>⌕</span><input id="heroSearchInput" placeholder="Paste a product link or search for something" autocomplete="off" aria-label="Product link or search"><button type="submit">Compare →</button></form></section>'+
+  '<section class="home-section attention-section"><div class="home-section-heading"><div><div class="eyebrow">STAY AHEAD</div><h2>Needs attention <span class="count-label">'+needs.length+'</span></h2></div><button class="text-action" data-view="reminders">All reminders →</button></div>'+attention+'</section>'+
+  '<section class="home-section watch-section"><div class="home-section-heading"><div><div class="eyebrow">PRODUCTS ON YOUR RADAR</div><h2>Price watch</h2></div><button class="text-action" data-view="deals">See all →</button></div>'+watching+'</section>'+
+  '<section class="home-bottom"><div class="home-section"><div class="home-section-heading"><div><div class="eyebrow">YOUR MONEY</div><h2>This month</h2></div></div>'+budget+'</div>'+
+  '<div class="home-section"><div class="home-section-heading"><div><div class="eyebrow">RECENT COMPARISONS</div><h2>Last added</h2></div><button class="text-action" data-view="offers">Compare offers →</button></div>'+(offerRows||'<div class="quiet-empty"><b>No offers saved yet.</b><span>Products you compare will show up here.</span><button class="text-action" data-view="offers">Add an offer →</button></div>')+'</div></section>'+
+  '<div class="home-footnote">Your MODO data stays in this browser. Price observations, budgets and reminders are based on information you enter.</div>'+
  '</div>';
 }
 function offersPage(){
@@ -457,10 +710,27 @@ function groupsPage(){
  const rows=db.groups.length?'<div class="list">'+db.groups.map(x=>'<div class="list-row"><div class="list-row-main"><b>'+esc(x.name)+'</b><small>'+(x.budget? 'Budget '+money(x.budget)+' · ':'')+esc(x.items.split('\n').filter(Boolean).length)+' list entries · Created '+x.created+'</small><small>'+esc(x.items).replace(/\n/g,' · ')+'</small></div><div class="row-end"><button class="btn btn-white btn-small" data-action="copyGroup" data-id="'+x.id+'">Copy list</button>'+removeButton('groups',x.id)+'</div></div>').join('')+'</div>':empty('No shared lists yet','Create a list and copy it to share with someone.');
  return pageHead('TOGETHER','Group Shopping','Create household or group shopping lists with optional budgets, then copy and share them yourself.')+'<div class="grid columns">'+panel('Create a shared list','Local list you can export or copy',form)+panel('Your lists',db.groups.length+' saved list'+(db.groups.length===1?'':'s'),rows)+'</div><div class="notice" style="margin-top:14px">This prototype does not create member accounts, invitations, live shared editing or group payment permissions. Lists remain on this device until you export or share them.</div>';
 }
+const VIEW_SECTION={overview:'home',reminders:'home',offers:'shop',deals:'shop',basket:'shop',groups:'shop',negotiator:'shop',money:'money',subscriptions:'money',returns:'owned',passport:'owned',memory:'profile'};
+const SECTION_LINKS={
+ shop:[['offers','Compare'],['deals','Price watch'],['basket','Basket'],['groups','Lists'],['negotiator','Negotiator']],
+ money:[['money','Budget'],['subscriptions','Subscriptions']],
+ owned:[['passport','Products & warranties'],['returns','Returns']]
+};
+function renderSectionNav(){
+ const links=SECTION_LINKS[VIEW_SECTION[view]]||[];
+ const nav=$('#sectionNav');
+ nav.innerHTML=links.length?'<div class="section-nav-inner">'+links.map(x=>'<button data-view="'+x[0]+'" class="'+(view===x[0]?'active':'')+'" '+(view===x[0]?'aria-current="page"':'')+'>'+x[1]+'</button>').join('')+'</div>':'';
+ nav.classList.toggle('is-empty',!links.length);
+}
 function render(){
  const pages={overview,offers:offersPage,deals:dealsPage,memory:memoryPage,basket:basketPage,money:moneyPage,returns:returnsPage,subscriptions:subscriptionsPage,passport:passportPage,reminders:remindersPage,negotiator:negotiatorPage,groups:groupsPage};
  $('#viewRoot').innerHTML=(pages[view]||overview)();
  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ const section=VIEW_SECTION[view];
+ document.querySelectorAll('[data-section]').forEach(b=>b.classList.toggle('active',b.dataset.section===section));
+ renderSectionNav();
+ const due=db.reminders.filter(x=>!x.done&&daysUntil(x.date)!==null&&daysUntil(x.date)<=7).length;
+ const count=$('#reminderCount');if(count){count.textContent=due?String(due):'';count.hidden=!due}
  if(view==='negotiator')$('#copyNegotiation').onclick=copyDraft;
 }
 function formObject(form){return Object.fromEntries(new FormData(form).entries())}
@@ -503,6 +773,7 @@ $('#exportBtn').onclick=exportData;$('#backupBtn').onclick=exportData;$('#import
 
 $('#globalSearchBtn').onclick=openSearch;
 $('#quickAddBtn').onclick=openQuickAdd;
+$('#mobileQuickAddBtn').onclick=openQuickAdd;
 $('#quickClose').onclick=closeQuickAdd;
 $('#commandBackdrop').addEventListener('click',e=>{if(e.target.id==='commandBackdrop')closeSearch()});
 $('#quickBackdrop').addEventListener('click',e=>{if(e.target.id==='quickBackdrop')closeQuickAdd()});
