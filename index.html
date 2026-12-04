@@ -609,13 +609,93 @@ html{scroll-behavior:smooth}body{background:var(--canvas);color:var(--ink);font:
 
 .comparison-story .gallery-controls{grid-column:2;justify-self:end;margin-top:-4px;position:relative;z-index:3}
 @media(max-width:700px){.comparison-story .gallery-controls{display:none}}
+
+/* MODO's own identity: geometric ribbon-M, warm ink and a colourful independent palette */
+:root{
+ --ink:#19152F;--ink-2:#403B58;--ink-3:#777286;--canvas:#FBF8F2;
+ --surface:#FFFFFF;--surface-subtle:#F2EFE8;--line:#E6E0D7;
+ --pink:#FF826F;--pink-strong:#655BE9;--pink-deep:#655BE9;--pink-soft:#EFECFF;
+ --eggplant:#292344;--balloon:#AFA4F2;--herring:#E9E4DA;--sticky:#E0F18C;
+ --pos:#287B5B;--pos-soft:#E1F3E9;--neg:#B84848;--neg-soft:#FBE8E2;
+ --modo-violet:#655BE9;--modo-coral:#FF826F;--modo-apricot:#FFB86A;
+ --modo-mint:#E1F3E9;--modo-lilac:#EAE6FF;--modo-peach:#FFE7D8;--modo-lemon:#E0F18C;
+ --font:Arial,Helvetica,system-ui,sans-serif;
+}
+.brand-lockup{display:inline-flex!important;align-items:center;gap:9px;padding:0!important;margin:0;text-decoration:none!important;white-space:nowrap;color:var(--ink)!important;line-height:1!important;letter-spacing:normal!important}
+.modo-mark{display:block;width:42px;height:42px;flex:0 0 42px;overflow:visible}
+.modo-wordmark{display:inline-flex;align-items:baseline;color:var(--ink)!important;font:900 28px/.95 var(--font)!important;letter-spacing:-1.8px!important;white-space:nowrap}
+.modo-wordmark .brand-period{color:var(--modo-coral)!important}
+.sidebar-brand{margin:0 12px 24px!important}
+.mobile-brand{display:inline-flex!important;font:inherit!important;letter-spacing:normal!important}
+.mobile-brand .modo-mark{width:38px;height:38px;flex-basis:38px}
+.mobile-brand .modo-wordmark{font-size:25px!important}
+.phone-brand{display:flex;align-items:center;gap:6px}
+.phone-brand .modo-mark{width:23px;height:23px;flex-basis:23px}
+.phone-brand .modo-wordmark{font-size:15px!important;letter-spacing:-.8px!important}
+.footer-brand .footer-lockup{display:inline-flex}
+.footer-brand .modo-mark{width:36px;height:36px;flex-basis:36px}
+.footer-brand .modo-wordmark{font-size:27px!important}
+.footer-brand p{margin-top:11px}
+.campaign-hero{background:var(--modo-coral)}
+.campaign-kicker{background:rgba(255,255,255,.82);border-color:#19152F20;color:var(--ink)}
+.hero-note.one{background:#FFFFFF}
+.hero-note.two{background:var(--modo-lemon)}
+.category-rail button:nth-child(1) .category-icon{background:var(--modo-lilac)}
+.category-rail button:nth-child(2) .category-icon{background:var(--modo-lemon)}
+.category-rail button:nth-child(3) .category-icon{background:var(--modo-peach)}
+.category-rail button:nth-child(4) .category-icon{background:var(--modo-mint)}
+.category-rail button:nth-child(5) .category-icon{background:#F8E2DD}
+.feature-band{background:var(--modo-lemon)}
+.feature-band-copy .eyebrow{color:#59612C}
+.split-feature.budget{background:var(--modo-lilac)}
+.split-feature.owned{background:var(--modo-mint)}
+.split-feature .eyebrow{color:var(--modo-violet)}
+.app-story{background:var(--eggplant)}
+.app-story:after{background:var(--modo-coral)}
+.app-story-note{background:var(--modo-lemon);color:var(--ink)}
+.phone-widget{background:var(--modo-lilac)}
+.phone-widget b{color:var(--ink)}
+.phone-list i{background:var(--modo-peach)}
+.final-cta{background:var(--modo-peach)}
+.final-cta:after{color:var(--modo-apricot)}
+.final-cta p{color:#5C4B50}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#352D58}
+.btn-soft{background:var(--modo-lilac);color:var(--ink)}
+.btn-white{background:#fff;border-color:var(--line)}
+.btn-danger{background:var(--neg-soft);color:var(--neg)}
+.badge.good{background:var(--pos-soft);color:var(--pos)}
+.badge.warn{background:var(--modo-lemon);color:var(--ink)}
+.status-text.status-good{color:var(--pos)}
+.attention-panel,.attention-section{background:var(--modo-lemon)}
+.attention-panel h3{border-bottom-color:#C8D68C}
+.attention-item{border-bottom-color:#C8D68C}
+.attention-section .attention-list{border-top-color:#C8D68C}
+.attention-section .attention-row{border-bottom-color:#C8D68C}
+.home-search button{background:var(--modo-violet)}
+.home-search button:hover{background:#5148C9}
+.category-rail button:hover{border-color:var(--modo-violet)}
+.shop-shortcuts button:nth-child(1) .shortcut-icon{background:var(--modo-lilac)}
+.shop-shortcuts button:nth-child(2) .shortcut-icon{background:var(--modo-lemon)}
+.shop-shortcuts button:nth-child(3) .shortcut-icon{background:var(--modo-peach)}
+.shop-shortcuts button:nth-child(4) .shortcut-icon{background:var(--modo-mint)}
+.shop-shortcuts button:nth-child(5) .shortcut-icon{background:#F8E2DD}
+.reveal{transition:opacity .72s ease,transform .72s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:700px){
+ .mobile-brand .modo-mark{width:34px;height:34px;flex-basis:34px}
+ .mobile-brand .modo-wordmark{font-size:23px!important}
+ .campaign-hero{background:var(--modo-coral)}
+ .feature-band{background:var(--modo-lemon)}
+ .final-cta{background:var(--modo-peach)}
+}
+
 </style>
 </head>
 <body>
 <div id="pageProgress" aria-hidden="true"></div>
 <div class="app">
 <aside class="sidebar">
- <a class="brand" href="#" data-view="overview">MO<span>DO.</span></a>
+ <a class="brand-lockup sidebar-brand" href="#" data-view="overview" aria-label="MODO home"><svg class="modo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 34V16.4c0-4.1 5.1-5.8 7.7-2.6L24 26" fill="none" stroke="#655BE9" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26l9.3-12.2c2.7-3.5 7.7-1.6 7.7 2.8V34" fill="none" stroke="#FF826F" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="37" r="3.1" fill="#FFB86A"/></svg><span class="modo-wordmark">MODO<span class="brand-period">.</span></span></a>
  <div class="workspace-label">Your workspace</div>
  <nav class="nav" id="sideNav">
   <button class="active" data-view="overview"><span class="ico">⌂</span>Overview</button>
@@ -641,7 +721,7 @@ html{scroll-behavior:smooth}body{background:var(--canvas);color:var(--ink);font:
 </aside>
 <main class="main">
  <header class="topbar">
-  <a class="mobile-brand" href="#" data-view="overview" aria-label="MODO home">MO<span>DO.</span></a>
+  <a class="brand-lockup mobile-brand" href="#" data-view="overview" aria-label="MODO home"><svg class="modo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 34V16.4c0-4.1 5.1-5.8 7.7-2.6L24 26" fill="none" stroke="#655BE9" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26l9.3-12.2c2.7-3.5 7.7-1.6 7.7 2.8V34" fill="none" stroke="#FF826F" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="37" r="3.1" fill="#FFB86A"/></svg><span class="modo-wordmark">MODO<span class="brand-period">.</span></span></a>
   <nav class="desktop-nav primary-nav" aria-label="Main navigation">
    <button class="active" data-view="overview" data-section="home">Home</button>
    <button data-view="offers" data-section="shop">Shop</button>
@@ -778,10 +858,10 @@ function overview(){
   '<section class="editorial-section reveal"><div class="section-topline"><div><div class="eyebrow">AFTER CHECKOUT</div><h2>More than a purchase.</h2></div><p>Keep useful details together after you buy — from return deadlines to the warranty information you save.</p></div><div class="split-feature-grid"><article class="split-feature budget"><div><div class="eyebrow">YOUR PRICE WATCH</div><h3>Buy when it feels right.</h3><p>Set a target price and record what you spot. MODO compares the numbers you enter.</p></div><img class="feature-visual" src="https://images.pexels.com/photos/8038326/pexels-photo-8038326.jpeg?cs=srgb&dl=pexels-pavel-danilyuk-8038326.jpg&fm=jpg" alt="Headphones"><button class="feature-link" data-view="deals">Track a product →</button></article><article class="split-feature owned"><div><div class="eyebrow">YOUR PRODUCT RECORDS</div><h3>Know what you own.</h3><p>Save model details, serial numbers, manuals and warranty dates in one place.</p></div><img class="feature-visual" src="https://images.pexels.com/photos/36040627/pexels-photo-36040627.jpeg?cs=srgb&dl=pexels-nguyendesigner-36040627.jpg&fm=jpg" alt="Cream espresso machine"><button class="feature-link" data-view="passport">Add a product →</button></article></div></section>'+
   '<section class="user-data-section reveal"><div class="section-topline"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Everything in its place.</h2></div><p>Things MODO can organise using the information you add.</p></div><div class="data-list"><article class="data-item"><span class="data-icon">⌕</span><b>Comparisons</b><p>'+db.offers.length+' offer'+(db.offers.length===1?'':'s')+' saved in this browser</p></article><article class="data-item"><span class="data-icon">↘</span><b>Price targets</b><p>'+db.targets.length+' product'+(db.targets.length===1?'':'s')+' on your watchlist</p></article><article class="data-item"><span class="data-icon">▣</span><b>Products owned</b><p>'+db.passports.length+' product record'+(db.passports.length===1?'':'s')+' saved</p></article></div></section>'+
   '<section class="editorial-section reveal"><div class="section-topline"><div><div class="eyebrow">ON YOUR RADAR</div><h2>Your price watch.</h2></div><button class="btn btn-white" data-view="deals">Open price watch →</button></div>'+targetRows+'</section>'+
-  '<section class="app-story reveal"><div class="app-story-copy"><div class="eyebrow">YOUR SHOPPING, ORGANISED</div><h2>One place to come back to.</h2><p>Keep comparisons, targets, budgets, returns and product records together. Your workspace saves in this browser, and you can export a backup any time.</p><button class="btn btn-soft" data-view="overview">Explore your MODO home →</button></div><div class="app-story-visual"><div class="phone-shell"><div class="phone-screen"><div class="phone-brand">MO<span>DO.</span></div><div class="phone-greeting">YOUR SHOPPING OVERVIEW</div>'+moneyView+'<div class="phone-list"><div><i>↘</i> Price watch <b>'+db.targets.length+'</b></div><div><i>↩</i> Returns <b>'+db.returns.length+'</b></div><div><i>▣</i> Products <b>'+db.passports.length+'</b></div><div><i>€</i> Subscriptions <b>'+db.subscriptions.length+'</b></div></div></div></div><div class="app-story-note">'+attention+' item'+(attention===1?'':'s')+' need attention</div></div></section>'+
+  '<section class="app-story reveal"><div class="app-story-copy"><div class="eyebrow">YOUR SHOPPING, ORGANISED</div><h2>One place to come back to.</h2><p>Keep comparisons, targets, budgets, returns and product records together. Your workspace saves in this browser, and you can export a backup any time.</p><button class="btn btn-soft" data-view="overview">Explore your MODO home →</button></div><div class="app-story-visual"><div class="phone-shell"><div class="phone-screen"><div class="phone-brand"><svg class="modo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 34V16.4c0-4.1 5.1-5.8 7.7-2.6L24 26" fill="none" stroke="#655BE9" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26l9.3-12.2c2.7-3.5 7.7-1.6 7.7 2.8V34" fill="none" stroke="#FF826F" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="37" r="3.1" fill="#FFB86A"/></svg><span class="modo-wordmark">MODO<span class="brand-period">.</span></span></div><div class="phone-greeting">YOUR SHOPPING OVERVIEW</div>'+moneyView+'<div class="phone-list"><div><i>↘</i> Price watch <b>'+db.targets.length+'</b></div><div><i>↩</i> Returns <b>'+db.returns.length+'</b></div><div><i>▣</i> Products <b>'+db.passports.length+'</b></div><div><i>€</i> Subscriptions <b>'+db.subscriptions.length+'</b></div></div></div></div><div class="app-story-note">'+attention+' item'+(attention===1?'':'s')+' need attention</div></div></section>'+
   '<section class="how-it-works reveal"><article class="step-card"><div class="step-num">01</div><h3>Find something</h3><p>Paste a product link or enter details from an offer you found.</p></article><article class="step-card"><div class="step-num">02</div><h3>Compare and plan</h3><p>Check total prices, set a target and see how a purchase fits your budget.</p></article><article class="step-card"><div class="step-num">03</div><h3>Keep the details</h3><p>Save warranty notes, return deadlines and reminders for later.</p></article></section>'+
   '<section class="final-cta reveal"><div class="final-cta-copy"><h2>Make your next purchase a smarter one.</h2><p>Start with a product you are already thinking about.</p></div><button class="btn btn-dark" data-view="offers">Compare your first product →</button></section>'+
-  '<footer class="home-footer"><div class="footer-brand">MO<span>DO.</span><p>Your personal shopping and purchase workspace.</p></div><div class="footer-col"><b>SHOP</b><button data-view="offers">Compare offers</button><button data-view="deals">Price watch</button><button data-view="basket">Basket optimiser</button><button data-view="groups">Group lists</button></div><div class="footer-col"><b>MONEY & OWNED</b><button data-view="money">Budget</button><button data-view="subscriptions">Subscriptions</button><button data-view="passport">Products & warranties</button><button data-view="returns">Returns</button></div><div class="footer-col"><b>YOUR SPACE</b><button data-view="reminders">Reminders</button><button data-view="memory">Preferences</button><button data-view="negotiator">Negotiator</button></div></footer>'+
+  '<footer class="home-footer"><div class="footer-brand"><span class="brand-lockup footer-lockup"><svg class="modo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 34V16.4c0-4.1 5.1-5.8 7.7-2.6L24 26" fill="none" stroke="#655BE9" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26l9.3-12.2c2.7-3.5 7.7-1.6 7.7 2.8V34" fill="none" stroke="#FF826F" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="37" r="3.1" fill="#FFB86A"/></svg><span class="modo-wordmark">MODO<span class="brand-period">.</span></span></span><p>Your personal shopping and purchase workspace.</p></div><div class="footer-col"><b>SHOP</b><button data-view="offers">Compare offers</button><button data-view="deals">Price watch</button><button data-view="basket">Basket optimiser</button><button data-view="groups">Group lists</button></div><div class="footer-col"><b>MONEY & OWNED</b><button data-view="money">Budget</button><button data-view="subscriptions">Subscriptions</button><button data-view="passport">Products & warranties</button><button data-view="returns">Returns</button></div><div class="footer-col"><b>YOUR SPACE</b><button data-view="reminders">Reminders</button><button data-view="memory">Preferences</button><button data-view="negotiator">Negotiator</button></div></footer>'+
   '<div class="footer-note"><span>© '+new Date().getFullYear()+' MODO. Personal shopping, made clearer.</span><span>Saved locally in your browser · No bank connection</span></div>'+
  '</div>';
 }function offersPage(){
