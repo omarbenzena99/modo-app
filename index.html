@@ -1171,6 +1171,17 @@ html.motion-ready #viewRoot .simple-story:not(.is-visible),html.motion-ready #vi
 @media(max-width:700px){.simple-hero{grid-template-columns:1fr;margin-top:12px}.simple-hero-copy{padding:30px 24px}.simple-hero h1{font-size:clamp(44px,12vw,64px)}.simple-hero-media{min-height:260px;height:260px}.simple-section-head{align-items:flex-start;flex-direction:column}.simple-head-note{text-align:left}.simple-retailers{margin-bottom:40px}.simple-retailers .retailer-group{gap:28px;padding:0 16px}.simple-story{grid-template-columns:1fr;padding:35px 0;gap:20px}.simple-story-money .simple-story-copy{order:2}.simple-story-money .simple-story-media{order:1}.simple-story-media{height:260px;min-height:260px}.simple-story-copy h2{font-size:38px}.simple-feature-links{grid-template-columns:1fr 1fr;gap:0 14px}.simple-support-line{align-items:flex-start;flex-direction:column}.simple-footer-main{grid-template-columns:1fr 1fr;gap:22px}.simple-footer-brand{grid-column:1/-1}.simple-footer-bottom{flex-direction:column;gap:7px}.social-share{flex-wrap:wrap}.topbar{padding:0 13px}.top-actions #globalSearchBtn .search-label,.top-actions #globalSearchBtn kbd{display:none}.top-actions #quickAddBtn{width:35px;min-width:35px;height:35px}.modo-wordmark{font-size:24px!important}.mobile-brand .modo-mark{width:33px;height:33px;flex-basis:33px}}
 @media(prefers-reduced-motion:reduce){.retailer-track{animation:none;transform:none}.simple-story,.simple-retailers,.simple-support-line,.simple-footer-main,.simple-hero-media img,.social-share button,.retailer-word{transition:none!important}.retailer-marquee-window{overflow-x:auto}.simple-story-media:hover img{transform:none}}
 
+
+.simple-more-tools{margin-top:11px;max-width:470px}
+.simple-more-tools summary{width:max-content;cursor:pointer;list-style:none;color:#7060B4;font-size:9px;font-weight:850;padding:7px 0}
+.simple-more-tools summary::-webkit-details-marker{display:none}
+.simple-more-tools summary:after{content:" +";font-size:13px}
+.simple-more-tools[open] summary:after{content:" −"}
+.simple-more-tools>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.simple-more-tools button{display:flex;justify-content:space-between;gap:12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 0;text-align:left;font-size:9px;font-weight:750}
+html[data-theme="dark"] .simple-more-tools summary{color:#B9ABFF}
+html[data-theme="dark"] .simple-more-tools button{color:var(--ink)}
+
 </style>
 </head>
 <body>
@@ -1500,8 +1511,8 @@ function overview(){
  '<section class="retailer-marquee-section simple-retailers"><div class="simple-section-head"><div><div class="simple-eyebrow">SHOP YOUR FAVOURITE STORES</div><h2>Explore the stores you know.</h2></div><span class="simple-head-note">MODO brings your shopping tools together.</span></div>'+
  '<div class="retailer-marquee-window" tabindex="0" aria-label="Popular retailer links"><div class="retailer-track"><div class="retailer-group">'+retailers+'</div><div class="retailer-group retailer-group-copy" aria-hidden="true">'+retailers.replaceAll('aria-label=','tabindex="-1" aria-label=')+'</div></div></div></section>'+
  '<section class="simple-story simple-story-shop"><div class="simple-story-media"><img loading="lazy" src="'+photos[2]+'" alt="Headphones on a soft pastel background"><span class="simple-media-sticker">BEFORE YOU BUY</span></div><div class="simple-story-copy"><div class="simple-eyebrow">BEFORE YOU BUY</div><h2>Find the right thing.<br><em>At the right price.</em></h2><p>Compare the details that matter, keep an eye on prices and make choices that fit your needs.</p><div class="simple-feature-links">'+
- featureLink('discover','Product discovery')+featureLink('offers','Find & compare')+featureLink('deals','Deal Hunter')+featureLink('basket','Basket Optimizer')+featureLink('memory','Personal Memory')+featureLink('negotiator','Negotiator')+featureLink('groups','Group Shopping')+
- '</div></div></section>'+
+ featureLink('discover','Product discovery')+featureLink('offers','Find & compare')+featureLink('deals','Deal Hunter')+
+ '</div><details class="simple-more-tools"><summary>More shopping tools</summary><div>'+featureLink('basket','Basket Optimizer')+featureLink('memory','Personal Memory')+featureLink('negotiator','Negotiator')+featureLink('groups','Group Shopping')+'</div></details></div></section>'+
  '<section class="simple-story simple-story-money"><div class="simple-story-copy"><div class="simple-eyebrow">MONEY, MADE CLEARER</div><h2>Know where you stand.</h2><p>Keep your monthly plan and recurring costs in view, with simple tools based on the numbers you enter.</p><div class="simple-feature-links">'+
  featureLink('money','Financial Intelligence')+featureLink('subscriptions','Subscription Guardian')+
  '</div><div class="simple-statline"><span><b>'+money(monthlySubscriptions)+'</b><small>Monthly subscriptions recorded</small></span><span><b>'+activeTargets+'</b><small>Price watches saved</small></span></div></div><div class="simple-story-media"><img loading="lazy" src="'+photos[1]+'" alt="Coffee machine and home essentials"><span class="simple-media-sticker">SPENDING</span></div></section>'+
@@ -1740,7 +1751,7 @@ document.addEventListener('click',e=>{
   x:'https://twitter.com/intent/tweet?url='+encoded+'&text='+encodeURIComponent('Discover MODO — smarter shopping, all in one place.'),
   whatsapp:'https://wa.me/?text='+encodeURIComponent('Discover MODO: '+link)
  };
- if(urls[platform]){const opened=window.open(urls[platform],'_blank','noopener,noreferrer');if(!opened)copyText(link,'MODO link copied.');}
+ if(urls[platform]){const opened=window.open(urls[platform],'_blank');if(opened)opened.opener=null;else copyText(link,'MODO link copied.');}
 });
 
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());const next=obj.data||obj;const arrays=['targets','offers','basketStores','returns','subscriptions','passports','reminders','groups'];if(!next||typeof next!=='object'||arrays.some(k=>!Array.isArray(next[k])))throw new Error('Invalid MODO backup');ask('Replace this browser workspace?','Importing will replace the data currently saved in this browser.',()=>{db={...structuredClone(defaults),...next,profile:{...defaults.profile,...(next.profile||{})},money:{...defaults.money,...(next.money||{})}};save();render();toast('MODO backup imported.')})}catch(err){toast('That file does not look like a complete MODO backup.')}e.target.value=''});
