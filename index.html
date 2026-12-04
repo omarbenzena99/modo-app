@@ -1353,6 +1353,117 @@ html[data-theme="dark"] .simple-support-line>button{background:#453B61;color:#EE
 html[data-theme="dark"] .simple-primary:hover,
 html[data-theme="dark"] .simple-support-line>button:hover{background:#51466E}
 
+
+/* MODO DAYLIGHT UPDATE · white-first brand palette */
+:root{
+ --ink:#0B051D;--ink-2:#383345;--ink-3:#777482;--muted:var(--ink-3);
+ --canvas:#FFFFFF;--paper:#FFFFFF;--surface:#FFFFFF;--surface-subtle:#F8F7FA;--line:#E9E7EE;
+ --signal:#F9F0AA;--signal-soft:#FFF9E5;--pos:#39865F;--pos-soft:#E6FCEB;--neg:#B94966;--neg-soft:#FFE9E9;
+ --modo-violet:#7654D8;--modo-teal:#25BEB0;--modo-coral:#FF8FA3;--modo-pink:#FFA8CD;
+ --modo-apricot:#FFC7A6;--modo-lemon:#F9F0AA;--modo-lilac:#EFECFF;--modo-mint:#E6FCEB;--modo-peach:#FFF0E8;
+}
+html:not([data-theme="dark"]){background:#FFFFFF;color-scheme:light}
+html:not([data-theme="dark"]) body,
+html:not([data-theme="dark"]) .app,
+html:not([data-theme="dark"]) .main,
+html:not([data-theme="dark"]) .content,
+html:not([data-theme="dark"]) .home-page{background:#FFFFFF!important;color:#0B051D}
+html:not([data-theme="dark"]) body:before{display:none!important}
+html:not([data-theme="dark"]) .topbar,
+html:not([data-theme="dark"]) .section-nav{background:#FFFFFFF5!important;border-color:#EEEEF2!important}
+html:not([data-theme="dark"]) .desktop-nav button{color:#5F5B6A}
+html:not([data-theme="dark"]) .desktop-nav button:hover{background:#F3F0FC;color:#49368B}
+html:not([data-theme="dark"]) .desktop-nav button.active{background:#EFECFF;color:#563DB0}
+html:not([data-theme="dark"]) .top-actions button{background:#FFFFFF;border-color:#ECEAF0;color:#575263}
+html:not([data-theme="dark"]) .top-actions #globalSearchBtn{background:#F8F7FA;border-color:#F0EDF4;color:#8A8495}
+html:not([data-theme="dark"]) .top-actions #globalSearchBtn kbd{background:#FFFFFF;border-color:#EAE7EF;color:#858091}
+html:not([data-theme="dark"]) .top-actions #quickAddBtn{background:#7654D8;border-color:#7654D8;color:#FFFFFF}
+html:not([data-theme="dark"]) .home-page.klarna-simple-home{background:#FFFFFF}
+html:not([data-theme="dark"]) .simple-hero{
+ background:linear-gradient(112deg,#EFECFF 0%,#FBEAF3 48%,#E6F8F0 100%);
+ border:0;border-radius:32px;box-shadow:none;
+}
+html:not([data-theme="dark"]) .simple-hero h1{color:#0B051D}
+html:not([data-theme="dark"]) .simple-hero h1 em{color:#7654D8}
+html:not([data-theme="dark"]) .simple-hero-copy>p{color:#4E4A5B}
+html:not([data-theme="dark"]) .simple-eyebrow{color:#7654D8}
+html:not([data-theme="dark"]) .simple-eyebrow>span{background:#25BEB0;box-shadow:0 0 0 4px #25BEB01A}
+html:not([data-theme="dark"]) .home-product-search{background:#FFFFFF;border:1px solid #E8E4F0;box-shadow:0 6px 24px #35245B0C}
+html:not([data-theme="dark"]) .home-product-search input{color:#0B051D}
+html:not([data-theme="dark"]) .home-product-search input::placeholder{color:#9691A0}
+html:not([data-theme="dark"]) .home-product-search button{background:#7654D8;color:#FFFFFF}
+html:not([data-theme="dark"]) .home-product-search button:hover{background:#6443C3;color:#FFFFFF}
+html:not([data-theme="dark"]) .hero-quick-links button{border:1px solid transparent;box-shadow:none}
+html:not([data-theme="dark"]) .hero-quick-links button:nth-child(1){background:#EFECFF;color:#654DB9}
+html:not([data-theme="dark"]) .hero-quick-links button:nth-child(2){background:#E6F8F0;color:#327D69}
+html:not([data-theme="dark"]) .hero-quick-links button:nth-child(3){background:#FFF0E8;color:#B66D4F}
+html:not([data-theme="dark"]) .hero-quick-links button:nth-child(4){background:#FFF7D9;color:#927627}
+html:not([data-theme="dark"]) .hero-quick-links button:hover{filter:brightness(.98);transform:translateY(-2px)}
+html:not([data-theme="dark"]) .simple-primary{background:#7654D8;color:#FFFFFF}
+html:not([data-theme="dark"]) .simple-primary:hover{background:#6443C3;color:#FFFFFF;box-shadow:0 7px 18px #7654D82A}
+html:not([data-theme="dark"]) .simple-secondary{color:#5D4C92;border-color:#CFC5EA}
+html:not([data-theme="dark"]) .simple-story{border-color:#EEEFF3}
+html:not([data-theme="dark"]) .simple-story-copy h2{color:#0B051D}
+html:not([data-theme="dark"]) .simple-story-copy h2 em{color:#7654D8}
+html:not([data-theme="dark"]) .simple-story-copy>p{color:#605C6A}
+html:not([data-theme="dark"]) .simple-story-shop .simple-media-sticker{background:#EFECFF;color:#6049AD}
+html:not([data-theme="dark"]) .simple-story-money .simple-media-sticker{background:#E6FCEB;color:#287A55}
+html:not([data-theme="dark"]) .simple-story-owned .simple-media-sticker{background:#FFE9F1;color:#B85D88}
+html:not([data-theme="dark"]) .simple-feature-links button{border-color:#ECEAF0;color:#292536}
+html:not([data-theme="dark"]) .simple-feature-links button span{color:#7654D8}
+html:not([data-theme="dark"]) .simple-story-money .simple-feature-links button span{color:#239B80}
+html:not([data-theme="dark"]) .simple-story-owned .simple-feature-links button span{color:#D17C9F}
+html:not([data-theme="dark"]) .simple-feature-links button:hover{padding-left:4px;color:#6144BC;border-color:#D7CEEC}
+html:not([data-theme="dark"]) .simple-statline b{color:#0B051D}
+html:not([data-theme="dark"]) .simple-statline small{color:#817C8A}
+html:not([data-theme="dark"]) .simple-support-line{border-color:#EEEFF3}
+html:not([data-theme="dark"]) .simple-support-line>button{background:#7654D8;color:#FFFFFF}
+html:not([data-theme="dark"]) .simple-support-line>button:hover{background:#6443C3;color:#FFFFFF}
+html:not([data-theme="dark"]) .simple-footer{background:#F8F7FA;color:#272336}
+html:not([data-theme="dark"]) .simple-footer-lockup .modo-wordmark{color:#272336!important}
+html:not([data-theme="dark"]) .simple-footer-brand p,
+html:not([data-theme="dark"]) .simple-footer-nav button{color:#777182}
+html:not([data-theme="dark"]) .simple-footer-nav button:hover{color:#7654D8}
+html:not([data-theme="dark"]) .simple-footer-bottom{border-color:#E9E6EE;color:#9691A0}
+html:not([data-theme="dark"]) .social-share button{background:#FFFFFF;border-color:#E7E4EC;color:#5D5868}
+html:not([data-theme="dark"]) .social-share button:nth-of-type(1):hover{background:#EAF1FF;color:#426DB2;border-color:#DCE7FA}
+html:not([data-theme="dark"]) .social-share button:nth-of-type(2):hover{background:#F0EFF2;color:#292536;border-color:#E3E1E7}
+html:not([data-theme="dark"]) .social-share button:nth-of-type(3):hover{background:#E7F7ED;color:#27804B;border-color:#D2EEDD}
+html:not([data-theme="dark"]) .social-share button:nth-of-type(4):hover{background:#FFF0F6;color:#B85D88;border-color:#F3DCE8}
+html:not([data-theme="dark"]) .simple-retailers .retailer-word{filter:none;opacity:1}
+html:not([data-theme="dark"]) .retailer-amazon{color:#111111!important}
+html:not([data-theme="dark"]) .retailer-amazon:after{border-color:#FF9900}
+html:not([data-theme="dark"]) .retailer-otto{color:#D71920!important}
+html:not([data-theme="dark"]) .retailer-zalando{color:#FF6900!important}
+html:not([data-theme="dark"]) .retailer-mediamarkt{color:#D91F26!important}
+html:not([data-theme="dark"]) .retailer-saturn{color:#54278F!important}
+html:not([data-theme="dark"]) .retailer-ikea{background:#0051BA;color:#FFDA1A!important}
+html:not([data-theme="dark"]) .retailer-aboutyou{color:#151515!important}
+html:not([data-theme="dark"]) .retailer-adidas{color:#111111!important}
+html:not([data-theme="dark"]) .retailer-ebay i:nth-child(1){color:#E53238}
+html:not([data-theme="dark"]) .retailer-ebay i:nth-child(2){color:#0064D2}
+html:not([data-theme="dark"]) .retailer-ebay i:nth-child(3){color:#F5AF02}
+html:not([data-theme="dark"]) .retailer-ebay i:nth-child(4){color:#86B817}
+html:not([data-theme="dark"]) .page-head{background:#FFFFFF;border-color:#EEEAF2}
+html:not([data-theme="dark"]) .panel,
+html:not([data-theme="dark"]) .stat,
+html:not([data-theme="dark"]) .dashboard-panel,
+html:not([data-theme="dark"]) .list-row{background:#FFFFFF;border-color:#ECEAF0;box-shadow:0 5px 18px #28223B08}
+html:not([data-theme="dark"]) .notice{background:#F8F7FA;border-color:#EEECF2;color:#686373}
+html:not([data-theme="dark"]) .btn-dark{background:#7654D8;color:#FFFFFF}
+html:not([data-theme="dark"]) .btn-dark:hover{background:#6443C3}
+html:not([data-theme="dark"]) .btn-soft{background:#EFECFF;color:#6049AD}
+html[data-theme="dark"] .simple-hero{background:linear-gradient(112deg,#29243D 0%,#3B2A42 48%,#203D39 100%)}
+html[data-theme="dark"] .simple-hero h1{color:#F8F6FF}
+html[data-theme="dark"] .simple-hero h1 em{color:#B9A8FF}
+html[data-theme="dark"] .home-product-search button,
+html[data-theme="dark"] .simple-primary,
+html[data-theme="dark"] .simple-support-line>button{background:#7654D8;color:#FFFFFF}
+@media(max-width:700px){
+ html:not([data-theme="dark"]) .simple-hero{border-radius:22px}
+ html:not([data-theme="dark"]) .simple-hero-copy{padding:30px 24px}
+}
+
 </style>
 </head>
 <body>
@@ -1468,7 +1579,7 @@ const $=s=>document.querySelector(s);
 const APPEARANCE_KEY='modo_appearance_v1';
 function preferredAppearance(){
  try{const saved=localStorage.getItem(APPEARANCE_KEY);if(saved==='light'||saved==='dark')return saved;}catch(e){}
- return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+ return 'light'; // MODO opens in light mode; dark mode is opt-in.
 }
 function applyAppearance(theme,persist=false){
  const next=theme==='dark'?'dark':'light';
@@ -1486,11 +1597,7 @@ function applyAppearance(theme,persist=false){
 }
 applyAppearance(preferredAppearance());
 $('#themeToggle')?.addEventListener('click',()=>applyAppearance(document.documentElement.dataset.theme==='dark'?'light':'dark',true));
-if(window.matchMedia){
- const systemAppearance=window.matchMedia('(prefers-color-scheme: dark)');
- const onSystemAppearance=e=>{let saved=null;try{saved=localStorage.getItem(APPEARANCE_KEY)}catch(err){}if(saved!=='light'&&saved!=='dark')applyAppearance(e.matches?'dark':'light')};
- if(systemAppearance.addEventListener)systemAppearance.addEventListener('change',onSystemAppearance);
-}
+// Do not inherit operating-system dark mode. The header toggle remains available.
 
 const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(Number(n)||0);
 const shortMoney=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(n)||0);
