@@ -903,6 +903,7 @@ html[data-theme="dark"] .discover-next-step p{color:var(--ink-2)}
 
 
 
+
 (() => {
 'use strict';
 const KEY='modo_workspace_v2';
@@ -970,7 +971,7 @@ function attentionHTML(){
  return '<div class="attention-panel"><h3>✦ A few things need your attention</h3>'+items.slice(0,4).map(x=>'<div class="attention-item"><span>'+x.icon+'</span><b>'+esc(x.title)+'</b><small class="'+(x.tone==='bad'?'danger-text':'')+'">'+esc(x.detail)+'</small><button class="btn btn-small btn-white" data-view="'+x.view+'">Open ↗</button></div>').join('')+'</div>';
 }
 function quickSearchItems(q=''){
- const pages=[['Overview','Your MODO home','overview','⌂'],['Find & compare','Compare product offers','offers','⌕'],['Deal Hunter','Price targets and deals','deals','↘'],['Personal Memory','Sizes and preferences','memory','♡'],['Basket Optimizer','Compare store baskets','basket','▤'],['Financial Intelligence','Monthly budget and affordability','money','€'],['Returns & refunds','Track returns and refund status','returns','↩'],['Subscriptions','Recurring payment tracker','subscriptions','⟳'],['Product Passport','Warranties and manuals','passport','▣'],['Predictive Shopping','Reminders and upcoming needs','reminders','◷'],['Negotiator','Draft a seller offer','negotiator','✳'],['Group Shopping','Shared shopping lists','groups','♧']];
+ const pages=[['Overview','Your MODO home','overview','⌂'],['Product Discovery','Search Google Shopping, idealo and more','discover','⌕'],['Find & compare','Compare product offers','offers','⌕'],['Deal Hunter','Price targets and deals','deals','↘'],['Personal Memory','Sizes and preferences','memory','♡'],['Basket Optimizer','Compare store baskets','basket','▤'],['Financial Intelligence','Monthly budget and affordability','money','€'],['Returns & refunds','Track returns and refund status','returns','↩'],['Subscriptions','Recurring payment tracker','subscriptions','⟳'],['Product Passport','Warranties and manuals','passport','▣'],['Predictive Shopping','Reminders and upcoming needs','reminders','◷'],['Negotiator','Draft a seller offer','negotiator','✳'],['Group Shopping','Shared shopping lists','groups','♧']];
  const records=[];
  const add=(arr,view,icon,getTitle,getMeta)=>arr.forEach(x=>records.push({title:getTitle(x),meta:getMeta(x),view,icon,record:true}));
  add(db.offers,'offers','⌕',x=>x.product,x=>'Offer · '+x.seller+' · '+money(Number(x.price)+Number(x.delivery)));
@@ -1282,6 +1283,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());const next=obj.data||obj;const arrays=['targets','offers','basketStores','returns','subscriptions','passports','reminders','groups'];if(!next||typeof next!=='object'||arrays.some(k=>!Array.isArray(next[k])))throw new Error('Invalid MODO backup');ask('Replace this browser workspace?','Importing will replace the data currently saved in this browser.',()=>{db={...structuredClone(defaults),...next,profile:{...defaults.profile,...(next.profile||{})},money:{...defaults.money,...(next.money||{})}};save();render();toast('MODO backup imported.')})}catch(err){toast('That file does not look like a complete MODO backup.')}e.target.value=''});
 render();
 })();
+
 
 
 
