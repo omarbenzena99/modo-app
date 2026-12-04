@@ -123,6 +123,22 @@ body{background:radial-gradient(ellipse at 2% 5%,#ffe4ee 0,transparent 25%),radi
 .badge.warn{background:#fff0c8;color:#81510a}
 @media(min-width:701px){.more-sheet,#moreSheet{display:none!important}}
 @media(max-width:700px){.landing-hero{background:radial-gradient(circle at 78% 12%,#ffed7c 0,transparent 17%),radial-gradient(circle at 12% 90%,#8fe7ef 0,transparent 28%),linear-gradient(135deg,#5368f4 0%,#8753e8 48%,#e45fa6 100%)}.brand-value{border-radius:14px}.feature-tile{min-height:188px}}
+
+/* MODO interaction layer */
+.top-actions{gap:7px}.top-actions #globalSearchBtn{min-width:112px;background:#f8f6fb;border:1px solid #e8e2ed;text-align:left}.top-actions #quickAddBtn{background:linear-gradient(115deg,#17151e,#4b3274);color:#fff;border:0}
+.top-actions kbd{font:600 8px 'DM Sans';color:#8e8792;background:#fff;border:1px solid #e9e3eb;border-radius:5px;padding:2px 4px;margin-left:5px}
+.hero-search{display:flex;gap:7px;max-width:510px;margin-top:22px;padding:6px;border:1px solid #ffffffb8;background:#ffffff35;border-radius:15px;backdrop-filter:blur(8px);box-shadow:0 12px 30px #25144019}
+.hero-search input{flex:1;min-width:0;border:0;outline:0;background:#fff;border-radius:10px;padding:13px 15px;font-size:11px;color:#262033}.hero-search input::placeholder{color:#8e8795}.hero-search button{border:0;border-radius:10px;background:#17151e;color:#fff;padding:0 16px;font-size:10px;font-weight:800;white-space:nowrap}
+.hero-prompts{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.hero-prompts button{border:1px solid #ffffff88;background:#ffffff2f;color:#fff;border-radius:30px;padding:7px 10px;font-size:9px;font-weight:700;backdrop-filter:blur(6px)}.hero-prompts button:hover{background:#fff;color:#30244b}
+.command-backdrop,.quick-backdrop{position:fixed;inset:0;z-index:120;background:#17131e7d;backdrop-filter:blur(9px);display:none;align-items:flex-start;justify-content:center;padding:11vh 18px 20px}.command-backdrop.show,.quick-backdrop.show{display:flex}
+.command-box,.quick-box{width:min(650px,100%);background:#fffdfd;border:1px solid #fff;border-radius:20px;box-shadow:0 32px 100px #100b1f55;overflow:hidden}
+.command-top{display:flex;align-items:center;gap:12px;padding:17px 19px;border-bottom:1px solid #eee9ef}.command-top .glass{font-size:21px;color:#8b7d94}.command-top input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:14px;color:#24202a}.command-top input::placeholder{color:#a7a0aa}.command-top kbd{font-size:9px;color:#938b96;background:#f5f1f5;border:1px solid #e9e3ea;border-radius:6px;padding:4px 6px}
+.command-meta{padding:12px 18px 7px;font-size:9px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#9a8f9c}.command-results{padding:0 10px 12px;max-height:54vh;overflow:auto}.command-result{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:11px 10px;border:0;border-radius:11px;background:transparent;color:#29242f}.command-result:hover,.command-result.selected{background:#f6eaf1}.command-result .result-icon{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#fbddea,#e1e2ff);display:grid;place-items:center;font-size:15px;flex-shrink:0}.command-result b{display:block;font-size:11px}.command-result small{display:block;margin-top:3px;color:#8b8490;font-size:9px}.command-result .result-arrow{margin-left:auto;color:#a49aa7}.command-empty{padding:24px;text-align:center;color:#88818c;font-size:11px}
+.command-footer{border-top:1px solid #eee9ef;padding:11px 17px;display:flex;justify-content:space-between;color:#9b949f;font-size:9px}
+.quick-box{width:min(600px,100%);padding:21px}.quick-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.quick-head h2{font:800 21px Manrope;letter-spacing:-.7px;margin:0}.quick-head p{font-size:10px;color:#8a838d;margin:5px 0 0}.quick-close{width:32px;height:32px;border:0;border-radius:50%;background:#f2edf3;font-size:18px}.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.quick-action{border:1px solid #ece6ed;background:linear-gradient(145deg,#fff,#fbf7fb);border-radius:14px;padding:15px 13px;text-align:left;transition:.2s}.quick-action:hover{transform:translateY(-3px);border-color:#e4bed2;box-shadow:0 12px 24px #29182f0e}.quick-action span{font-size:19px}.quick-action b{display:block;font-size:10px;margin-top:10px}.quick-action small{display:block;color:#8a838d;font-size:9px;line-height:1.4;margin-top:4px}
+.attention-panel{background:linear-gradient(120deg,#fff3d8,#ffe3ea 55%,#eee5ff);border:1px solid #fff;border-radius:17px;padding:16px 18px;margin:14px 0}.attention-panel h3{font:800 14px Manrope;margin:0 0 9px}.attention-item{display:flex;gap:9px;align-items:center;padding:7px 0;border-top:1px solid #ffffffaa;font-size:10px}.attention-item b{font-weight:800}.attention-item small{margin-left:auto;color:#7b707d;font-size:9px;white-space:nowrap}
+@media(max-width:700px){.top-actions #globalSearchBtn{min-width:0;font-size:0;width:36px;height:36px;padding:0;text-align:center}.top-actions #globalSearchBtn:before{content:'⌕';font-size:19px}.top-actions #globalSearchBtn kbd{display:none}.top-actions #quickAddBtn{font-size:0;width:36px;height:36px;padding:0}.top-actions #quickAddBtn:before{content:'+';font-size:19px}.hero-search{display:grid;grid-template-columns:1fr auto}.hero-search input{padding:12px 11px}.hero-search button{padding:0 12px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.command-backdrop,.quick-backdrop{padding:7vh 10px 15px}.command-box,.quick-box{border-radius:16px}.command-results{max-height:62vh}.quick-box{padding:17px}.quick-action{padding:12px}.quick-action b{font-size:9px}}
+@media(max-width:380px){.hero-prompts button{font-size:8px}.quick-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -163,7 +179,7 @@ body{background:radial-gradient(ellipse at 2% 5%,#ffe4ee 0,transparent 25%),radi
    <button data-view="returns">Aftercare</button>
    <button data-view="overview" data-scroll="toolkit">All tools</button>
   </nav>
-  <div class="top-actions"><button id="backupBtn">↧ Backup</button><button id="importBtn">Import</button><div class="avatar" id="avatar">M</div></div>
+  <div class="top-actions"><button id="globalSearchBtn" aria-label="Search MODO">⌕ Search <kbd>Ctrl K</kbd></button><button id="quickAddBtn" aria-label="Quick add">＋ Create</button><button id="backupBtn">↧ Backup</button><button id="importBtn">Import</button><div class="avatar" id="avatar">M</div></div>
   <input type="file" id="importFile" accept="application/json" hidden>
  </header>
  <section class="content" id="viewRoot" aria-live="polite"></section>
@@ -171,8 +187,25 @@ body{background:radial-gradient(ellipse at 2% 5%,#ffe4ee 0,transparent 25%),radi
 </div>
 <nav class="mobile-nav" id="mobileNav">
  <button class="active" data-view="overview"><span>⌂</span>Home</button><button data-view="offers"><span>⌕</span>Find</button><button data-view="basket"><span>▤</span>Basket</button><button data-view="money"><span>€</span>Money</button><button data-view="reminders"><span>◷</span>Plan</button><button data-view="overview" data-scroll="toolkit"><span>✦</span>Tools</button>
-</nav>
 
+</nav>
+<div class="command-backdrop" id="commandBackdrop" role="dialog" aria-modal="true" aria-label="Search MODO">
+ <div class="command-box"><div class="command-top"><span class="glass">⌕</span><input id="commandInput" placeholder="Search features, products, returns, reminders…" autocomplete="off"><kbd>ESC</kbd></div><div class="command-meta" id="commandMeta">QUICK ACCESS</div><div class="command-results" id="commandResults"></div><div class="command-footer"><span>↑ ↓ Navigate · Enter Open</span><span>Search your saved MODO data</span></div></div>
+</div>
+<div class="quick-backdrop" id="quickBackdrop" role="dialog" aria-modal="true" aria-label="Quick actions">
+ <div class="quick-box"><div class="quick-head"><div><h2>What would you like to do?</h2><p>Jump straight into a useful action.</p></div><button class="quick-close" id="quickClose" aria-label="Close">×</button></div>
+  <div class="quick-grid">
+   <button class="quick-action" data-view="offers" data-focus="product"><span>⌕</span><b>Add an offer</b><small>Compare a product listing</small></button>
+   <button class="quick-action" data-view="deals" data-focus="product"><span>↘</span><b>Set a price target</b><small>Track a price you want</small></button>
+   <button class="quick-action" data-view="basket" data-focus="store"><span>▤</span><b>Compare a basket</b><small>Add a store total</small></button>
+   <button class="quick-action" data-view="returns" data-focus="item"><span>↩</span><b>Track a return</b><small>Keep a deadline visible</small></button>
+   <button class="quick-action" data-view="reminders" data-focus="title"><span>◷</span><b>Create a reminder</b><small>Plan something ahead</small></button>
+   <button class="quick-action" data-view="passport" data-focus="product"><span>▣</span><b>Save a product</b><small>Store warranty details</small></button>
+   <button class="quick-action" data-view="subscriptions" data-focus="name"><span>⟳</span><b>Add a subscription</b><small>Track a recurring cost</small></button>
+   <button class="quick-action" data-view="negotiator" data-focus="item"><span>✳</span><b>Draft an offer</b><small>Prepare a seller message</small></button>
+   <button class="quick-action" data-view="groups" data-focus="name"><span>♧</span><b>Make a shared list</b><small>Organise a group shop</small></button>
+  </div></div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-bg" id="confirmBg"><div class="modal"><h2 id="confirmTitle">Confirm action</h2><p id="confirmText"></p><div class="modal-actions"><button class="btn btn-white" id="confirmNo">Cancel</button><button class="btn btn-dark" id="confirmYes">Confirm</button></div></div></div>
 <script>
@@ -184,7 +217,7 @@ const defaults={
  targets:[],offers:[],basketStores:[],money:{income:'',fixed:'',flexible:'',planned:''},
  returns:[],subscriptions:[],passports:[],reminders:[],groups:[]
 };
-let db=loadData(),view='overview',filterOffers='All',pendingConfirm=null;
+let db=loadData(),view='overview',filterOffers='All',pendingConfirm=null,prefillOfferProduct='',commandIndex=0,commandItems=[];
 const $=s=>document.querySelector(s);
 const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(Number(n)||0);
 const shortMoney=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(n)||0);
@@ -199,10 +232,53 @@ function field(label,name,placeholder='',type='text',value='',opts={}){const req
 function selectField(label,name,options,value=''){return '<div class="field"><label for="'+name+'">'+label+'</label><select id="'+name+'" name="'+name+'">'+options.map(o=>'<option value="'+esc(o[0])+'" '+(o[0]===value?'selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></div>'}
 function submitButton(label='Save'){return '<div class="form-actions"><button class="btn btn-dark" type="submit">'+label+' ↗</button></div>'}
 function empty(title,desc){return '<div class="empty"><strong>'+title+'</strong>'+desc+'</div>'}
-function navTo(v){view=v;document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));const label=({overview:'Overview',offers:'Find & compare',deals:'Deal Hunter',memory:'Personal Memory',basket:'Basket Optimizer',money:'Financial Intelligence',returns:'Returns & refunds',subscriptions:'Subscriptions',passport:'Product Passport',reminders:'Predictive Shopping',negotiator:'Negotiator',groups:'Group Shopping'})[view]||'Overview';if($('#crumb'))$('#crumb').textContent=label;render();window.scrollTo({top:0,behavior:'smooth'})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){e.preventDefault();navTo(b.dataset.view);if(b.dataset.scroll){requestAnimationFrame(()=>document.getElementById(b.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'}));}}});
+function navTo(v){view=v;$('#commandBackdrop')?.classList.remove('show');$('#quickBackdrop')?.classList.remove('show');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));const label=({overview:'Overview',offers:'Find & compare',deals:'Deal Hunter',memory:'Personal Memory',basket:'Basket Optimizer',money:'Financial Intelligence',returns:'Returns & refunds',subscriptions:'Subscriptions',passport:'Product Passport',reminders:'Predictive Shopping',negotiator:'Negotiator',groups:'Group Shopping'})[view]||'Overview';if($('#crumb'))$('#crumb').textContent=label;render();window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){e.preventDefault();if(b.dataset.view==='offers'&&b.dataset.search)prefillOfferProduct=b.dataset.search;navTo(b.dataset.view);if(b.dataset.scroll){requestAnimationFrame(()=>document.getElementById(b.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'}));}if(b.dataset.focus){requestAnimationFrame(()=>document.querySelector('[name="'+b.dataset.focus+'"]')?.focus());}}});
 function daysUntil(date){if(!date)return null;return Math.ceil((new Date(date+'T23:59:59')-new Date())/86400000)}
 function removeButton(kind,id){return '<button class="btn btn-white btn-small" data-action="remove" data-kind="'+kind+'" data-id="'+esc(id)+'">Remove</button>'}
+function attentionHTML(){
+ const items=[];
+ db.returns.filter(x=>x.status==='Open'&&x.deadline).forEach(x=>{const d=daysUntil(x.deadline);if(d!==null&&d<=5)items.push({icon:'↩',title:x.item+' return',detail:d<0?'Overdue':d===0?'Due today':d+' days left',view:'returns',tone:d<0?'bad':'warn'})});
+ db.reminders.filter(x=>!x.done).forEach(x=>{const d=daysUntil(x.date);if(d!==null&&d<=2)items.push({icon:'◷',title:x.title,detail:d<0?'Past due':d===0?'Due today':'Due tomorrow',view:'reminders',tone:d<0?'bad':'warn'})});
+ if(!items.length)return '';
+ return '<div class="attention-panel"><h3>✦ A few things need your attention</h3>'+items.slice(0,4).map(x=>'<div class="attention-item"><span>'+x.icon+'</span><b>'+esc(x.title)+'</b><small class="'+(x.tone==='bad'?'danger-text':'')+'">'+esc(x.detail)+'</small><button class="btn btn-small btn-white" data-view="'+x.view+'">Open ↗</button></div>').join('')+'</div>';
+}
+function quickSearchItems(q=''){
+ const pages=[['Overview','Your MODO home','overview','⌂'],['Find & compare','Compare product offers','offers','⌕'],['Deal Hunter','Price targets and deals','deals','↘'],['Personal Memory','Sizes and preferences','memory','♡'],['Basket Optimizer','Compare store baskets','basket','▤'],['Financial Intelligence','Monthly budget and affordability','money','€'],['Returns & refunds','Track returns and refund status','returns','↩'],['Subscriptions','Recurring payment tracker','subscriptions','⟳'],['Product Passport','Warranties and manuals','passport','▣'],['Predictive Shopping','Reminders and upcoming needs','reminders','◷'],['Negotiator','Draft a seller offer','negotiator','✳'],['Group Shopping','Shared shopping lists','groups','♧']];
+ const records=[];
+ const add=(arr,view,icon,getTitle,getMeta)=>arr.forEach(x=>records.push({title:getTitle(x),meta:getMeta(x),view,icon,record:true}));
+ add(db.offers,'offers','⌕',x=>x.product,x=>'Offer · '+x.seller+' · '+money(Number(x.price)+Number(x.delivery)));
+ add(db.targets,'deals','↘',x=>x.product,x=>'Price target · '+money(x.target));
+ add(db.returns,'returns','↩',x=>x.item,x=>'Return · '+x.retailer+' · '+x.status);
+ add(db.subscriptions,'subscriptions','⟳',x=>x.name,x=>'Subscription · '+money(x.price)+' '+x.frequency);
+ add(db.passports,'passport','▣',x=>x.product,x=>'Product record · '+(x.model||''));
+ add(db.reminders,'reminders','◷',x=>x.title,x=>'Reminder · '+x.date);
+ add(db.groups,'groups','♧',x=>x.name,x=>'Shared list');
+ add(db.basketStores,'basket','▤',x=>x.store,x=>'Basket total · '+money(Number(x.subtotal)+Number(x.delivery)));
+ const all=[...pages.map(x=>({title:x[0],meta:x[1],view:x[2],icon:x[3]})),...records];
+ if(!q.trim())return all.slice(0,10);
+ const term=q.toLowerCase();
+ return all.filter(x=>(x.title+' '+x.meta).toLowerCase().includes(term)).slice(0,18);
+}
+function openSearch(){$('#commandBackdrop').classList.add('show');$('#commandInput').value='';commandIndex=0;updateCommandResults('');requestAnimationFrame(()=>$('#commandInput').focus())}
+function closeSearch(){$('#commandBackdrop').classList.remove('show')}
+function updateCommandResults(q){
+ commandItems=quickSearchItems(q);commandIndex=0;
+ $('#commandMeta').textContent=q?'SEARCH RESULTS · '+commandItems.length:'QUICK ACCESS';
+ $('#commandResults').innerHTML=commandItems.length?commandItems.map((x,i)=>'<button class="command-result '+(i===commandIndex?'selected':'')+'" data-command-index="'+i+'"><span class="result-icon">'+x.icon+'</span><span><b>'+esc(x.title)+'</b><small>'+esc(x.meta)+'</small></span><span class="result-arrow">↗</span></button>').join(''):'<div class="command-empty">No matches found. Try a product name or feature.</div>';
+}
+function chooseCommand(i){
+ const item=commandItems[i];if(!item)return;closeSearch();
+ if(item.view==='offers'&&item.record)prefillOfferProduct=item.title;
+ navTo(item.view);
+ if(item.view==='offers'&&item.record)requestAnimationFrame(()=>{const el=document.querySelector('[name="product"]');if(el)el.value=item.title});
+}
+function openQuickAdd(){$('#quickBackdrop').classList.add('show')}
+function closeQuickAdd(){$('#quickBackdrop').classList.remove('show')}
+function launchHeroSearch(value){
+ const q=value.trim();if(!q){toast('Type a product or shopping idea first.');return}
+ prefillOfferProduct=q;navTo('offers');requestAnimationFrame(()=>{const el=document.querySelector('[name="product"]');if(el){el.value=q;el.focus()}});toast('Ready to compare: '+q);
+}
 function overview(){
  const monthly=db.subscriptions.filter(x=>x.status!=='Cancelled').reduce((s,x)=>s+monthlyCost(x.price,x.frequency),0);
  const upcoming=db.returns.filter(x=>x.status==='Open').length;
@@ -223,9 +299,9 @@ function overview(){
  ];
  const recent=[...db.returns.map(x=>({icon:'↩',title:'Return: '+x.item,sub:x.status+' · Return by '+(x.deadline||'not set')})),...db.reminders.filter(x=>!x.done).map(x=>({icon:'◷',title:x.title,sub:'Reminder · '+x.date})),...db.targets.map(x=>({icon:'↘',title:'Price target: '+x.product,sub:'Target '+money(x.target)}))].slice(0,4);
  return '<div class="landing page-shell">'+
- '<section class="landing-hero"><div class="hero-copy"><div class="hero-kicker"><span></span>YOUR PERSONAL SHOPPING COMPANION</div><h1>Make every purchase feel <em>smarter.</em></h1><p>From finding the right thing to keeping track of what comes after. Bring your shopping, spending and product details together with MODO.</p><div class="hero-actions"><button class="btn btn-dark" data-view="offers">Explore shopping ↗</button><button class="btn btn-white" data-view="money">See your money</button></div><div class="hero-note">A clearer way to compare. A calmer way to stay in control.</div></div>'+
+ '<section class="landing-hero"><div class="hero-copy"><div class="hero-kicker"><span></span>YOUR PERSONAL SHOPPING COMPANION</div><h1>Make every purchase feel <em>smarter.</em></h1><p>From finding the right thing to keeping track of what comes after. Bring your shopping, spending and product details together with MODO.</p><form class="hero-search" id="heroSearchForm"><input id="heroSearchInput" placeholder="What are you looking for today?" autocomplete="off" aria-label="Describe what you are looking for"><button type="submit">Find it ↗</button></form><div class="hero-prompts"><button type="button" data-prompt="Headphones under €150">Headphones under €150</button><button type="button" data-prompt="Coffee machine">Coffee machine</button><button type="button" data-prompt="Refurbished laptop">Refurbished laptop</button></div><div class="hero-actions"><button class="btn btn-dark" data-view="offers">Explore shopping ↗</button><button class="btn btn-white" data-view="money">See your money</button></div><div class="hero-note">A clearer way to compare. A calmer way to stay in control.</div></div>'+
  '<div class="hero-visual"><div class="hero-orbit"></div><div class="hero-device"><div class="device-top">MO<span>DO.</span><small>✧</small></div><div class="device-greeting">Good finds.<br>Thoughtful choices.</div><div class="device-search">⌕　What are you looking for?</div><div class="device-feature"><small>YOUR SHOPPING OVERVIEW</small><b>Everything in one place.</b><span>Offers · budgets · ownership · aftercare</span></div><div class="device-list"><div class="device-line"><i>⌕</i> Compare your options <b>↗</b></div><div class="device-line"><i>€</i> Check your budget <b>↗</b></div><div class="device-line"><i>↩</i> Track what comes next <b>↗</b></div></div></div><div class="float-note one">A little more clarity<b>Before you buy</b></div><div class="float-note two">Your choices, together<b>All in your MODO space</b></div></div></section>'+
- '<div class="brand-strip"><div class="brand-value"><span class="symbol">⌕</span><div><b>Find with intention</b><small>Compare details that matter</small></div></div><div class="brand-value"><span class="symbol">€</span><div><b>Stay in control</b><small>Understand your spending</small></div></div><div class="brand-value"><span class="symbol">↩</span><div><b>Think beyond checkout</b><small>Keep ownership details close</small></div></div></div>'+
+ '<div class="brand-strip"><div class="brand-value"><span class="symbol">⌕</span><div><b>Find with intention</b><small>Compare details that matter</small></div></div><div class="brand-value"><span class="symbol">€</span><div><b>Stay in control</b><small>Understand your spending</small></div></div><div class="brand-value"><span class="symbol">↩</span><div><b>Think beyond checkout</b><small>Keep ownership details close</small></div></div></div>'+attentionHTML() +
  '<section class="showcase-section" id="toolkit"><div class="showcase-heading"><div><div class="eyebrow">ONE SPACE. YOUR WHOLE SHOPPING JOURNEY.</div><h2>Everything that makes buying better.</h2></div><p>Explore the MODO toolkit. Each section opens a working workspace for the things you want to manage.</p></div><div class="tool-grid">'+items.map(x=>'<button class="feature-tile" data-view="'+x[3]+'"><span class="feature-icon">'+x[0]+'</span><span class="tile-arrow">↗</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></button>').join('')+'</div></section>'+
  '<section class="story-band"><article class="story-card"><div class="eyebrow" style="color:#f4b7d4">BEFORE YOU BUY</div><h3>Look beyond the price tag.</h3><p>Bring offers together. Consider delivery, condition and return details. Make the comparison that works for you.</p><button class="btn btn-white" data-view="offers">Compare options ↗</button><div class="story-mark">01</div></article><article class="story-card light"><div class="eyebrow">AFTER YOU BUY</div><h3>Keep the useful details.</h3><p>Track returns, subscriptions, warranties and product information without searching through old messages.</p><button class="btn btn-dark" data-view="passport">Explore ownership ↗</button><div class="story-mark">02</div></article></section>'+
  '<div class="overview-bottom"><div class="panel"><div class="panel-head"><div><h2>Your MODO overview</h2><div class="panel-sub">A summary of the information you have saved</div></div></div><div class="grid stats">'+
@@ -235,8 +311,9 @@ function overview(){
  '</div>';
 }
 function offersPage(){
+ const seededProduct=prefillOfferProduct;prefillOfferProduct='';
  const list=db.offers.filter(x=>filterOffers==='All'||x.condition===filterOffers).sort((a,b)=>(Number(a.price)+Number(a.delivery))-(Number(b.price)+Number(b.delivery)));
- const form='<form data-form="offer"><div class="form-grid">'+field('Product name','product','e.g. Coffee machine','text','',{required:true})+field('Seller / shop','seller','Where you found it','text','',{required:true})+field('Item price (€)','price','0.00','number','',{required:true,min:0,step:'0.01'})+field('Delivery (€)','delivery','0.00','number','0',{min:0,step:'0.01'})+selectField('Condition','condition',[['New','New'],['Refurbished','Refurbished'],['Open-box','Open-box'],['Used','Used']]) +field('Return period (days)','returnDays','e.g. 30','number','',{min:0,step:1})+field('Offer link (optional)','url','https://…','url','',{full:true})+field('Notes (optional)','notes','Warranty, seller details, delivery estimate…','textarea','',{full:true})+'</div>'+submitButton('Add offer')+'</form>';
+ const form='<form data-form="offer"><div class="form-grid">'+field('Product name','product','e.g. Coffee machine','text',seededProduct,{required:true})+field('Seller / shop','seller','Where you found it','text','',{required:true})+field('Item price (€)','price','0.00','number','',{required:true,min:0,step:'0.01'})+field('Delivery (€)','delivery','0.00','number','0',{min:0,step:'0.01'})+selectField('Condition','condition',[['New','New'],['Refurbished','Refurbished'],['Open-box','Open-box'],['Used','Used']]) +field('Return period (days)','returnDays','e.g. 30','number','',{min:0,step:1})+field('Offer link (optional)','url','https://…','url','',{full:true})+field('Notes (optional)','notes','Warranty, seller details, delivery estimate…','textarea','',{full:true})+'</div>'+submitButton('Add offer')+'</form>';
  const rows=list.length?'<div class="table-wrap"><table><thead><tr><th>Product / seller</th><th>Condition</th><th>Item price</th><th>Delivery</th><th>Total</th><th></th></tr></thead><tbody>'+list.map(x=>'<tr><td><b>'+esc(x.product)+'</b><br><span class="muted">'+esc(x.seller)+'</span>'+(x.url?'<br><a class="inline-link" href="'+esc(x.url)+'" target="_blank" rel="noopener">Open offer ↗</a>':'')+'</td><td><span class="badge">'+esc(x.condition)+'</span></td><td>'+money(x.price)+'</td><td>'+money(x.delivery)+'</td><td><b>'+money(Number(x.price)+Number(x.delivery))+'</b></td><td>'+removeButton('offers',x.id)+'</td></tr>').join('')+'</tbody></table></div>':empty('No offers added yet','Add offers you find online or in stores. MODO will compare their total cost using the details you enter.');
  return pageHead('SHOPPING','Find & compare','Collect real offers you have found and compare the total price, product condition and return details. No prices are invented or presented as live feeds.')+
  '<div class="notice blue" style="margin-bottom:14px"><strong>Offer accuracy:</strong> totals are calculated from the prices you enter. MODO does not verify seller identity, stock, price history or product condition automatically.</div><div class="grid columns">'+panel('Add an offer','Enter details from a product listing',form)+panel('Your comparison','Lowest total cost first · '+list.length+' offer'+(list.length===1?'':'s'),'<div class="filters"><button class="btn btn-small '+(filterOffers==='All'?'btn-dark':'btn-white')+'" data-filter="All">All</button><button class="btn btn-small '+(filterOffers==='New'?'btn-dark':'btn-white')+'" data-filter="New">New</button><button class="btn btn-small '+(filterOffers==='Refurbished'?'btn-dark':'btn-white')+'" data-filter="Refurbished">Refurbished</button><button class="btn btn-small '+(filterOffers==='Open-box'?'btn-dark':'btn-white')+'" data-filter="Open-box">Open-box</button><button class="btn btn-small '+(filterOffers==='Used'?'btn-dark':'btn-white')+'" data-filter="Used">Used</button></div>'+rows)+'</div>';
@@ -336,6 +413,18 @@ function exportData(){const blob=new Blob([JSON.stringify({app:'MODO',version:2,
 $('#exportBtn').onclick=exportData;$('#backupBtn').onclick=exportData;$('#importBtn').onclick=()=>$('#importFile').click();
 
 
+$('#globalSearchBtn').onclick=openSearch;
+$('#quickAddBtn').onclick=openQuickAdd;
+$('#quickClose').onclick=closeQuickAdd;
+$('#commandBackdrop').addEventListener('click',e=>{if(e.target.id==='commandBackdrop')closeSearch()});
+$('#quickBackdrop').addEventListener('click',e=>{if(e.target.id==='quickBackdrop')closeQuickAdd()});
+$('#commandInput').addEventListener('input',e=>updateCommandResults(e.target.value));
+$('#commandResults').addEventListener('click',e=>{const b=e.target.closest('[data-command-index]');if(b)chooseCommand(Number(b.dataset.commandIndex))});
+$('#commandInput').addEventListener('keydown',e=>{if(!commandItems.length)return;if(e.key==='ArrowDown'){e.preventDefault();commandIndex=(commandIndex+1)%commandItems.length;updateCommandSelection()}if(e.key==='ArrowUp'){e.preventDefault();commandIndex=(commandIndex-1+commandItems.length)%commandItems.length;updateCommandSelection()}if(e.key==='Enter'){e.preventDefault();chooseCommand(commandIndex)}});
+function updateCommandSelection(){document.querySelectorAll('[data-command-index]').forEach((b,i)=>b.classList.toggle('selected',i===commandIndex));document.querySelector('[data-command-index="'+commandIndex+'"]')?.scrollIntoView({block:'nearest'})}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}if(e.key==='Escape'){closeSearch();closeQuickAdd()}});
+$('#heroSearchForm').addEventListener('submit',e=>{e.preventDefault();launchHeroSearch($('#heroSearchInput').value)});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('#heroSearchInput').value=b.dataset.prompt;launchHeroSearch(b.dataset.prompt)});
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());const next=obj.data||obj;const arrays=['targets','offers','basketStores','returns','subscriptions','passports','reminders','groups'];if(!next||typeof next!=='object'||arrays.some(k=>!Array.isArray(next[k])))throw new Error('Invalid MODO backup');ask('Replace this browser workspace?','Importing will replace the data currently saved in this browser.',()=>{db={...structuredClone(defaults),...next,profile:{...defaults.profile,...(next.profile||{})},money:{...defaults.money,...(next.money||{})}};save();render();toast('MODO backup imported.')})}catch(err){toast('That file does not look like a complete MODO backup.')}e.target.value=''});
 render();
 })();
