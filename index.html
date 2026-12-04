@@ -946,6 +946,100 @@ html[data-theme="dark"] .metric-copy>small,html[data-theme="dark"] .metric-copy>
 html[data-theme="dark"] .metric-copy>span{color:#E2D9EF}
 html[data-theme="dark"] .metric-pill{background:#FFFFFF1A;border-color:#FFFFFF32;color:#FFFFFF}
 
+
+/* MODO interaction refinement: accessible theme icons, store marquee, support and motion */
+.theme-toggle{width:50px!important;min-width:50px!important;height:38px!important;padding:0 6px!important;gap:3px!important;justify-content:center!important;border-radius:999px!important}
+.theme-toggle>span{display:grid;place-items:center;width:18px;height:24px;border-radius:50%;font-size:16px;line-height:1;opacity:.48;transition:opacity .2s,background .2s,color .2s}
+.theme-toggle:not(.is-dark) .theme-sun{opacity:1;background:#FFF0C8;color:#8E6500}
+.theme-toggle.is-dark .theme-moon{opacity:1;background:#3D315B;color:#E8E1FF}
+.theme-toggle.is-dark .theme-sun{opacity:.38}
+.theme-toggle:focus-visible,.modo-chat-fab:focus-visible,.modo-chat-close:focus-visible,.modo-chat-form button:focus-visible,.support-section button:focus-visible,.retailer-logo:focus-visible{outline:3px solid #7B65F5;outline-offset:3px}
+.support-section{margin:38px 0 20px;padding:clamp(22px,3.8vw,42px);border-radius:26px;background:linear-gradient(115deg,#EEE8FF 0%,#E5F6F0 52%,#FFF0E6 100%);color:#211B3A;overflow:hidden}
+.support-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.support-head h2{margin:9px 0 6px;font-size:clamp(28px,3.5vw,42px);letter-spacing:-.055em;line-height:1}
+.support-head p{margin:0;color:#615A75;font-size:13px;line-height:1.55}
+.support-primary{display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border:0;border-radius:999px;background:#1B1730;color:white;font-size:11px;font-weight:800;white-space:nowrap;transition:transform .2s,background .2s}
+.support-primary:hover{transform:translateY(-2px);background:#5D49D8}
+.support-primary span{color:#A8F0D8;font-size:16px}.support-primary b{font-size:15px}
+.support-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);gap:14px;align-items:stretch}
+.support-faq-list{display:grid;gap:8px}
+.support-faq{background:#FFFFFFC9;border:1px solid #FFFFFFD9;border-radius:14px;padding:0 16px;transition:background .2s,border-color .2s}
+.support-faq[open]{background:#fff;border-color:#C9BDF8}
+.support-faq summary{position:relative;cursor:pointer;list-style:none;padding:15px 26px 15px 0;font-size:12px;font-weight:800}
+.support-faq summary::-webkit-details-marker{display:none}
+.support-faq summary:after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:19px;color:#705BE1;font-weight:500}
+.support-faq[open] summary:after{content:"−"}
+.support-faq p{margin:0;padding:0 0 15px;color:#625B72;font-size:11px;line-height:1.65;max-width:680px}
+.support-aside{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:22px;border-radius:17px;background:#211B3A;color:white}
+.support-aside-mark{width:35px;height:35px;display:grid;place-items:center;margin-bottom:13px;border-radius:12px;background:#A998FF;color:#211B3A;font-size:19px}
+.support-aside>b{font-size:15px;letter-spacing:-.02em}
+.support-aside p{max-width:260px;margin:8px 0 14px;color:#D2CBE8;font-size:11px;line-height:1.55}
+.support-aside button{border:0;background:#D9F5E9;color:#1F3C35;border-radius:999px;padding:10px 13px;font-size:10px;font-weight:850}
+.support-aside button span{margin-left:7px}.support-aside small{margin-top:11px;color:#AFA5CC;font-size:9px;line-height:1.4}
+.retailer-marquee-section{margin:26px 0 0;padding:10px 0 18px;overflow:hidden}
+.retailer-marquee-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 15px}
+.retailer-marquee-head h2{margin:7px 0 0;font-size:clamp(21px,2.4vw,28px);letter-spacing:-.045em}
+.retailer-marquee-head>span{color:var(--ink-3);font-size:10px;font-weight:700}
+.retailer-marquee-window{overflow:hidden;padding:7px 0 11px;outline:none}
+.retailer-track{display:flex;width:max-content;will-change:transform;animation:modo-marquee-right 36s linear infinite}
+.retailer-group{display:flex;align-items:center;gap:12px;padding:0 6px}
+.retailer-group-copy{pointer-events:none}
+.retailer-logo{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;flex:0 0 150px;min-width:150px;height:66px;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}
+.retailer-logo:hover{transform:translateY(-3px);border-color:#AE9FF5;box-shadow:0 10px 24px #463A6B18}
+.retailer-amazon span{font-size:22px;font-weight:850;letter-spacing:-1.6px;color:#20242B}.retailer-amazon i{align-self:flex-end;margin:0 0 8px -7px;color:#F29A27;font-size:15px;font-style:normal}
+.retailer-ebay span{display:flex;align-items:center;font-size:30px;font-weight:850;letter-spacing:-2.2px;font-family:Arial,sans-serif}.retailer-ebay i{font-style:normal}.retailer-ebay i:nth-child(1){color:#E53238}.retailer-ebay i:nth-child(2){color:#0064D2}.retailer-ebay i:nth-child(3){color:#F5AF02}.retailer-ebay i:nth-child(4){color:#86B817}
+.retailer-otto span{font-size:27px;font-weight:900;letter-spacing:-1.8px;color:#D71920}.retailer-zalando span{font-size:17px;font-weight:900;letter-spacing:-.8px;color:#1D1D1D}.retailer-mediamarkt span{font-size:15px;font-weight:900;letter-spacing:-.8px;color:#D91F26}.retailer-saturn span{font-size:22px;font-weight:900;letter-spacing:-1px;color:#5A35A5}
+.retailer-ikea span{padding:5px 13px;border:4px solid #F4D51C;border-radius:50%;background:#07539B;color:#F4D51C;font-size:17px;font-weight:900;letter-spacing:.8px}
+.retailer-aboutyou span{font-size:15px;font-weight:900;letter-spacing:-.6px;color:#222}.retailer-adidas{gap:4px}.retailer-adidas svg{width:31px;height:22px}.retailer-adidas span{font-size:18px;font-weight:900;letter-spacing:-1px}
+.retailer-disclaimer{margin:2px 0 0;color:var(--ink-3);font-size:9px;line-height:1.45}
+@keyframes modo-marquee-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.modo-chat-widget{position:fixed;right:22px;bottom:22px;z-index:120;display:flex;flex-direction:column;align-items:flex-end;gap:11px}
+.modo-chat-fab{display:flex;align-items:center;gap:9px;padding:12px 16px;border:0;border-radius:999px;background:linear-gradient(120deg,#7058EC,#8B68F0 55%,#35BFB2);color:white;box-shadow:0 12px 30px #4938A044;font-size:11px;font-weight:850;transition:transform .2s,box-shadow .2s}
+.modo-chat-fab:hover{transform:translateY(-3px);box-shadow:0 17px 36px #4938A055}
+.modo-chat-fab svg{width:19px;height:19px}
+.modo-chat-panel{position:absolute;right:0;bottom:62px;width:min(365px,calc(100vw - 28px));max-height:min(570px,calc(100dvh - 112px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #E6E0F2;border-radius:20px;background:#FFFEFF;color:#211B30;box-shadow:0 22px 65px #24163B33;opacity:0;transform:translateY(12px) scale(.98);transform-origin:bottom right;pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.modo-chat-panel.is-open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;visibility:visible}
+.modo-chat-header{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;background:linear-gradient(110deg,#EEE8FF,#E0F7EF);border-bottom:1px solid #E6E0F2}
+.modo-chat-brand{display:flex;align-items:center;gap:10px}.modo-chat-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#795AF4,#30BEB5);color:white;font-size:17px;font-weight:900}
+.modo-chat-brand div{display:grid;gap:3px}.modo-chat-brand b{font-size:12px}.modo-chat-brand small{color:#746D84;font-size:9px}
+.modo-chat-close{width:30px;height:30px;border:0;border-radius:50%;background:#FFFFFFB5;color:#2B2340;font-size:20px}
+.modo-chat-body{display:flex;flex-direction:column;min-height:0;padding:13px;gap:11px}
+.modo-chat-note{padding:8px 10px;border-radius:9px;background:#F7F4FC;color:#716A81;font-size:9px;line-height:1.4}
+.modo-chat-messages{display:flex;flex:1;flex-direction:column;gap:9px;min-height:108px;max-height:270px;overflow:auto;padding:2px}
+.modo-chat-message{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.modo-chat-message.user{align-items:flex-end}
+.modo-chat-bubble{max-width:88%;padding:10px 12px;border-radius:13px 13px 13px 4px;background:#F0ECFA;color:#342B4A;font-size:10px;line-height:1.55}
+.modo-chat-message.user .modo-chat-bubble{border-radius:13px 13px 4px 13px;background:#6C57E8;color:#fff}
+.modo-chat-action{border:0;border-radius:999px;background:#E5F5EF;color:#235247;padding:7px 10px;font-size:9px;font-weight:850}
+.modo-chat-prompts{display:flex;flex-wrap:wrap;gap:6px}.modo-chat-prompts button{border:1px solid #E2D9F3;border-radius:999px;background:white;color:#62548B;padding:6px 9px;font-size:9px;font-weight:750}
+.modo-chat-form{display:flex;align-items:center;gap:8px;padding:6px;border:1px solid #E5E0EB;border-radius:999px;background:white}
+.modo-chat-form input{flex:1;min-width:0;border:0;outline:none;background:transparent;padding:7px 9px;color:#2A2436;font:inherit;font-size:11px}
+.modo-chat-form button{width:32px;height:32px;border:0;border-radius:50%;background:#201A34;color:white;font-size:17px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html.motion-ready .reveal:not(.is-visible){opacity:0;transform:translateY(24px)}
+.reveal{opacity:1;transform:none;transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+.modo-pointer-active{transition:box-shadow .2s,border-color .2s}
+.modo-pointer-active:hover{box-shadow:0 16px 38px #53427A22,inset 0 0 0 1px #FFFFFF88}
+html[data-theme="dark"] .support-section{background:linear-gradient(115deg,#272342 0%,#1D3735 52%,#3B2A31 100%);color:var(--ink)}
+html[data-theme="dark"] .support-head p,html[data-theme="dark"] .support-faq p{color:#C1BAD2}
+html[data-theme="dark"] .support-faq{background:#211F31;border-color:#3D3953;color:#F5F1FF}
+html[data-theme="dark"] .support-faq[open]{border-color:#8C7AEF}
+html[data-theme="dark"] .support-aside{background:#151322;border:1px solid #403A5A}
+html[data-theme="dark"] .retailer-logo{background:#201F30;border-color:#3C3852;color:#F5F1FF}
+html[data-theme="dark"] .retailer-zalando span,html[data-theme="dark"] .retailer-aboutyou span,html[data-theme="dark"] .retailer-amazon span{color:#F5F1FF}
+html[data-theme="dark"] .modo-chat-panel{background:#1E1C2C;border-color:#403B58;color:#F6F2FF}
+html[data-theme="dark"] .modo-chat-header{background:linear-gradient(110deg,#302A4B,#1F3B37);border-color:#403B58}
+html[data-theme="dark"] .modo-chat-brand small{color:#C5BCD8}
+html[data-theme="dark"] .modo-chat-note{background:#28253A;color:#C5BCD8}
+html[data-theme="dark"] .modo-chat-bubble{background:#312B49;color:#F1ECFF}
+html[data-theme="dark"] .modo-chat-message.user .modo-chat-bubble{background:#6751D8;color:#fff}
+html[data-theme="dark"] .modo-chat-prompts button{background:#262438;border-color:#4A4367;color:#D8D0FF}
+html[data-theme="dark"] .modo-chat-form{background:#292638;border-color:#4A4367}
+html[data-theme="dark"] .modo-chat-form input{color:#F5F1FF}
+html[data-theme="dark"] .modo-chat-action{background:#23453B;color:#B5F1D9}
+@media(max-width:850px){.support-head{align-items:flex-start;flex-direction:column}.support-layout{grid-template-columns:1fr}.retailer-marquee-head{align-items:flex-start;flex-direction:column}.reference-footer{grid-template-columns:1.2fr 1fr 1fr}}
+@media(max-width:600px){.support-section{padding:21px 16px;border-radius:19px}.support-primary{width:100%;justify-content:center}.retailer-logo{flex-basis:128px;min-width:128px;height:60px}.retailer-group{gap:9px}.modo-chat-widget{right:12px;bottom:78px}.modo-chat-panel{bottom:59px;width:calc(100vw - 24px);max-height:calc(100dvh - 145px)}.modo-chat-fab{padding:11px 14px}.retailer-disclaimer{max-width:330px}}
+@media(prefers-reduced-motion:reduce){.retailer-track{animation:none;transform:none}.reveal,.modo-chat-panel,.retailer-logo,.modo-chat-fab{transition:none!important}.retailer-marquee-window{overflow-x:auto}.modo-chat-fab:hover,.retailer-logo:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -986,7 +1080,7 @@ html[data-theme="dark"] .metric-pill{background:#FFFFFF1A;border-color:#FFFFFF32
    <button data-view="passport" data-section="owned">Owned</button>
   </nav>
   <div class="top-actions">
-   <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span aria-hidden="true">☾</span><span class="theme-toggle-label">Dark</span></button>
+   <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><span class="theme-sun" aria-hidden="true">☀</span><span class="theme-moon" aria-hidden="true">☾</span></button>
    <button id="globalSearchBtn" aria-label="Search MODO">⌕ <span class="search-label">Paste a link or search</span> <kbd>⌘K</kbd></button>
    <button id="quickAddBtn" aria-label="Quick add">＋ <span>Add</span></button>
    <button class="reminder-link" id="remindersBtn" data-view="reminders" aria-label="Reminders">♧ <span>Reminders</span><i id="reminderCount"></i></button>
@@ -1024,6 +1118,16 @@ html[data-theme="dark"] .metric-pill{background:#FFFFFF1A;border-color:#FFFFFF32
   </div></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<div class="modo-chat-widget" id="modoChatWidget">
+ <button class="modo-chat-fab" id="modoChatToggle" type="button" aria-label="Open MODO support chat" aria-expanded="false" aria-controls="modoChatPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4.3A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 8h8M8 11.5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Support</span></button>
+ <section class="modo-chat-panel" id="modoChatPanel" role="dialog" aria-labelledby="modoChatTitle" aria-hidden="true">
+  <header class="modo-chat-header"><div class="modo-chat-brand"><span class="modo-chat-mark">M</span><div><b id="modoChatTitle">MODO guide</b><small>Quick help for your workspace</small></div></div><button type="button" id="modoChatClose" class="modo-chat-close" aria-label="Close support chat">×</button></header>
+  <div class="modo-chat-body"><div class="modo-chat-note">Demo guidance · No live agent or AI service is connected.</div><div class="modo-chat-messages" id="modoChatMessages" aria-live="polite"><div class="modo-chat-message assistant"><div class="modo-chat-bubble">Hi! I can help you find a MODO feature or explain how something works. What do you need a hand with?</div></div></div>
+   <div class="modo-chat-prompts"><button type="button" data-chat-prompt="How do I compare offers?">Compare offers</button><button type="button" data-chat-prompt="How do I track a return?">Track a return</button><button type="button" data-chat-prompt="How do I back up my data?">Back up data</button></div>
+   <form class="modo-chat-form" id="modoChatForm"><label class="sr-only" for="modoChatInput">Your message</label><input id="modoChatInput" name="message" autocomplete="off" placeholder="Ask a quick question…" maxlength="500" required><button type="submit" aria-label="Send message">↑</button></form>
+  </div>
+ </section>
+</div>
 <div class="modal-bg" id="confirmBg"><div class="modal"><h2 id="confirmTitle">Confirm action</h2><p id="confirmText"></p><div class="modal-actions"><button class="btn btn-white" id="confirmNo">Cancel</button><button class="btn btn-dark" id="confirmYes">Confirm</button></div></div></div>
 <script>
 
@@ -1060,7 +1164,7 @@ function applyAppearance(theme,persist=false){
  const button=$('#themeToggle');
  if(button){
   const dark=next==='dark';
-  button.innerHTML=dark?'<span aria-hidden="true">☀</span><span class="theme-toggle-label">Light</span>':'<span aria-hidden="true">☾</span><span class="theme-toggle-label">Dark</span>';
+  button.classList.toggle('is-dark',dark);
   button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
   button.title=dark?'Switch to light mode':'Switch to dark mode';
   button.setAttribute('aria-pressed',String(dark));
@@ -1082,6 +1186,47 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function loadData(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');return {...structuredClone(defaults),...x,profile:{...defaults.profile,...(x.profile||{})},money:{...defaults.money,...(x.money||{})}}}catch(e){return structuredClone(defaults)}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){toast('Could not save. Browser storage may be full.');return false}}
 function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600)}
+function openModoChat(){
+ const panel=$('#modoChatPanel'),toggle=$('#modoChatToggle');if(!panel||!toggle)return;
+ panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');toggle.setAttribute('aria-expanded','true');
+ requestAnimationFrame(()=>$('#modoChatInput')?.focus());
+}
+function closeModoChat(){
+ const panel=$('#modoChatPanel'),toggle=$('#modoChatToggle');if(!panel||!toggle)return;
+ panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');toggle.setAttribute('aria-expanded','false');
+}
+function addModoChatMessage(message,role='assistant',action=null){
+ const list=$('#modoChatMessages');if(!list)return;
+ const row=document.createElement('div');row.className='modo-chat-message '+role;
+ const bubble=document.createElement('div');bubble.className='modo-chat-bubble';bubble.textContent=message;row.appendChild(bubble);
+ if(action){const button=document.createElement('button');button.type='button';button.className='modo-chat-action';button.textContent=action.label;button.dataset.view=action.view;row.appendChild(button)}
+ list.appendChild(row);list.scrollTop=list.scrollHeight;
+}
+function modoChatAnswer(question){
+ const q=question.toLowerCase();
+ if(/return|refund|send back/.test(q))return {text:'Open Returns & refunds to add the item, retailer and return deadline. MODO keeps the dates and status together for you.',action:{label:'Open returns',view:'returns'}};
+ if(/compare|offer|price|seller|product/.test(q))return {text:'Use Find & compare to add the product, seller, price and delivery cost. Your offers are ranked by the total you enter.',action:{label:'Compare offers',view:'offers'}};
+ if(/budget|money|spend|income|cost/.test(q))return {text:'Financial Intelligence lets you enter monthly income, fixed costs, flexible costs and planned purchases to estimate what remains.',action:{label:'Open Money',view:'money'}};
+ if(/manual|repair|warranty|passport|spare/.test(q))return {text:'Product Passport stores model details, warranty dates, manuals, repair notes, compatible parts and service information.',action:{label:'Open Product Passport',view:'passport'}};
+ if(/backup|export|import|restore/.test(q))return {text:'Use the three-dot menu in the top bar to export a backup or import a saved JSON backup. Import asks before replacing this browser workspace.'};
+ if(/dark|light|theme|appearance/.test(q))return {text:'Use the two small sun and moon icons in the top bar to switch between light and dark appearance.'};
+ if(/subscription|renew/.test(q))return {text:'Subscription Guardian keeps recurring payments and renewal dates together. It records your status locally; it does not cancel services for you.',action:{label:'Open subscriptions',view:'subscriptions'}};
+ return {text:'I can help with comparing offers, price targets, budgeting, returns, subscriptions, Product Passport and backups. Try one of the quick topics below.'};
+}
+function sendModoChatMessage(raw){
+ const message=String(raw||'').trim();if(!message)return;
+ addModoChatMessage(message,'user');const input=$('#modoChatInput');if(input)input.value='';
+ const response=modoChatAnswer(message);
+ setTimeout(()=>addModoChatMessage(response.text,'assistant',response.action||null),260);
+}
+$('#modoChatToggle')?.addEventListener('click',()=>$('#modoChatPanel')?.classList.contains('is-open')?closeModoChat():openModoChat());
+$('#modoChatClose')?.addEventListener('click',closeModoChat);
+$('#modoChatForm')?.addEventListener('submit',e=>{e.preventDefault();sendModoChatMessage($('#modoChatInput')?.value)});
+document.addEventListener('click',e=>{
+ const open=e.target.closest('[data-chat-open]');if(open){e.preventDefault();openModoChat();return;}
+ const prompt=e.target.closest('[data-chat-prompt]');if(prompt){sendModoChatMessage(prompt.dataset.chatPrompt);return;}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modoChatPanel')?.classList.contains('is-open'))closeModoChat()});
 function pageHead(kicker,title,desc,action=''){
  const phase=/MONEY/.test(kicker)?'Spending':/AFTER PURCHASE|OWNERSHIP/.test(kicker)?'After Purchase':/PLANNING/.test(kicker)?'Overview':'Before Purchase';
  const tone=phase==='Spending'?'spending':phase==='After Purchase'?'after':phase==='Overview'?'overview':'before';
@@ -1197,6 +1342,17 @@ function overview(){
  db.targets.filter(x=>x.current!==''&&Number(x.current)<=Number(x.target)).forEach(x=>attention.push({view:'deals',icon:'↘',title:x.product,detail:'Your observed price meets your target',status:'At your target',tone:'teal',sort:0}));
  attention.sort((a,b)=>a.sort-b.sort);
  const photos=['https://images.pexels.com/photos/15394136/pexels-photo-15394136.jpeg?auto=compress&cs=tinysrgb&w=1200','https://images.pexels.com/photos/36792529/pexels-photo-36792529.jpeg?auto=compress&cs=tinysrgb&w=1200','https://images.pexels.com/photos/6540996/pexels-photo-6540996.jpeg?auto=compress&cs=tinysrgb&w=1200','https://images.pexels.com/photos/8166701/pexels-photo-8166701.jpeg?auto=compress&cs=tinysrgb&w=1200'];
+ const retailerBrands=[
+  '<a class="retailer-logo retailer-amazon" href="https://www.amazon.de/" target="_blank" rel="noopener noreferrer" aria-label="Amazon Germany" tabindex="0"><span>amazon</span><i>↗</i></a>',
+  '<a class="retailer-logo retailer-ebay" href="https://www.ebay.de/" target="_blank" rel="noopener noreferrer" aria-label="eBay Germany" tabindex="0"><span><i>e</i><i>b</i><i>a</i><i>y</i></span></a>',
+  '<a class="retailer-logo retailer-otto" href="https://www.otto.de/" target="_blank" rel="noopener noreferrer" aria-label="OTTO" tabindex="0"><span>OTTO</span></a>',
+  '<a class="retailer-logo retailer-zalando" href="https://www.zalando.de/" target="_blank" rel="noopener noreferrer" aria-label="Zalando" tabindex="0"><span>ZALANDO</span></a>',
+  '<a class="retailer-logo retailer-mediamarkt" href="https://www.mediamarkt.de/" target="_blank" rel="noopener noreferrer" aria-label="MediaMarkt" tabindex="0"><span>MediaMarkt</span></a>',
+  '<a class="retailer-logo retailer-saturn" href="https://www.saturn.de/" target="_blank" rel="noopener noreferrer" aria-label="Saturn" tabindex="0"><span>SATURN</span></a>',
+  '<a class="retailer-logo retailer-ikea" href="https://www.ikea.com/de/de/" target="_blank" rel="noopener noreferrer" aria-label="IKEA Germany" tabindex="0"><span>IKEA</span></a>',
+  '<a class="retailer-logo retailer-aboutyou" href="https://www.aboutyou.de/" target="_blank" rel="noopener noreferrer" aria-label="ABOUT YOU" tabindex="0"><span>ABOUT YOU</span></a>',
+  '<a class="retailer-logo retailer-adidas" href="https://www.adidas.de/" target="_blank" rel="noopener noreferrer" aria-label="adidas Germany" tabindex="0"><svg viewBox="0 0 42 28" aria-hidden="true"><path d="M2 21h14L8 13zM13 21h14L17 9zM24 21h14L27 5z" fill="currentColor"/></svg><span>adidas</span></a>'
+ ].join('');
  const watchRows=db.targets.slice(0,4).map((x,i)=>{const has=x.current!==''&&x.current!==null,met=has&&Number(x.current)<=Number(x.target);return '<button class="watch-card" data-view="deals"><span class="watch-photo"><img loading="lazy" src="'+photos[i%4]+'" alt=""></span><span class="watch-info"><b>'+esc(x.product)+'</b><small>'+(has?'Observed '+money(x.current):'No observed price yet')+'</small><span class="watch-target"><span>Target</span><strong>'+money(x.target)+'</strong></span></span><span class="watch-status '+(met?'met':'')+'">'+(met?'At target':'Watching')+'</span></button>'}).join('');
  const attentionRows=attention.slice(0,5).map(x=>'<button class="attention-row" data-view="'+x.view+'"><span class="attention-icon '+x.tone+'">'+x.icon+'</span><span class="attention-copy"><b>'+esc(x.title)+'</b><small>'+esc(x.detail)+'</small></span><span class="attention-meta '+x.tone+'">'+esc(x.status)+'</span><span class="attention-arrow">›</span></button>').join('');
  const budgetBar=hasBudget?Math.max(0,Math.min(100,(budgetLeft/Math.max(income,1))*100)):0;
@@ -1224,6 +1380,8 @@ function overview(){
  '<section class="passport-banner"><div class="passport-banner-copy"><div class="passport-badge">NEW IN MODO</div><h2>Meet your<br>Product Passport.</h2><p>Manuals, repair guides, compatible spare parts and local repair services — all in one place.</p><button class="btn btn-dark" data-view="passport">Explore Product Passport →</button></div><div class="passport-banner-art"><div class="passport-blob"></div><img loading="lazy" src="'+photos[1]+'" alt="Coffee machine product"><div class="passport-check check-manual"><span>▤</span> User manual <b>✓</b></div><div class="passport-check check-repair"><span>⌁</span> Repair guide <b>✓</b></div><div class="passport-check check-parts"><span>◇</span> Spare parts <b>✓</b></div><div class="passport-check check-service"><span>⌖</span> Repair services <b>✓</b></div></div></section>'+
  '<section class="more-from-section"><div class="section-title-row"><div><div class="eyebrow">MADE FOR THE WHOLE JOURNEY</div><h2>More from modo.</h2></div><button class="text-link" data-view="discover">Explore all tools <span>→</span></button></div><div class="story-grid"><button class="story-card story-shop" data-view="discover"><img loading="lazy" src="'+photos[3]+'" alt=""><span class="story-card-copy"><small>DISCOVER</small><b>Find the<br>things you love.</b></span><span class="story-arrow">↗</span></button><button class="story-card story-money" data-view="money"><img loading="lazy" src="'+photos[0]+'" alt=""><span class="story-card-copy"><small>MONEY</small><b>Take control<br>of your budget.</b></span><span class="story-arrow">↗</span></button><button class="story-card story-own" data-view="passport"><img loading="lazy" src="'+photos[2]+'" alt=""><span class="story-card-copy"><small>OWNERSHIP</small><b>Own better.<br>For longer.</b></span><span class="story-arrow">↗</span></button></div></section>'+
  '<section class="extra-tools-line"><div><div class="eyebrow">AND THERE’S MORE</div><b>Everything else you need, within reach.</b></div><div class="extra-tools-links"><button data-view="basket">Basket optimiser</button><button data-view="subscriptions">Subscriptions</button><button data-view="groups">Group lists</button><button data-view="negotiator">Offer writer</button><button data-view="reminders">Reminders</button><button data-view="memory">Preferences</button></div></section>'+
+ '<section class="support-section reveal" id="support"><div class="support-head"><div><div class="eyebrow">MODO SUPPORT</div><h2>Need a hand?</h2><p>Simple answers to help you get more from your workspace.</p></div><button class="support-primary" type="button" data-chat-open><span>✦</span> Chat with MODO <b>↗</b></button></div><div class="support-layout"><div class="support-faq-list"><details class="support-faq"><summary>How do I compare offers?</summary><p>Open Find &amp; compare, add the product and seller details, then include delivery and condition. MODO sorts the offers by the total you entered.</p></details><details class="support-faq"><summary>Where is my MODO data saved?</summary><p>Your entries are stored in this browser on this device. Use Export backup to keep a copy, then Import backup to restore it elsewhere.</p></details><details class="support-faq"><summary>Are prices and store listings live?</summary><p>Not yet. Retailer buttons open the stores themselves; product prices, stock and offer details are not automatically synced into MODO.</p></details></div><aside class="support-aside"><div class="support-aside-mark">✳</div><b>Something else on your mind?</b><p>Ask the MODO guide for help finding a feature or understanding how a tool works.</p><button type="button" data-chat-open>Open support chat <span>→</span></button><small>Demo guidance only · No live agent is connected.</small></aside></div></section>'+
+ '<section class="retailer-marquee-section reveal" aria-label="Popular retailers"><div class="retailer-marquee-head"><div><div class="eyebrow">GOOD STORES. ONE STARTING POINT.</div><h2>Shop the places you know.</h2></div><span>Popular retailers</span></div><div class="retailer-marquee-window" tabindex="0" aria-label="Scrolling retailer links"><div class="retailer-track"><div class="retailer-group">'+retailerBrands+'</div><div class="retailer-group retailer-group-copy" aria-hidden="true">'+retailerBrands.replaceAll('tabindex="0"','tabindex="-1"')+'</div></div></div><p class="retailer-disclaimer">Quick links to retailer websites. Live product catalogues and prices are not connected.</p></section>'+
  '<footer class="reference-footer"><div class="footer-brand-lockup"><span class="footer-logo">'+pixelMark+'</span><span class="modo-wordmark">modo<span class="brand-period">.</span></span><p>Shop smarter. Own longer.</p></div><div class="reference-footer-col"><b>PRODUCT</b><button data-view="discover">Discover</button><button data-view="offers">Compare</button><button data-view="deals">Price watch</button><button data-view="money">Manage money</button><button data-view="passport">Product Passport</button></div><div class="reference-footer-col"><b>YOUR ACCOUNT</b><button data-view="returns">Returns</button><button data-view="subscriptions">Subscriptions</button><button data-view="groups">Group lists</button><button data-view="memory">Preferences</button></div><div class="reference-footer-col"><b>TOOLS</b><button data-view="basket">Basket optimiser</button><button data-view="reminders">Reminders</button><button data-view="negotiator">Offer writer</button></div><div class="reference-footer-bottom"><span>© '+new Date().getFullYear()+' modo. All rights reserved.</span><span>Saved locally in your browser · No bank connection</span></div></footer>'+
  '</div>';
 }
@@ -1335,17 +1493,28 @@ function renderSectionNav(){
 let motionObserver=null;
 function initViewMotion(){
  if(motionObserver){motionObserver.disconnect();motionObserver=null;}
+ const revealSelectors='#viewRoot .page-head,#viewRoot .home-page > section,#viewRoot .reference-footer,#viewRoot .panel,#viewRoot .notice,#viewRoot .snapshot-card,#viewRoot .graphical-tile,#viewRoot .dashboard-panel,#viewRoot .story-card,#viewRoot .support-section,#viewRoot .retailer-marquee-section,#viewRoot .passport-banner,#viewRoot .budget-strip';
+ document.querySelectorAll(revealSelectors).forEach((el,i)=>{el.classList.add('reveal');el.style.setProperty('--reveal-delay',(Math.min(i%5,4)*65)+'ms')});
+ const hero=$('#viewRoot .reference-hero');hero?.classList.add('is-visible');
  const items=document.querySelectorAll('#viewRoot .reveal');
-
  const gallery=$('#productGallery');
  $('#galleryPrev')?.addEventListener('click',()=>gallery?.scrollBy({left:-gallery.clientWidth*.8,behavior:'smooth'}));
  $('#galleryNext')?.addEventListener('click',()=>gallery?.scrollBy({left:gallery.clientWidth*.8,behavior:'smooth'}));
-
- if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(x=>x.classList.add('is-visible'));return;}
- if(!('IntersectionObserver' in window)){items.forEach(x=>x.classList.add('is-visible'));return;}
- motionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');motionObserver.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
- items.forEach(el=>motionObserver.observe(el));
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced||!('IntersectionObserver' in window)){items.forEach(x=>x.classList.add('is-visible'));document.documentElement.classList.remove('motion-ready');return;}
+ document.documentElement.classList.add('motion-ready');
+ motionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');motionObserver.unobserve(entry.target);}}),{threshold:.1,rootMargin:'0px 0px -28px 0px'});
+ items.forEach(el=>{if(!el.classList.contains('is-visible'))motionObserver.observe(el)});
 }
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch')return;
+ const card=e.target.closest('.graphical-tile,.snapshot-card,.story-card,.support-faq,.retailer-logo,.support-aside');
+ if(!card)return;
+ const rect=card.getBoundingClientRect();
+ card.style.setProperty('--pointer-x',Math.round(((e.clientX-rect.left)/Math.max(rect.width,1))*100)+'%');
+ card.style.setProperty('--pointer-y',Math.round(((e.clientY-rect.top)/Math.max(rect.height,1))*100)+'%');
+ card.classList.add('modo-pointer-active');
+},{passive:true});
 function updatePageProgress(){
  const el=$('#pageProgress');if(!el)return;
  const max=document.documentElement.scrollHeight-window.innerHeight;
