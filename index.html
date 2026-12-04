@@ -902,6 +902,7 @@ html[data-theme="dark"] .discover-next-step p{color:var(--ink-2)}
 
 
 
+
 (() => {
 'use strict';
 const KEY='modo_workspace_v2';
@@ -1027,17 +1028,21 @@ function launchHeroSearch(value){
  const url=validUrl(q);
  if(url){
   const u=new URL(url);
-  const rawSlug=decodeURIComponent(u.pathname.split('/').filter(Boolean).pop()||'').replace(/\.(html?|php)$/i,'');
+  let rawSlug='';try{rawSlug=decodeURIComponent(u.pathname.split('/').filter(Boolean).pop()||'')}catch(e){rawSlug=u.pathname.split('/').filter(Boolean).pop()||''}
+  rawSlug=rawSlug.replace(/\.(html?|php)$/i,'');
   const label=rawSlug.replace(/[-_+]+/g,' ').replace(/\b\d{5,}\b/g,'').trim();
-  prefillOfferProduct=label.length>2?label.slice(0,100):q;
+  const readable=label.length>2&&!/^[A-Z0-9]{6,}$/i.test(label)&&!/^(dp|gp|product|item)$/i.test(label);
+  const productName=readable?label.slice(0,100):'Product from '+u.hostname.replace(/^www\./,'');
+  const sellerName=u.hostname.replace(/^www\./,'');
+  prefillOfferProduct=productName;
   prefillOfferUrl=url;
-  prefillOfferSeller=u.hostname.replace(/^www\./,'');
+  prefillOfferSeller=sellerName;
   navTo('offers');
   requestAnimationFrame(()=>{
    const product=document.querySelector('[name="product"]'),seller=document.querySelector('[name="seller"]'),link=document.querySelector('[name="url"]');
-   if(product){product.value=prefillOfferProduct;product.focus()}
-   if(seller)seller.value=prefillOfferSeller;
-   if(link)link.value=prefillOfferUrl;
+   if(product){product.value=productName;product.focus()}
+   if(seller)seller.value=sellerName;
+   if(link)link.value=url;
   });
   toast('Link prepared. Add the price and delivery cost to compare it.');
   return;
@@ -1277,6 +1282,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());const next=obj.data||obj;const arrays=['targets','offers','basketStores','returns','subscriptions','passports','reminders','groups'];if(!next||typeof next!=='object'||arrays.some(k=>!Array.isArray(next[k])))throw new Error('Invalid MODO backup');ask('Replace this browser workspace?','Importing will replace the data currently saved in this browser.',()=>{db={...structuredClone(defaults),...next,profile:{...defaults.profile,...(next.profile||{})},money:{...defaults.money,...(next.money||{})}};save();render();toast('MODO backup imported.')})}catch(err){toast('That file does not look like a complete MODO backup.')}e.target.value=''});
 render();
 })();
+
 
 
 
