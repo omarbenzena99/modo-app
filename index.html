@@ -885,6 +885,16 @@ html[data-theme="dark"] .budget-ring{background:conic-gradient(#51D8CD var(--bud
 html[data-theme="dark"] .budget-ring:after{background:var(--surface)}
 @media(max-width:600px){.hero-product{border-width:3px;border-radius:12px}.budget-ring{width:29px;height:29px;right:9px}.budget-ring:after{width:19px;height:19px}}
 
+
+.render-recovery{max-width:560px;margin:12vh auto;padding:35px;border:1px solid var(--line);border-radius:24px;background:var(--surface);color:var(--ink);text-align:left;box-shadow:0 12px 40px #19152F12}
+.render-recovery-mark{width:48px;height:48px;margin-bottom:20px}
+.render-recovery .eyebrow{font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--modo-violet);margin-bottom:9px}
+.render-recovery h1{font-size:29px;letter-spacing:-1px;margin:0 0 10px;color:var(--ink)}
+.render-recovery p{font-size:13px;line-height:1.55;color:var(--ink-3)}
+.render-recovery-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.render-recovery-actions button{border-radius:999px;padding:11px 17px}
+html[data-theme="dark"] .render-recovery{background:var(--surface);border-color:var(--line)}
+
 </style>
 </head>
 <body>
@@ -973,8 +983,10 @@ html[data-theme="dark"] .budget-ring:after{background:var(--surface)}
 
 
 
+
 (() => {
 'use strict';
+const pixelMark='<svg class="modo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 38V10h8v8h5v6h6v7h-6v-6h-5v13z" fill="#745BFA"/><path d="M43 38V10h-8v8h-5v6h-6v7h6v-6h5v13z" fill="#FF796E"/><path d="M18 18h6v6h-6z" fill="#A879FF"/><path d="M24 24h6v7h-6z" fill="#25C9BC"/><path d="M13 10h5v8h-5z" fill="#A879FF"/><path d="M30 10h5v8h-5z" fill="#FF9B80"/></svg>';
 const KEY='modo_workspace_v2';
 const defaults={
  profile:{name:'',shoeSize:'',clothingSize:'',brands:'',budget:'',categories:'',notes:''},
@@ -1284,16 +1296,24 @@ window.addEventListener('scroll',updatePageProgress,{passive:true});
 window.addEventListener('resize',updatePageProgress);
 
 function render(){
- const pages={overview,discover:discoverPage,offers:offersPage,deals:dealsPage,memory:memoryPage,basket:basketPage,money:moneyPage,returns:returnsPage,subscriptions:subscriptionsPage,passport:passportPage,reminders:remindersPage,negotiator:negotiatorPage,groups:groupsPage};
- $('#viewRoot').innerHTML=(pages[view]||overview)();
- document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
- const section=VIEW_SECTION[view];
- document.querySelectorAll('[data-section]').forEach(b=>b.classList.toggle('active',b.dataset.section===section));
- renderSectionNav();
- const due=db.reminders.filter(x=>!x.done&&daysUntil(x.date)!==null&&daysUntil(x.date)<=7).length;
- const count=$('#reminderCount');if(count){count.textContent=due?String(due):'';count.hidden=!due}
- if(view==='negotiator')$('#copyNegotiation').onclick=copyDraft;
- initViewMotion();updatePageProgress();
+ const root=$('#viewRoot');
+ try{
+  const pages={overview,discover:discoverPage,offers:offersPage,deals:dealsPage,memory:memoryPage,basket:basketPage,money:moneyPage,returns:returnsPage,subscriptions:subscriptionsPage,passport:passportPage,reminders:remindersPage,negotiator:negotiatorPage,groups:groupsPage};
+  root.innerHTML=(pages[view]||overview)();
+  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  const section=VIEW_SECTION[view];
+  document.querySelectorAll('[data-section]').forEach(b=>b.classList.toggle('active',b.dataset.section===section));
+  renderSectionNav();
+  const due=db.reminders.filter(x=>!x.done&&daysUntil(x.date)!==null&&daysUntil(x.date)<=7).length;
+  const count=$('#reminderCount');if(count){count.textContent=due?String(due):'';count.hidden=!due}
+  if(view==='negotiator')$('#copyNegotiation').onclick=copyDraft;
+  initViewMotion();updatePageProgress();
+ }catch(error){
+  console.error('MODO view failed to render:',error);
+  if(root)root.innerHTML='<section class="render-recovery"><div class="render-recovery-mark">'+pixelMark+'</div><div class="eyebrow">MODO RECOVERY</div><h1>This page could not load.</h1><p>Your saved workspace has not been deleted. Try reloading this page or return to the home screen.</p><div class="render-recovery-actions"><button class="btn btn-dark" id="modoRetryRender">Try again</button><button class="btn btn-white" id="modoReturnHome">Return to Home</button></div></section>';
+  $('#modoRetryRender')?.addEventListener('click',render);
+  $('#modoReturnHome')?.addEventListener('click',()=>navTo('overview'));
+ }
 }
 function formObject(form){return Object.fromEntries(new FormData(form).entries())}
 function id(){return (crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))}
@@ -1364,6 +1384,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());const next=obj.data||obj;const arrays=['targets','offers','basketStores','returns','subscriptions','passports','reminders','groups'];if(!next||typeof next!=='object'||arrays.some(k=>!Array.isArray(next[k])))throw new Error('Invalid MODO backup');ask('Replace this browser workspace?','Importing will replace the data currently saved in this browser.',()=>{db={...structuredClone(defaults),...next,profile:{...defaults.profile,...(next.profile||{})},money:{...defaults.money,...(next.money||{})}};save();render();toast('MODO backup imported.')})}catch(err){toast('That file does not look like a complete MODO backup.')}e.target.value=''});
 render();
 })();
+
 
 
 
