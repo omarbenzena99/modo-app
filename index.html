@@ -895,6 +895,57 @@ html[data-theme="dark"] .budget-ring:after{background:var(--surface)}
 .render-recovery-actions button{border-radius:999px;padding:11px 17px}
 html[data-theme="dark"] .render-recovery{background:var(--surface);border-color:var(--line)}
 
+
+.snapshot-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 33px}
+.snapshot-card.metric-card{position:relative;display:flex;align-items:center;min-width:0;min-height:124px;padding:15px 112px 14px 18px;border:1px solid #FFFFFFB8;border-radius:20px;overflow:hidden;isolation:isolate;box-shadow:0 9px 23px #29204412;transition:transform .22s ease,box-shadow .22s ease}
+.snapshot-card.metric-card:hover{transform:translateY(-3px);box-shadow:0 15px 29px #2920441B}
+.snapshot-card.metric-card:before{content:"";position:absolute;z-index:-1;width:155px;height:155px;right:-42px;top:-47px;border-radius:50%;background:#FFFFFF45}
+.snapshot-card.metric-offers{background:linear-gradient(125deg,#E9D7FF 0%,#D7C5FF 58%,#C7B5FF 100%)}
+.snapshot-card.metric-watches{background:linear-gradient(125deg,#FFE0D2 0%,#FFCDBB 56%,#FFB6A8 100%)}
+.snapshot-card.metric-reminders{background:linear-gradient(125deg,#D3F4EC 0%,#B9EDE3 56%,#9CE2D6 100%)}
+.snapshot-card.metric-budget{background:linear-gradient(125deg,#F0F6C8 0%,#E3F0A9 58%,#D6E887 100%)}
+.metric-copy{position:relative;z-index:3;display:grid;justify-items:start;gap:3px;min-width:0}
+.metric-copy>small{font-size:10px;font-weight:800;letter-spacing:.015em;color:#534866}
+.metric-copy>strong{display:block;max-width:100%;font-size:26px;line-height:1.04;letter-spacing:-1.1px;font-weight:950;color:#19152F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.metric-budget .metric-copy>strong{font-size:22px;letter-spacing:-.7px}
+.metric-copy>span{font-size:8px;line-height:1.3;color:#665C78}
+.metric-pill{display:inline-flex;align-items:center;max-width:100%;margin-top:5px;padding:5px 8px;border:1px solid #FFFFFFB0;border-radius:999px;background:#FFFFFF99;color:#413653;font-size:8px;font-style:normal;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.metric-art{position:absolute;z-index:2;right:-4px;bottom:-4px;width:126px;height:116px;pointer-events:none}
+.metric-art .art-spark{position:absolute;right:13px;top:11px;width:12px;height:12px;background:#FFF08A;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%);filter:drop-shadow(0 2px 2px #8C6C4B55)}
+.offer-bag{position:absolute;right:13px;bottom:7px;width:58px;height:69px;border-radius:8px 8px 13px 13px;background:linear-gradient(135deg,#B18BFF,#745BFA 72%);box-shadow:inset -7px -5px 0 #583DCA50,0 8px 12px #6043AB3F;transform:rotate(5deg);clip-path:polygon(0 15%,100% 15%,92% 100%,8% 100%)}
+.offer-bag:before{content:"";position:absolute;left:15px;top:-8px;width:27px;height:26px;border:5px solid #7656DC;border-bottom:0;border-radius:16px 16px 0 0}
+.offer-receipt{position:absolute;left:10px;bottom:13px;width:36px;height:77px;border:1px solid #DBD0F0;border-radius:4px;background:repeating-linear-gradient(to bottom,#fff 0 8px,#D4C8EB 9px 11px,#fff 12px 19px);box-shadow:0 7px 10px #604A8A2A;transform:rotate(-11deg);clip-path:polygon(0 0,100% 0,100% 94%,88% 100%,75% 94%,62% 100%,50% 94%,37% 100%,25% 94%,12% 100%,0 94%)}
+.offer-coin{position:absolute;right:8px;bottom:8px;width:30px;height:17px;border-radius:50%;background:linear-gradient(#FFE69C 0 38%,#E9A43A 40% 74%,#C77A28 75%);box-shadow:0 4px 2px #B66E2C55}
+.price-tag{position:absolute;right:13px;bottom:9px;width:75px;height:63px;border-radius:13px 13px 15px 15px;background:linear-gradient(140deg,#FFAB91,#FF745F 55%,#E84B62);box-shadow:inset -7px -7px 0 #D8475A48,0 9px 14px #BD4A5C3C;transform:rotate(-28deg);clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%)}
+.price-tag:before{content:"↘";position:absolute;left:24px;top:9px;color:#fff;font-size:34px;font-weight:900;text-shadow:0 3px 4px #A8324B55}
+.tag-hole{position:absolute;right:29px;top:17px;width:11px;height:11px;border:3px solid #FFE0D5;border-radius:50%;background:#B7445A;box-shadow:0 1px 2px #892F45}
+.metric-watches .metric-art:before{content:"";position:absolute;right:16px;top:4px;width:22px;height:22px;border:5px solid #896BFA;border-bottom:0;border-radius:20px 20px 0 0;transform:rotate(18deg)}
+.calendar-card{position:absolute;right:17px;bottom:8px;width:77px;height:81px;border:5px solid #9A7BFA;border-radius:13px;background:linear-gradient(145deg,#fff,#E9E0FF);box-shadow:inset 0 -7px 0 #C4B5F8,0 9px 13px #6546AD32;transform:rotate(5deg)}
+.calendar-card:before{content:"";position:absolute;left:-5px;right:-5px;top:-5px;height:23px;border-radius:9px 9px 4px 4px;background:linear-gradient(90deg,#9D7AFF,#7152E4)}
+.calendar-card:after{content:"";position:absolute;left:9px;top:32px;width:51px;height:38px;background:repeating-linear-gradient(to right,transparent 0 14px,#CDBFF7 14px 18px),repeating-linear-gradient(to bottom,transparent 0 12px,#CDBFF7 12px 16px)}
+.calendar-card i,.calendar-card em{position:absolute;z-index:2;top:-12px;width:7px;height:18px;border-radius:8px;background:#563FC1}
+.calendar-card i{left:15px}.calendar-card em{right:15px}
+.calendar-card b{position:absolute;z-index:3;left:15px;bottom:11px;width:11px;height:9px;border-radius:4px;background:#B8EF70;box-shadow:17px -13px 0 #FF9B86,34px 0 0 #63D7C8}
+.bell-badge{position:absolute;z-index:4;right:1px;top:3px;width:27px;height:27px;border:3px solid #D3F4EC;border-radius:50%;background:#FF726F;color:#fff;text-align:center;line-height:21px;font-weight:900;box-shadow:0 4px 7px #C44D5550}
+.wallet-body{position:absolute;right:8px;bottom:10px;width:93px;height:57px;border-radius:13px;background:linear-gradient(145deg,#83EAD4,#24BDAE);border:2px solid #25AD9D;box-shadow:inset -7px -6px 0 #119E9160,0 9px 12px #258D8040;transform:rotate(-5deg)}
+.wallet-body:before{content:"";position:absolute;left:-3px;right:-3px;top:8px;height:10px;background:#B2F1E5;opacity:.65}
+.wallet-body i{position:absolute;right:-2px;top:18px;width:45px;height:25px;border-radius:9px 0 0 9px;background:linear-gradient(135deg,#9A7AFF,#6846E4);box-shadow:inset 0 -4px 0 #4930B5}
+.wallet-card{position:absolute;z-index:1;right:29px;top:9px;width:53px;height:33px;border-radius:7px;background:linear-gradient(130deg,#C1EC71,#82B846);box-shadow:0 5px 7px #6D853C4C;transform:rotate(10deg)}
+.wallet-card:before{content:"";position:absolute;left:7px;top:8px;width:13px;height:9px;border-radius:3px;background:#F7F9C6}
+.wallet-coin{position:absolute;z-index:3;left:21px;bottom:8px;width:27px;height:27px;border:4px solid #F3B44E;border-radius:50%;background:linear-gradient(135deg,#FFE49B,#EEAB3E);color:#AE6D21;text-align:center;line-height:19px;font-weight:950;font-size:13px;box-shadow:0 5px 6px #9F772F4B}
+.snapshot-card.metric-card .snapshot-icon,.snapshot-card.metric-card>svg,.snapshot-card.metric-card .budget-ring{display:none!important}
+@media(max-width:1100px){.snapshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.snapshot-card.metric-card{min-height:116px}}
+@media(max-width:600px){.snapshot-grid{gap:8px;margin-bottom:24px}.snapshot-card.metric-card{min-height:108px;padding:12px 88px 11px 13px;border-radius:16px}.metric-copy>small{font-size:8px}.metric-copy>strong{font-size:22px}.metric-budget .metric-copy>strong{font-size:18px}.metric-copy>span{font-size:7px}.metric-pill{font-size:7px;padding:4px 6px;margin-top:3px}.metric-art{width:100px;height:100px;right:-6px;bottom:-5px}.metric-watches .metric-art{width:104px}.metric-offers .metric-art,.metric-reminders .metric-art,.metric-budget .metric-art{right:-6px}}
+html[data-theme="dark"] .snapshot-card.metric-card{border-color:#FFFFFF22;box-shadow:0 9px 25px #00000035}
+html[data-theme="dark"] .snapshot-card.metric-card:before{background:#FFFFFF14}
+html[data-theme="dark"] .snapshot-card.metric-offers{background:linear-gradient(125deg,#34284F,#42345F 60%,#504072)}
+html[data-theme="dark"] .snapshot-card.metric-watches{background:linear-gradient(125deg,#4B302F,#58373A 60%,#663A45)}
+html[data-theme="dark"] .snapshot-card.metric-reminders{background:linear-gradient(125deg,#1F4140,#25504C 60%,#2A5D57)}
+html[data-theme="dark"] .snapshot-card.metric-budget{background:linear-gradient(125deg,#384326,#48552D 60%,#586735)}
+html[data-theme="dark"] .metric-copy>small,html[data-theme="dark"] .metric-copy>strong{color:#FFFFFF}
+html[data-theme="dark"] .metric-copy>span{color:#E2D9EF}
+html[data-theme="dark"] .metric-pill{background:#FFFFFF1A;border-color:#FFFFFF32;color:#FFFFFF}
+
 </style>
 </head>
 <body>
@@ -975,6 +1026,7 @@ html[data-theme="dark"] .render-recovery{background:var(--surface);border-color:
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-bg" id="confirmBg"><div class="modal"><h2 id="confirmTitle">Confirm action</h2><p id="confirmText"></p><div class="modal-actions"><button class="btn btn-white" id="confirmNo">Cancel</button><button class="btn btn-dark" id="confirmYes">Confirm</button></div></div></div>
 <script>
+
 
 
 
@@ -1149,10 +1201,17 @@ function overview(){
  const attentionRows=attention.slice(0,5).map(x=>'<button class="attention-row" data-view="'+x.view+'"><span class="attention-icon '+x.tone+'">'+x.icon+'</span><span class="attention-copy"><b>'+esc(x.title)+'</b><small>'+esc(x.detail)+'</small></span><span class="attention-meta '+x.tone+'">'+esc(x.status)+'</span><span class="attention-arrow">›</span></button>').join('');
  const budgetBar=hasBudget?Math.max(0,Math.min(100,(budgetLeft/Math.max(income,1))*100)):0;
  const budgetPct=hasBudget&&income>0?Math.max(0,Math.min(100,Math.round((budgetLeft/income)*100))):0;
+ const atTargetCount=db.targets.filter(x=>x.current!==''&&x.current!==null&&Number(x.current)<=Number(x.target)).length;
+ const dueSoonCount=db.reminders.filter(x=>!x.done).filter(x=>{const d=daysUntil(x.date);return d!==null&&d>=0&&d<=7}).length;
+ const metricOffers='<article class="snapshot-card metric-card metric-offers"><div class="metric-copy"><small>Offers saved</small><strong>'+db.offers.length+'</strong><span>Comparisons in MODO</span><em class="metric-pill">'+(db.offers.length?'Your shortlist is ready':'Start your first comparison')+'</em></div><div class="metric-art art-offers"><span class="offer-receipt"></span><span class="offer-bag"></span><span class="offer-coin"></span><i class="art-spark"></i></div></article>';
+ const metricWatches='<article class="snapshot-card metric-card metric-watches"><div class="metric-copy"><small>Active price watches</small><strong>'+db.targets.length+'</strong><span>Products you are tracking</span><em class="metric-pill">'+(atTargetCount?atTargetCount+' at your target':db.targets.length?'Waiting for your next check':'Add your first price target')+'</em></div><div class="metric-art art-watches"><span class="price-tag"></span><i class="tag-hole"></i><b>↘</b><em class="art-spark"></em></div></article>';
+ const metricReminders='<article class="snapshot-card metric-card metric-reminders"><div class="metric-copy"><small>Open reminders</small><strong>'+openReminderCount+'</strong><span>Dates you still need to action</span><em class="metric-pill">'+(dueSoonCount?dueSoonCount+' due in 7 days':openReminderCount?'Nothing due in 7 days':'All caught up')+'</em></div><div class="metric-art art-reminders"><span class="calendar-card"><i></i><em></em><b></b></span><span class="bell-badge">!</span><span class="art-spark"></span></div></article>';
+ const metricBudget='<article class="snapshot-card metric-card metric-budget"><div class="metric-copy"><small>Budget estimate</small><strong>'+(hasBudget?money(budgetLeft):'Set it up')+'</strong><span>'+(hasBudget?'Left after entered costs':'Add your monthly numbers')+'</span><em class="metric-pill">'+(hasBudget?budgetPct+'% estimated remaining':'Your monthly plan')+'</em></div><div class="metric-art art-budget"><span class="wallet-card"></span><span class="wallet-body"><i></i></span><span class="wallet-coin">€</span><em class="art-spark"></em></div></article>';
+
  return '<div class="home-page reference-home">'+
  '<section class="reference-hero"><div class="reference-hero-copy"><div class="hero-kicker"><span class="kicker-dot"></span> YOUR SHOPPING, IN ONE PLACE</div><h1>Shop smarter.<br><em>Own longer.</em></h1><p>Compare prices, track deals, manage your money, and keep every product you own organised.</p><div class="hero-actions"><button class="btn btn-dark" data-view="offers">Start comparing <span>→</span></button><button class="btn btn-ghost" data-view="discover">Explore products</button></div><div class="hero-trust"><span class="trust-orbit"><i></i><i></i><i></i></span><span><b>'+db.offers.length+' offers</b><small>saved in your workspace</small></span><span class="trust-divider"></span><span><b>'+db.targets.length+' price watches</b><small>based on your entries</small></span></div></div>'+
  '<div class="reference-hero-art"><div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div><div class="hero-ribbon"></div><div class="hero-product hero-headphones"><img src="'+photos[0]+'" alt="Headphones"><span>Tech & audio</span></div><div class="hero-product hero-coffee"><img src="'+photos[1]+'" alt="Espresso machine"><span>Home essentials</span></div><div class="hero-product hero-sneaker"><img src="'+photos[2]+'" alt="Sneaker"><span>Style</span></div><div class="hero-product hero-phone"><img src="'+photos[3]+'" alt="Shopping essentials"><span>Your finds</span></div><div class="hero-float float-drop"><span>↘</span><b>Price watch</b><small>Keep an eye on your target</small></div><div class="hero-float float-care"><span>✦</span><b>Product care</b><small>Manuals · repairs · warranties</small></div></div></section>'+
- '<section class="snapshot-grid"><article class="snapshot-card snap-violet"><span class="snapshot-icon">▤</span><div><small>Offers saved</small><strong>'+db.offers.length+'</strong><span>Comparisons in MODO</span></div><svg viewBox="0 0 100 35"><path d="M1 27 C18 27 16 13 32 19 S48 26 58 13 S78 18 99 3" fill="none" stroke="#8A71FF" stroke-width="3" stroke-linecap="round"/></svg></article><article class="snapshot-card snap-coral"><span class="snapshot-icon">⌕</span><div><small>Price watches</small><strong>'+db.targets.length+'</strong><span>Products you are tracking</span></div><svg viewBox="0 0 100 35"><path d="M1 27 C18 27 16 13 32 19 S48 26 58 13 S78 18 99 3" fill="none" stroke="#FF806C" stroke-width="3" stroke-linecap="round"/></svg></article><article class="snapshot-card snap-teal"><span class="snapshot-icon">◷</span><div><small>Open reminders</small><strong>'+openReminderCount+'</strong><span>Dates you still need to action</span></div><svg viewBox="0 0 100 35"><path d="M1 27 C18 27 16 13 32 19 S48 26 58 13 S78 18 99 3" fill="none" stroke="#21BFB4" stroke-width="3" stroke-linecap="round"/></svg></article><article class="snapshot-card snap-lime budget-snapshot"><span class="snapshot-icon">€</span><div><small>Budget estimate</small><strong>'+(hasBudget?money(budgetLeft):'Set it up')+'</strong><span>'+(hasBudget?'Left after entered costs':'Add your monthly numbers')+'</span></div><span class="budget-ring" style="--budget-pct:'+budgetPct+'%" aria-label="'+budgetPct+' percent estimated remaining"></span></article></section>'+
+ '<section class="snapshot-grid">'+metricOffers+metricWatches+metricReminders+metricBudget+'</section>'+
  '<section class="shortcut-section"><div class="section-title-row"><div><div class="eyebrow">YOUR TOOLKIT</div><h2>Your shortcuts</h2></div><button class="text-link" data-view="discover">Discover products <span>↗</span></button></div><div class="graphical-shortcuts">'+
  '<button class="graphical-tile tile-compare" data-view="offers"><span class="tile-copy"><b>Compare & find</b><small>The better deal</small></span><span class="tile-art"><img loading="lazy" src="'+photos[0]+'" alt=""></span><span class="tile-arrow">↗</span></button>'+
  '<button class="graphical-tile tile-track" data-view="deals"><span class="tile-copy"><b>Track prices</b><small>Watch your target</small></span><span class="tile-art"><img loading="lazy" src="'+photos[2]+'" alt=""></span><span class="tile-chart"><svg viewBox="0 0 120 62"><path d="M3 52 C18 45 21 41 35 44 S51 20 64 28 S83 35 97 12 S109 14 117 3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="97" cy="12" r="5" fill="#D9EF78"/></svg></span><span class="tile-arrow">↗</span></button>'+
@@ -1384,6 +1443,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 $('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());const next=obj.data||obj;const arrays=['targets','offers','basketStores','returns','subscriptions','passports','reminders','groups'];if(!next||typeof next!=='object'||arrays.some(k=>!Array.isArray(next[k])))throw new Error('Invalid MODO backup');ask('Replace this browser workspace?','Importing will replace the data currently saved in this browser.',()=>{db={...structuredClone(defaults),...next,profile:{...defaults.profile,...(next.profile||{})},money:{...defaults.money,...(next.money||{})}};save();render();toast('MODO backup imported.')})}catch(err){toast('That file does not look like a complete MODO backup.')}e.target.value=''});
 render();
 })();
+
 
 
 
