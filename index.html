@@ -1261,6 +1261,98 @@ html[data-theme="dark"] .simple-hero{background:radial-gradient(circle at 8% 12%
 @media(max-width:700px){.home-search-wrap{width:100%}.home-search-suggestions{border-radius:14px}.hero-quick-links{gap:6px}.hero-quick-links button{padding:7px 9px}.simple-hero-copy:before{width:230px;height:230px;left:-150px;top:-110px}}
 @media(prefers-reduced-motion:reduce){.home-product-search,.home-product-search button,.home-suggestion-list button,.hero-quick-links button,.simple-primary,.simple-secondary,.simple-feature-links button,.simple-support-line>button,.simple-retailers .retailer-word{transition:none!important}.simple-retailers .retailer-track{animation:none!important}}
 
+
+/* MODO LIGHT PALETTE · soft pastels */
+:root{
+ --ink:#302B3D;--ink-2:#696477;--ink-3:#9791A4;--muted:var(--ink-3);
+ --line:#EEEAF4;--paper:#FCFBFE;--canvas:var(--paper);
+ --white:#fff;--surface:#fff;--surface-subtle:#F7F5FA;
+ --signal:#F4E7B8;--signal-soft:#FFF9E9;--amber:var(--signal);--amber-soft:var(--signal-soft);
+ --pos:#6C9D87;--pos-soft:#EDF6F0;--green:var(--pos);--neg:#C98589;--neg-soft:#FCF0F0;--red:var(--neg);
+ --pink:#FCEEF4;--pink2:#F6EAF3;--lav:#F0EBFC;--mint:#EAF6F0;--blue:#EDF3FC;--peach:#FFF1E9;
+}
+html:not([data-theme="dark"]) body,html:not([data-theme="dark"]) .app,html:not([data-theme="dark"]) .main{background:#FCFBFE}
+html:not([data-theme="dark"]) .topbar{background:#FFFFFFE8;border-color:#F0ECF5}
+html:not([data-theme="dark"]) .simple-hero{
+ background:radial-gradient(circle at 8% 12%,#FFFFFFD9 0 7%,transparent 32%),linear-gradient(112deg,#F0EBFC 0%,#EAF6F0 51%,#FFF0E8 100%);
+}
+html:not([data-theme="dark"]) .simple-hero-copy:before{border-color:#FFFFFFB8;box-shadow:0 0 0 28px #FFFFFF35,0 0 0 58px #FFFFFF20}
+html:not([data-theme="dark"]) .simple-hero h1{color:#39334A}
+html:not([data-theme="dark"]) .simple-hero h1 em{color:#8879BC}
+html:not([data-theme="dark"]) .simple-eyebrow{color:#82789D}
+html:not([data-theme="dark"]) .simple-eyebrow>span{background:#B6A8E8}
+html:not([data-theme="dark"]) .simple-hero-copy>p{color:#797386}
+html:not([data-theme="dark"]) .home-product-search{background:#FFFFFF;border-color:#EEE8F8;box-shadow:0 5px 18px #8274A20D}
+html:not([data-theme="dark"]) .home-product-search>span{color:#A59ABD}
+html:not([data-theme="dark"]) .home-product-search input{color:#494356}
+html:not([data-theme="dark"]) .home-product-search input::placeholder{color:#AAA4B6}
+html:not([data-theme="dark"]) .home-product-search button,
+html:not([data-theme="dark"]) .home-product-search button:hover{
+ background:#EAE4F8;color:#65588F;filter:none;box-shadow:none;
+}
+html:not([data-theme="dark"]) .home-product-search:focus-within{border-color:#D7CDEC;box-shadow:0 7px 22px #8A7CB316,0 0 0 3px #EDE8F8}
+html:not([data-theme="dark"]) .home-suggestion-icon{background:#F1EDFA;color:#9585C8}
+html:not([data-theme="dark"]) .home-suggestion-list button:nth-child(2) .home-suggestion-icon{background:#EDF6F0;color:#7BAA96}
+html:not([data-theme="dark"]) .home-suggestion-list button:nth-child(3) .home-suggestion-icon{background:#FFF2EA;color:#D69A78}
+html:not([data-theme="dark"]) .home-suggestion-list button:nth-child(4) .home-suggestion-icon{background:#EFF3FB;color:#849FC8}
+html:not([data-theme="dark"]) .home-suggestion-list button:nth-child(5) .home-suggestion-icon{background:#FBF5E6;color:#C1A35E}
+html:not([data-theme="dark"]) .home-suggestion-list button:hover,
+html:not([data-theme="dark"]) .home-suggestion-list button:focus-visible{background:#F8F5FC}
+html:not([data-theme="dark"]) .hero-quick-links button{box-shadow:none;border:1px solid #FFFFFFC9}
+html:not([data-theme="dark"]) .hero-quick-links button:nth-child(1){background:#F1ECFA;color:#8574B7}
+html:not([data-theme="dark"]) .hero-quick-links button:nth-child(2){background:#EDF6F0;color:#729C88}
+html:not([data-theme="dark"]) .hero-quick-links button:nth-child(3){background:#FFF1E9;color:#C58D70}
+html:not([data-theme="dark"]) .hero-quick-links button:nth-child(4){background:#FBF5E7;color:#A99159}
+html:not([data-theme="dark"]) .hero-quick-links button:hover{background:#fff;box-shadow:0 4px 12px #8274A20D}
+html:not([data-theme="dark"]) .simple-primary,
+html:not([data-theme="dark"]) .simple-primary:hover{
+ background:#E7E0F7;color:#65578D;box-shadow:none;transform:none;
+}
+html:not([data-theme="dark"]) .simple-secondary{color:#887DA8;border-color:#DCD4EA}
+html:not([data-theme="dark"]) .simple-secondary:hover{color:#6F6394;border-color:#BFB3DA}
+html:not([data-theme="dark"]) .simple-story-copy h2 em{color:#9A8ACB}
+html:not([data-theme="dark"]) .simple-story-shop .simple-media-sticker{background:#F0EBFA;color:#8574B7}
+html:not([data-theme="dark"]) .simple-story-money .simple-media-sticker{background:#EAF5EF;color:#739985}
+html:not([data-theme="dark"]) .simple-story-owned .simple-media-sticker{background:#FFF0E8;color:#C78E73}
+html:not([data-theme="dark"]) .simple-feature-links button span{color:#A395CC}
+html:not([data-theme="dark"]) .simple-story-money .simple-feature-links button span{color:#8DB49F}
+html:not([data-theme="dark"]) .simple-story-owned .simple-feature-links button span{color:#D8A58C}
+html:not([data-theme="dark"]) .simple-feature-links button:hover,
+html:not([data-theme="dark"]) .simple-story-money .simple-feature-links button:hover,
+html:not([data-theme="dark"]) .simple-story-owned .simple-feature-links button:hover{color:#8174A9;border-color:#E4DDF0;padding-left:2px}
+html:not([data-theme="dark"]) .simple-support-line>button,
+html:not([data-theme="dark"]) .simple-support-line>button:hover{background:#E9E3F6;color:#66598C;box-shadow:none;transform:none}
+html:not([data-theme="dark"]) .simple-footer{background:#F7F4FA;color:#5D566F}
+html:not([data-theme="dark"]) .simple-footer-lockup .modo-wordmark{color:#5D566F!important}
+html:not([data-theme="dark"]) .simple-footer-nav button{color:#827B93}
+html:not([data-theme="dark"]) .simple-footer-bottom{border-color:#EBE6F0;color:#A09AAC}
+html:not([data-theme="dark"]) .social-share button{background:#FFFEFF;border-color:#EBE6F0;color:#817A91}
+html:not([data-theme="dark"]) .social-share button:nth-of-type(1):hover{background:#EDF3FE;border-color:#DCE7FA;color:#6689C1}
+html:not([data-theme="dark"]) .social-share button:nth-of-type(2):hover{background:#F2F0F4;border-color:#E5E1EA;color:#57515F}
+html:not([data-theme="dark"]) .social-share button:nth-of-type(3):hover{background:#EDF7F0;border-color:#DBEEE1;color:#6D9F80}
+html:not([data-theme="dark"]) .social-share button:nth-of-type(4):hover{background:#FBF0F5;border-color:#F2DFE9;color:#B87D9C}
+html:not([data-theme="dark"]) .simple-retailers .retailer-word{filter:saturate(.72);opacity:.88}
+html:not([data-theme="dark"]) .retailer-amazon{color:#55515B!important}
+html:not([data-theme="dark"]) .retailer-amazon:after{border-color:#E6AD69}
+html:not([data-theme="dark"]) .retailer-otto{color:#D9787E!important}
+html:not([data-theme="dark"]) .retailer-zalando{color:#D99269!important}
+html:not([data-theme="dark"]) .retailer-mediamarkt{color:#D9787E!important}
+html:not([data-theme="dark"]) .retailer-saturn{color:#927DB6!important}
+html:not([data-theme="dark"]) .retailer-ikea{background:#E8F0FB;color:#4773AC!important}
+html:not([data-theme="dark"]) .retailer-aboutyou{color:#68636F!important}
+html:not([data-theme="dark"]) .retailer-adidas{color:#68636F!important}
+html:not([data-theme="dark"]) .retailer-ebay i:nth-child(1){color:#D98083}
+html:not([data-theme="dark"]) .retailer-ebay i:nth-child(2){color:#7795C2}
+html:not([data-theme="dark"]) .retailer-ebay i:nth-child(3){color:#DAB86F}
+html:not([data-theme="dark"]) .retailer-ebay i:nth-child(4){color:#8FB28D}
+html:not([data-theme="dark"]) .simple-retailers .retailer-word:hover{filter:saturate(.9);transform:translateY(-2px)}
+html[data-theme="dark"] .simple-hero{background:linear-gradient(112deg,#29243D 0%,#233B35 51%,#40302D 100%)}
+html[data-theme="dark"] .home-product-search button,
+html[data-theme="dark"] .simple-primary,
+html[data-theme="dark"] .simple-support-line>button{background:#453B61;color:#EEE9FA;box-shadow:none}
+html[data-theme="dark"] .simple-primary:hover,
+html[data-theme="dark"] .simple-support-line>button:hover{background:#51466E}
+
 </style>
 </head>
 <body>
