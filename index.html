@@ -1910,6 +1910,123 @@ html[data-theme="dark"] #viewRoot .modo-journey-step button{color:#FF8CBF!import
  #viewRoot .modo-home-v3 .home-faq-intro{padding:22px!important}
 }
 
+
+/* MODO NAVBAR FIX — one predictable layout across desktop, tablet and mobile */
+.topbar{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0!important;
+  min-height:76px!important;height:76px!important;padding:0 clamp(20px,4.8vw,72px)!important;
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:space-between!important;
+  gap:clamp(14px,2.4vw,34px)!important;background:var(--surface)!important;border-bottom:1px solid var(--line)!important;
+}
+.topbar .mobile-brand{
+  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;gap:9px!important;
+  margin:0!important;padding:0!important;white-space:nowrap!important;line-height:1!important;
+}
+.topbar .mobile-brand .modo-mark{display:block!important;width:40px!important;height:40px!important;flex:0 0 40px!important}
+.topbar .mobile-brand .modo-wordmark{font-size:30px!important;line-height:1!important}
+.topbar .desktop-nav{
+  display:flex!important;flex:1 1 auto!important;min-width:0!important;align-items:center!important;justify-content:center!important;
+  gap:clamp(3px,.55vw,9px)!important;overflow:visible!important;
+}
+.topbar .desktop-nav button{
+  flex:0 0 auto!important;white-space:nowrap!important;padding:10px clamp(11px,1.25vw,17px)!important;
+  border:0!important;border-radius:999px!important;background:transparent!important;color:var(--ink-2)!important;
+  font-size:13px!important;font-weight:750!important;line-height:1.2!important;
+}
+.topbar .desktop-nav button:hover{background:#D9F8FC!important;color:#083D49!important;transform:translateY(-1px)}
+.topbar .desktop-nav button.active{background:#FFE0EF!important;color:#A81758!important}
+.topbar .top-actions{
+  display:flex!important;flex:0 0 auto!important;min-width:0!important;align-items:center!important;justify-content:flex-end!important;
+  gap:8px!important;margin:0!important;
+}
+.topbar .top-actions button{
+  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
+  height:42px!important;min-height:42px!important;padding:0 13px!important;border:1px solid var(--line)!important;
+  border-radius:999px!important;background:var(--surface)!important;color:var(--ink)!important;
+  font-size:12px!important;font-weight:750!important;line-height:1!important;white-space:nowrap!important;
+}
+.topbar .top-actions #globalSearchBtn{
+  width:auto!important;min-width:170px!important;max-width:225px!important;justify-content:flex-start!important;
+  gap:7px!important;padding:0 14px!important;background:var(--surface-subtle)!important;color:var(--ink-3)!important;
+  font-size:12px!important;
+}
+.topbar .top-actions #globalSearchBtn:before{content:none!important}
+.topbar .top-actions #globalSearchBtn .search-label{display:inline!important}
+.topbar .top-actions #globalSearchBtn kbd{display:inline!important;margin-left:auto!important}
+.topbar .top-actions #themeToggle{width:42px!important;min-width:42px!important;padding:0!important}
+.topbar .top-actions #quickAddBtn{background:#FF2587!important;border-color:#FF2587!important;color:#FFFFFF!important}
+.topbar .top-actions .tools-menu{position:relative!important;flex:0 0 auto!important}
+.topbar .top-actions .tools-menu summary{
+  display:flex!important;width:42px!important;height:42px!important;align-items:center!important;justify-content:center!important;
+  border:1px solid var(--line)!important;border-radius:50%!important;background:var(--surface)!important;color:var(--ink)!important;
+  list-style:none!important;cursor:pointer!important;font-size:15px!important;letter-spacing:1px!important;
+}
+.topbar .top-actions .tools-menu summary::-webkit-details-marker{display:none!important}
+.section-nav{top:76px!important}
+.mobile-nav{display:none!important}
+
+@media(max-width:1050px) and (min-width:701px){
+  .topbar{
+    min-height:104px!important;height:104px!important;padding:7px 24px 6px!important;
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:42px 42px!important;
+    align-content:center!important;gap:5px 12px!important;
+  }
+  .topbar .mobile-brand{grid-column:1!important;grid-row:1!important}
+  .topbar .top-actions{grid-column:2!important;grid-row:1!important}
+  .topbar .desktop-nav{
+    grid-column:1/-1!important;grid-row:2!important;width:100%!important;justify-content:center!important;
+    gap:4px!important;
+  }
+  .topbar .desktop-nav button{padding:9px 14px!important;font-size:12px!important}
+  .topbar .top-actions #globalSearchBtn{width:42px!important;min-width:42px!important;max-width:42px!important;padding:0!important;justify-content:center!important;font-size:0!important}
+  .topbar .top-actions #globalSearchBtn:before{content:"⌕"!important;display:block!important;font-size:20px!important}
+  .topbar .top-actions #globalSearchBtn .search-label,.topbar .top-actions #globalSearchBtn kbd{display:none!important}
+  .section-nav{top:104px!important}
+}
+@media(max-width:700px){
+  .topbar{
+    min-height:64px!important;height:64px!important;padding:0 14px!important;
+    display:flex!important;flex-flow:row nowrap!important;justify-content:space-between!important;gap:8px!important;
+  }
+  .topbar .mobile-brand{gap:7px!important;flex:0 1 auto!important}
+  .topbar .mobile-brand .modo-mark{width:34px!important;height:34px!important;flex-basis:34px!important}
+  .topbar .mobile-brand .modo-wordmark{font-size:25px!important}
+  .topbar .desktop-nav{display:none!important}
+  .topbar .top-actions{gap:5px!important}
+  .topbar .top-actions button{height:36px!important;min-height:36px!important;padding:0 9px!important}
+  .topbar .top-actions #globalSearchBtn{width:36px!important;min-width:36px!important;max-width:36px!important;padding:0!important;font-size:0!important;justify-content:center!important}
+  .topbar .top-actions #globalSearchBtn:before{content:"⌕"!important;display:block!important;font-size:19px!important}
+  .topbar .top-actions #globalSearchBtn .search-label,.topbar .top-actions #globalSearchBtn kbd{display:none!important}
+  .topbar .top-actions #themeToggle{width:36px!important;min-width:36px!important}
+  .topbar .top-actions #quickAddBtn{display:none!important}
+  .topbar .top-actions .tools-menu summary{width:36px!important;height:36px!important}
+  .section-nav{top:64px!important}
+  .mobile-nav{
+    display:flex!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:100!important;
+    width:100%!important;height:68px!important;align-items:center!important;justify-content:space-around!important;
+    padding:5px 10px calc(5px + env(safe-area-inset-bottom))!important;background:var(--surface)!important;
+    border-top:1px solid var(--line)!important;box-shadow:0 -8px 26px rgba(20,30,44,.08)!important;backdrop-filter:blur(18px)!important;
+  }
+  .mobile-nav button{display:grid!important;min-width:42px!important;justify-items:center!important;align-content:center!important;gap:3px!important;padding:5px 9px!important;border:0!important;background:transparent!important;color:var(--ink-3)!important;font-size:10px!important;line-height:1.1!important}
+  .mobile-nav button span{font-size:18px!important;line-height:1!important}
+  .mobile-nav button.active{color:#FF2587!important;font-weight:850!important}
+  .mobile-nav button.mobile-add{width:45px!important;height:45px!important;min-width:45px!important;border-radius:50%!important;background:#FF2587!important;color:#FFFFFF!important;box-shadow:0 5px 14px #FF258744!important}
+  .mobile-nav button.mobile-add span{font-size:25px!important}
+  .main{padding-bottom:86px!important}
+}
+html[data-theme="dark"] .topbar,html[data-theme="dark"] .mobile-nav{
+  background:var(--surface)!important;border-color:var(--line)!important;
+}
+html[data-theme="dark"] .topbar .desktop-nav button{color:var(--ink-2)!important}
+html[data-theme="dark"] .topbar .desktop-nav button.active{background:#48243A!important;color:#FFE5F0!important}
+html[data-theme="dark"] .topbar .desktop-nav button:hover{background:#17434E!important;color:#DFFBFF!important}
+html[data-theme="dark"] .topbar .top-actions button,html[data-theme="dark"] .topbar .top-actions .tools-menu summary{
+  background:var(--surface)!important;border-color:var(--line)!important;color:var(--ink)!important;
+}
+html[data-theme="dark"] .topbar .top-actions #globalSearchBtn{background:var(--surface-subtle)!important;color:var(--ink-3)!important}
+html[data-theme="dark"] .topbar .top-actions #quickAddBtn{background:#C72B76!important;border-color:#C72B76!important;color:#FFFFFF!important}
+html[data-theme="dark"] .mobile-nav button.active{color:#FF65A7!important}
+
 </style>
 </head>
 <body>
