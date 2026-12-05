@@ -2333,3 +2333,109 @@ html body .lifestyle .lifestyle-copy {
   .app-banner { grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr) !important; padding:10px !important; }
   .app-banner-phone { width:68px !important; height:126px !important; }
 }
+
+
+/* Mobile download banner: reserve real width for store badges and keep all content inside. */
+@media (max-width:680px) {
+  .app-banner {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) 72px minmax(112px,132px) !important;
+    column-gap:6px !important;
+    height:218px !important;
+    min-height:218px !important;
+    max-height:218px !important;
+    padding:14px 12px !important;
+    overflow:hidden !important;
+    box-sizing:border-box !important;
+  }
+  .app-banner-copy {
+    grid-column:1 !important;
+    grid-row:1 !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    align-self:center !important;
+    z-index:3 !important;
+  }
+  .app-banner-copy h2 {
+    font-size:clamp(18px,5.2vw,22px) !important;
+    line-height:1.04 !important;
+    overflow-wrap:normal !important;
+  }
+  .app-banner-copy p {
+    max-width:100% !important;
+    font-size:clamp(8px,2.4vw,10px) !important;
+    line-height:1.35 !important;
+  }
+  .app-banner-phone {
+    position:relative !important;
+    grid-column:2 !important;
+    grid-row:1 !important;
+    align-self:center !important;
+    justify-self:center !important;
+    left:auto !important;
+    right:auto !important;
+    top:auto !important;
+    bottom:auto !important;
+    width:68px !important;
+    height:128px !important;
+    min-height:0 !important;
+    margin:0 !important;
+    transform:rotate(-5deg) !important;
+    z-index:1 !important;
+  }
+  .app-banner .store-buttons {
+    position:relative !important;
+    grid-column:3 !important;
+    grid-row:1 !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:center !important;
+    justify-self:stretch !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    gap:8px !important;
+    margin:0 !important;
+    padding:0 !important;
+    z-index:3 !important;
+  }
+  .app-banner .store-badge {
+    display:flex !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    min-height:38px !important;
+    box-sizing:border-box !important;
+    padding:5px 6px !important;
+    gap:5px !important;
+    justify-content:flex-start !important;
+    white-space:nowrap !important;
+  }
+  .app-banner .store-badge .store-icon {
+    width:16px !important;
+    height:16px !important;
+    flex:0 0 16px !important;
+  }
+  .app-banner .store-badge span { min-width:0 !important; }
+  .app-banner .store-badge small { font-size:5.5px !important; }
+  .app-banner .store-badge b { font-size:9px !important; }
+}
+@media (max-width:380px) {
+  .app-banner {
+    grid-template-columns:minmax(0,1fr) 58px minmax(104px,116px) !important;
+    column-gap:4px !important;
+    padding:12px 9px !important;
+    height:204px !important;
+    min-height:204px !important;
+    max-height:204px !important;
+  }
+  .app-banner-phone { width:56px !important; height:106px !important; }
+  .app-banner .store-buttons { gap:6px !important; }
+  .app-banner .store-badge { min-height:35px !important; padding:4px 5px !important; }
+  .app-banner .store-badge .store-icon { width:14px !important; height:14px !important; flex-basis:14px !important; }
+  .app-banner .store-badge b { font-size:8px !important; }
+}
+
+/* Retailer marquee belongs below all five feature cards, not above them. */
+.feature-section .brand-strip { margin-top:16px !important; margin-bottom:0 !important; }
