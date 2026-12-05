@@ -3,6 +3,26 @@
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const STORE_KEY = 'modo_workspace_v2';
+
+const THEME_KEY = 'modo_appearance_v1';
+let currentTheme = 'light';
+try { currentTheme = localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (_) {}
+function applyTheme(theme) {
+  currentTheme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = currentTheme;
+  const button = $('#themeToggle');
+  if (!button) return;
+  const dark = currentTheme === 'dark';
+  button.innerHTML = dark
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.4 8.4 0 1 0 20.2 15.1Z"></path></svg>';
+  button.setAttribute('aria-pressed', String(dark));
+  button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#211a24' : '#F6C4B4');
+}
+
 const defaults = {profile:{name:'',budget:''},wishlist:[],offers:[],products:[],subscriptions:[],groups:[],money:{income:'',fixed:'',flexible:'',planned:''},dealWatches:[],searchHistory:[]};
 const escapeHtml = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = v => new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(Number(v)||0);
@@ -56,7 +76,7 @@ function homePage(){
  featureCard('box','Your products','Warranties, returns and everything you own.','cream','owned')+
  featureCard('people','Shop together','Shared lists, ideas and group shopping.','rose','groups')+
  '</div></section>'+
- '<section class="lifestyle"><div class="lifestyle-photo"><img class="lifestyle-cutout" src="/assets/lifestyle-cutout.webp" alt="A shopper holding a pink smartphone"></div><div class="lifestyle-copy"><span class="pill">Your shopping companion</span><h2>More control<br>over your<br>purchases.</h2><div class="checks"><span><i>✓</i>Keep track of warranties and returns</span><span><i>✓</i>Get reminders before important dates</span><span><i>✓</i>See how much you’re really saving</span></div><button class="button button-dark" data-action="account">Create your free account <span class="button-arrow">→</span></button></div></section>'+
+ '<section class="lifestyle"><div class="lifestyle-photo"><img class="lifestyle-cutout" src="/assets/lifestyle-person.webp" alt="A shopper holding a pink smartphone"></div><div class="lifestyle-copy"><span class="pill">Your shopping companion</span><h2>More control<br>over your<br>purchases.</h2><div class="checks"><span><i>✓</i>Keep track of warranties and returns</span><span><i>✓</i>Get reminders before important dates</span><span><i>✓</i>See how much you’re really saving</span></div><button class="button button-dark" data-action="account">Create your free account <span class="button-arrow">→</span></button></div></section>'+
  '<section class="savings"><div class="savings-copy"><h2>Real savings<br>on real products.</h2><p>See what others are tracking and save on the things you actually want.</p></div><div class="savings-showcase"><button class="carousel-arrow" data-action="slide-prev" aria-label="Previous products">‹</button><div class="savings-products"><article class="savings-product-card"><span class="savings-badge">−18%</span><img loading="lazy" src="/assets/product-espresso.jpg" onerror="this.onerror=null;this.src=&#39;/assets/fallback-espresso.svg&#39;" alt="De’Longhi espresso machine"><p>Espresso machine</p></article><article class="savings-product-card"><span class="savings-badge">−24%</span><img loading="lazy" src="/assets/product-headphones.jpg" onerror="this.onerror=null;this.src=&#39;/assets/fallback-headphones.svg&#39;" alt="Sony headphones"><p>Wireless headphones</p></article><article class="savings-product-card"><span class="savings-badge">−15%</span><img loading="lazy" src="/assets/product-sneakers.jpg" onerror="this.onerror=null;this.src=&#39;/assets/fallback-sneakers.svg&#39;" alt="White Adidas shoes"><p>White sneakers</p></article><article class="savings-product-card"><span class="savings-badge">−20%</span><img loading="lazy" src="/assets/product-laptop.jpg" onerror="this.onerror=null;this.src=&#39;/assets/fallback-laptop.svg&#39;" alt="Silver Dell laptop"><p>Lightweight laptop</p></article></div><button class="carousel-arrow" data-action="slide-next" aria-label="Next products">›</button><div class="dots"><i class="'+(carouselIndex===0?'active':'')+'"></i><i class="'+(carouselIndex===1?'active':'')+'"></i><i class="'+(carouselIndex===2?'active':'')+'"></i></div></div></section>'+
  '<section class="app-banner"><div class="app-banner-copy"><h2>Take MODO<br>with you.</h2><p>Shop, track and manage on the go.</p></div><div class="app-banner-phone" aria-label="MODO mobile app price drop notification"><div class="app-banner-phone-screen"><div class="app-banner-phone-status">9:41 <span>● ▰ ▮</span></div><div class="app-banner-phone-brand"><img class="modo-logo-inapp" src="/assets/modo-logo-4k.svg" alt="MODO"></div><div class="app-banner-phone-notice"><b>MODO · Just now</b><strong>Price drop: Coffee machine</strong><span>Now €449 <small>was €499</small></span></div></div></div><div class="store-buttons"><button class="store-badge" data-action="app-info"><svg class="store-icon apple-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.8-3.08.45-1.09-.36-2.09-.35-3.24 0-1.42.48-2.17.34-3.03-.45C2.53 14.56 3.27 5.2 9.18 4.83c1.4.07 2.38.78 3.2.83 1.22-.24 2.4-.97 3.71-.88 1.58.13 2.77.75 3.57 1.86-3.26 1.96-2.49 6.26.5 7.46-.6 1.62-1.37 3.23-3.11 6.18ZM12.03 4.68c-.15-2.4 1.78-4.39 4.02-4.58.31 2.77-2.52 4.85-4.02 4.58Z"/></svg><span><small>Download on the</small><b>App Store</b></span></button><button class="store-badge google" data-action="app-info"><svg class="store-icon play-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M2.4 1.4 13.2 12 2.4 22.6c-.3-.4-.4-.8-.4-1.3V2.7c0-.5.1-.9.4-1.3Z"/><path fill="#4285F4" d="m2.4 1.4 13.2 7.3L13.2 12 2.4 1.4Z"/><path fill="#FBBC04" d="m13.2 12 2.4 3.3L2.4 22.6 13.2 12Z"/><path fill="#EA4335" d="m15.6 8.7 5.4 3c.8.4.8 1.2 0 1.6l-5.4 3-2.4-4.3 2.4-3.3Z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></button></div></section>';
 }
@@ -160,5 +180,11 @@ $('#closeModal').addEventListener('click',closeAccount);
 $('#accountModal').addEventListener('click',e=>{if(e.target.id==='accountModal')closeAccount();});
 $('#menuToggle').addEventListener('click',()=>{const nav=$('#mainNav');nav.classList.toggle('open');$('#menuToggle').setAttribute('aria-expanded',String(nav.classList.contains('open')));});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAccount();$('#notificationPanel').hidden=true;$('#mainNav').classList.remove('open');}});
+$('#themeToggle').addEventListener('click',()=>{
+  const next = currentTheme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+  applyTheme(next);
+});
+applyTheme(currentTheme);
 render();
 })();
