@@ -184,3 +184,77 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .global-search{max-width:150px}.topbar{gap:8px}.logo{font-size:24px}.hero-buttons .button{padding:0 14px}.hero{min-height:660px}
  .feature-grid{grid-template-columns:1fr 1fr}.section-heading .button{display:none}
 }
+
+
+/* Reference polish: keep hidden controls hidden, branded retailer marks and dimensional lifestyle art. */
+[hidden], .modal-backdrop[hidden], #notificationPanel[hidden] { display: none !important; }
+.modal-close {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 3;
+  pointer-events: auto;
+  background: #fff;
+  border: 1px solid #efe4e9;
+  line-height: 1;
+}
+.modal-close:hover { background: #f9e3ed; }
+.brand-strip {
+  justify-content: space-around;
+  gap: clamp(12px, 2.2vw, 30px);
+}
+.brand-strip .retailer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  font-size: unset;
+  font-weight: unset;
+  letter-spacing: normal;
+}
+.brand-strip .retailer svg {
+  display: block;
+  width: auto;
+  height: clamp(22px, 2.3vw, 31px);
+  max-width: clamp(68px, 12vw, 160px);
+  overflow: visible;
+}
+.brand-strip .retailer.otto svg { height: clamp(24px, 2.4vw, 33px); }
+.brand-strip .retailer.ikea svg { height: clamp(23px, 2.25vw, 31px); }
+.lifestyle { position: relative; isolation: isolate; }
+.lifestyle-photo { overflow: visible; position: relative; z-index: 1; }
+.lifestyle-photo img {
+  width: 114%;
+  height: 128%;
+  position: absolute;
+  left: -7%;
+  top: -12%;
+  inset: auto auto auto auto;
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 13px 15px rgba(62, 24, 50, .23));
+  transform: scale(1.035);
+  transform-origin: left center;
+}
+.lifestyle-copy {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(228,255,171,.94) 0%, #e4ffab 18%);
+}
+@media(max-width:680px) {
+  .brand-strip { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .brand-strip .retailer svg { max-width: 100%; height: 22px; }
+  .lifestyle-photo { overflow: hidden; }
+  .lifestyle-photo img {
+    width: 108%;
+    height: 130%;
+    left: -4%;
+    top: -9%;
+    object-position: left center;
+    transform: none;
+  }
+  .lifestyle-copy { background: #e4ffab; }
+}
