@@ -2158,6 +2158,7 @@ html[data-theme="dark"] .badge.bad{background:var(--neg-soft)!important;color:va
   <div class="workspace-label group">Shopping</div>
   <button data-view="offers"><span class="ico">⌕</span>Find & compare</button>
   <button data-view="deals"><span class="ico">↘</span>Deal Hunter</button>
+  <button data-view="wishlist"><span class="ico">♡</span>Wishlist</button>
   <button data-view="memory"><span class="ico">♡</span>Personal Memory</button>
   <button data-view="basket"><span class="ico">▤</span>Basket Optimizer</button>
   <div class="workspace-label group">Money & ownership</div>
@@ -2251,7 +2252,7 @@ const modoMark='<svg class="modo-mark" viewBox="0 0 48 48" aria-hidden="true" fo
 const KEY='modo_workspace_v2';
 const defaults={
  profile:{name:'',shoeSize:'',clothingSize:'',brands:'',budget:'',categories:'',notes:''},
- targets:[],offers:[],basketStores:[],money:{income:'',fixed:'',flexible:'',planned:''},
+ wishlist:[],targets:[],offers:[],basketStores:[],money:{income:'',fixed:'',flexible:'',planned:''},
  returns:[],subscriptions:[],passports:[],reminders:[],groups:[]
 };
 let db=loadData(),view='overview',filterOffers='All',pendingConfirm=null,prefillOfferProduct='',prefillOfferUrl='',prefillOfferSeller='',prefillDiscoverQuery='',commandIndex=0,commandItems=[];
@@ -2285,7 +2286,7 @@ const money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).
 const shortMoney=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(n)||0);
 const today=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function loadData(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');return {...structuredClone(defaults),...x,profile:{...defaults.profile,...(x.profile||{})},money:{...defaults.money,...(x.money||{})}}}catch(e){return structuredClone(defaults)}}
+function loadData(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');return {...structuredClone(defaults),...x,wishlist:Array.isArray(x.wishlist)?x.wishlist:[],profile:{...defaults.profile,...(x.profile||{})},money:{...defaults.money,...(x.money||{})}}}catch(e){return structuredClone(defaults)}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){toast('Could not save. Browser storage may be full.');return false}}
 function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600)}
 function openModoChat(){
@@ -2339,7 +2340,7 @@ function field(label,name,placeholder='',type='text',value='',opts={}){const req
 function selectField(label,name,options,value=''){return '<div class="field"><label for="'+name+'">'+label+'</label><select id="'+name+'" name="'+name+'">'+options.map(o=>'<option value="'+esc(o[0])+'" '+(o[0]===value?'selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select></div>'}
 function submitButton(label='Save'){return '<div class="form-actions"><button class="btn btn-dark" type="submit">'+label+' ↗</button></div>'}
 function empty(title,desc){return '<div class="empty"><strong>'+title+'</strong>'+desc+'</div>'}
-function navTo(v){view=v;$('#commandBackdrop')?.classList.remove('show');$('#quickBackdrop')?.classList.remove('show');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));const label=({overview:'Overview',offers:'Find & compare',deals:'Deal Hunter',memory:'Personal Memory',basket:'Basket Optimizer',money:'Financial Intelligence',returns:'Returns & refunds',subscriptions:'Subscriptions',passport:'Product Passport',reminders:'Predictive Shopping',negotiator:'Negotiator',groups:'Group Shopping'})[view]||'Overview';if($('#crumb'))$('#crumb').textContent=label;render();window.scrollTo({top:0,behavior:'smooth'})}
+function navTo(v){view=v;$('#commandBackdrop')?.classList.remove('show');$('#quickBackdrop')?.classList.remove('show');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));const label=({overview:'Overview',offers:'Find & compare',deals:'Deal Hunter',wishlist:'Wishlist',memory:'Personal Memory',basket:'Basket Optimizer',money:'Financial Intelligence',returns:'Returns & refunds',subscriptions:'Subscriptions',passport:'Product Passport',reminders:'Predictive Shopping',negotiator:'Negotiator',groups:'Group Shopping'})[view]||'Overview';if($('#crumb'))$('#crumb').textContent=label;render();window.scrollTo({top:0,behavior:'smooth'})}
 document.addEventListener('click',e=>{const prompt=e.target.closest('[data-prompt]');if(prompt){const input=$('#heroSearchInput');if(input)input.value=prompt.dataset.prompt;launchHeroSearch(prompt.dataset.prompt);return;}const b=e.target.closest('[data-view]');if(b){e.preventDefault();if(b.dataset.view==='offers'&&b.dataset.search)prefillOfferProduct=b.dataset.search;navTo(b.dataset.view);if(b.dataset.scroll){requestAnimationFrame(()=>document.getElementById(b.dataset.scroll)?.scrollIntoView({behavior:'smooth',block:'start'}));}if(b.dataset.focus){requestAnimationFrame(()=>document.querySelector('[name="'+b.dataset.focus+'"]')?.focus());}}});
 function daysUntil(date){if(!date)return null;return Math.ceil((new Date(date+'T23:59:59')-new Date())/86400000)}
 function removeButton(kind,id){return '<button class="btn btn-white btn-small" data-action="remove" data-kind="'+kind+'" data-id="'+esc(id)+'">Remove</button>'}
@@ -2351,7 +2352,7 @@ function attentionHTML(){
  return '<div class="attention-panel"><h3>✦ A few things need your attention</h3>'+items.slice(0,4).map(x=>'<div class="attention-item"><span>'+x.icon+'</span><b>'+esc(x.title)+'</b><small class="'+(x.tone==='bad'?'danger-text':'')+'">'+esc(x.detail)+'</small><button class="btn btn-small btn-white" data-view="'+x.view+'">Open ↗</button></div>').join('')+'</div>';
 }
 function quickSearchItems(q=''){
- const pages=[['Overview','Your MODO home','overview','⌂'],['Product Discovery','Search Google Shopping, idealo and more','discover','⌕'],['Find & compare','Compare product offers','offers','⌕'],['Deal Hunter','Price targets and deals','deals','↘'],['Personal Memory','Sizes and preferences','memory','♡'],['Basket Optimizer','Compare store baskets','basket','▤'],['Financial Intelligence','Monthly budget and affordability','money','€'],['Returns & refunds','Track returns and refund status','returns','↩'],['Subscriptions','Recurring payment tracker','subscriptions','⟳'],['Product Passport','Warranties and manuals','passport','▣'],['Predictive Shopping','Reminders and upcoming needs','reminders','◷'],['Negotiator','Draft a seller offer','negotiator','✳'],['Group Shopping','Shared shopping lists','groups','♧']];
+ const pages=[['Overview','Your MODO home','overview','⌂'],['Product Discovery','Search Google Shopping, idealo and more','discover','⌕'],['Wishlist','Products you may want to buy','wishlist','♡'],['Find & compare','Compare product offers','offers','⌕'],['Deal Hunter','Price targets and deals','deals','↘'],['Personal Memory','Sizes and preferences','memory','♡'],['Basket Optimizer','Compare store baskets','basket','▤'],['Financial Intelligence','Monthly budget and affordability','money','€'],['Returns & refunds','Track returns and refund status','returns','↩'],['Subscriptions','Recurring payment tracker','subscriptions','⟳'],['Product Passport','Warranties and manuals','passport','▣'],['Predictive Shopping','Reminders and upcoming needs','reminders','◷'],['Negotiator','Draft a seller offer','negotiator','✳'],['Group Shopping','Shared shopping lists','groups','♧']];
  const records=[];
  const add=(arr,view,icon,getTitle,getMeta)=>arr.forEach(x=>records.push({title:getTitle(x),meta:getMeta(x),view,icon,record:true}));
  add(db.offers,'offers','⌕',x=>x.product,x=>'Offer · '+x.seller+' · '+money(Number(x.price)+Number(x.delivery)));
@@ -2393,7 +2394,7 @@ function discoveryResults(query){
   ['eBay Germany','https://www.ebay.de/sch/i.html?_nkw='+enc,'Browse new and pre-owned listings'],
   ['Geizhals','https://geizhals.de/?fs='+enc,'Compare technology and electronics']
  ];
- return '<div class="discovery-results-head"><div><div class="eyebrow">SEARCHING FOR</div><b>'+esc(q)+'</b></div><span class="badge good">5 shop searches</span></div><div class="discovery-shop-grid">'+shops.map((x,i)=>'<a class="discovery-shop" href="'+x[1]+'" target="_blank" rel="noopener noreferrer"><span class="discovery-shop-index">0'+(i+1)+'</span><span class="discovery-shop-copy"><b>'+x[0]+'</b><small>'+x[2]+'</small></span><span class="discovery-shop-arrow">↗</span></a>').join('')+'</div><p class="hint">These links open the shops in a new tab. MODO does not read their catalogues, verify stock or fetch live prices. Add the offers you find to Compare.</p>';
+ return '<div class="discovery-results-head"><div><div class="eyebrow">SEARCHING FOR</div><b>'+esc(q)+'</b></div><button class="btn btn-soft btn-small" type="button" data-action="save-search-to-wishlist" data-query="'+esc(q)+'">♡ Save to wishlist</button><span class="badge good">5 shop searches</span></div><div class="discovery-shop-grid">'+shops.map((x,i)=>'<a class="discovery-shop" href="'+x[1]+'" target="_blank" rel="noopener noreferrer"><span class="discovery-shop-index">0'+(i+1)+'</span><span class="discovery-shop-copy"><b>'+x[0]+'</b><small>'+x[2]+'</small></span><span class="discovery-shop-arrow">↗</span></a>').join('')+'</div><p class="hint">These links open the shops in a new tab. MODO does not read their catalogues, verify stock or fetch live prices. Add the offers you find to Compare.</p>';
 }
 function discoverPage(){
  const q=prefillDiscoverQuery;prefillDiscoverQuery='';
@@ -2530,10 +2531,10 @@ function overview(){
 function offersPage(){
  const seededProduct=prefillOfferProduct,seededUrl=prefillOfferUrl,seededSeller=prefillOfferSeller;prefillOfferProduct='';prefillOfferUrl='';prefillOfferSeller='';
  const list=db.offers.filter(x=>filterOffers==='All'||x.condition===filterOffers).sort((a,b)=>(Number(a.price)+Number(a.delivery))-(Number(b.price)+Number(b.delivery)));
- const form='<form data-form="offer"><div class="form-grid">'+field('Product name','product','e.g. Coffee machine','text',seededProduct,{required:true})+field('Seller / shop','seller','Where you found it','text',seededSeller,{required:true})+field('Item price (€)','price','0.00','number','',{required:true,min:0,step:'0.01'})+field('Delivery (€)','delivery','0.00','number','0',{min:0,step:'0.01'})+selectField('Condition','condition',[['New','New'],['Refurbished','Refurbished'],['Open-box','Open-box'],['Used','Used']])+field('Return period (days)','returnDays','e.g. 30','number','',{min:0,step:1})+field('Offer link (optional)','url','https://…','url',seededUrl,{full:true})+field('Notes (optional)','notes','Warranty, seller details, delivery estimate…','textarea','',{full:true})+'</div>'+submitButton('Add offer')+'</form>';
+ const form='<form data-form="offer"><div class="form-grid">'+field('Product name','product','e.g. Coffee machine','text',seededProduct,{required:true})+field('Seller / shop','seller','Where you found it','text',seededSeller,{required:true})+field('Item price (€)','price','0.00','number','',{required:true,min:0,step:'0.01'})+field('Delivery (€)','delivery','0.00','number','0',{min:0,step:'0.01'})+selectField('Condition','condition',[['New','New'],['Refurbished','Refurbished'],['Open-box','Open-box'],['Used','Used']])+field('Return period (days)','returnDays','e.g. 30','number','',{min:0,step:1})+field('Warranty (months)','warrantyMonths','e.g. 24','number','',{min:0,step:1})+field('Offer link (optional)','url','https://…','url',seededUrl,{full:true})+field('Notes (optional)','notes','Warranty, seller details, delivery estimate…','textarea','',{full:true})+'</div>'+submitButton('Add offer')+'</form>';
  const rows=list.length?'<div class="offer-ranking">'+list.map((x,i)=>{
   const total=Number(x.price)+Number(x.delivery);
-  return '<article class="offer-rank-row"><div class="offer-rank-index">'+String(i+1).padStart(2,'0')+'</div><div class="offer-rank-main"><div class="offer-title-line"><b>'+esc(x.product)+'</b><span class="badge">'+esc(x.condition)+'</span>'+(i===0?'<span class="lowest-label">LOWEST TOTAL</span>':'')+'</div><p>'+esc(x.seller)+' · '+money(x.price)+' item + '+money(x.delivery)+' delivery'+(x.returnDays!==''?' · '+esc(x.returnDays)+'-day returns':'')+'</p>'+(x.notes?'<small>'+esc(x.notes)+'</small>':'')+(x.url?'<a class="inline-link" href="'+esc(x.url)+'" target="_blank" rel="noopener">Open original offer ↗</a>':'')+'</div><div class="offer-rank-price"><span>Total incl. delivery</span><strong>'+money(total)+'</strong><button class="row-action" data-action="remove" data-kind="offers" data-id="'+esc(x.id)+'">Remove</button></div></article>';
+  return '<article class="offer-rank-row"><div class="offer-rank-index">'+String(i+1).padStart(2,'0')+'</div><div class="offer-rank-main"><div class="offer-title-line"><b>'+esc(x.product)+'</b><span class="badge">'+esc(x.condition)+'</span>'+(i===0?'<span class="lowest-label">LOWEST TOTAL</span>':'')+'</div><p>'+esc(x.seller)+' · '+money(x.price)+' item + '+money(x.delivery)+' delivery'+(x.returnDays!==''?' · '+esc(x.returnDays)+'-day returns':'')+(x.warrantyMonths!==''&&x.warrantyMonths!==undefined?' · '+esc(x.warrantyMonths)+'-month warranty':'')+'</p>'+(x.notes?'<small>'+esc(x.notes)+'</small>':'')+(x.url?'<a class="inline-link" href="'+esc(x.url)+'" target="_blank" rel="noopener">Open original offer ↗</a>':'')+'</div><div class="offer-rank-price"><span>Total incl. delivery</span><strong>'+money(total)+'</strong><button class="row-action" data-action="remove" data-kind="offers" data-id="'+esc(x.id)+'">Remove</button></div></article>';
  }).join('')+'</div>':empty('No offers added yet','Add offers you find online or in stores. MODO compares the total using the details you enter.');
  return pageHead('SHOPPING','Find & compare','Collect the offers you find and compare their full cost, condition and return terms. Prices are entered by you, not pulled from live retailer feeds.')+
  '<div class="notice blue" style="margin-bottom:14px"><strong>Offer accuracy:</strong> totals include the item price and delivery you enter. MODO does not verify seller identity, stock or advertised prices.</div>'+
@@ -2544,6 +2545,23 @@ function dealsPage(){
  const form='<form data-form="target"><div class="form-grid">'+field('Product or model','product','e.g. Sony WH-1000XM5','text','',{required:true})+field('Target price (€)','target','Your maximum price','number','',{required:true,min:0,step:'0.01'})+field('Current observed price (€)','current','Optional price you saw','number','',{min:0,step:'0.01'})+field('Source / link','source','Shop or URL','text','')+'</div><p class="hint">MODO can compare an entered observed price with your target. It cannot monitor retailer prices in the background in this prototype.</p>'+submitButton('Save price target')+'</form>';
  const rows=db.targets.length?'<div class="list">'+db.targets.map(x=>{const below=x.current!==''&&Number(x.current)<=Number(x.target);return '<div class="list-row"><div class="list-row-main"><b>'+esc(x.product)+'</b><small>Target: '+money(x.target)+' · Current observed: '+(x.current!==''?money(x.current):'not entered')+(x.source?' · '+esc(x.source):'')+'</small><span class="badge '+(below?'good':'warn')+'">'+(below?'At or below target':'Waiting for target')+'</span></div><div class="row-end">'+removeButton('targets',x.id)+'</div></div>'}).join('')+'</div>':empty('No price targets yet','Set a target for something you may want to buy later.');
  return pageHead('SHOPPING','Deal Hunter','Set a target price and record observed prices so you can judge whether an offer meets your goal.')+'<div class="grid columns">'+panel('Create a price target','A target is a decision rule — not a live alert',form)+panel('Your watchlist',db.targets.length+' saved target'+(db.targets.length===1?'':'s'),rows)+'</div><div class="notice" style="margin-top:14px">Background price tracking, historic price verification and automatic purchasing require retailer data feeds, scheduling and authorised checkout integrations. They are not active here.</div>';
+}
+
+function wishlistPage(){
+ const form='<form data-form="wishlist"><div class="form-grid">'+
+ field('Product or item','product','e.g. Coffee machine or headphones','text','',{required:true})+
+ field('Brand / model','brand','Optional','text','')+
+ field('Target price (€)','target','What you would like to pay','number','',{min:0,step:'0.01'})+
+ field('Product link','url','https://…','url','',{full:true})+
+ field('Notes','notes','Size, colour, key features or why you want it…','textarea','',{full:true})+
+ '</div>'+submitButton('Save to wishlist')+'</form>';
+ const rows=db.wishlist.length?'<div class="list">'+db.wishlist.slice().sort((a,b)=>(b.created||'').localeCompare(a.created||'')).map(x=>{
+  const meta=[x.brand,x.target!==''&&x.target!==undefined?'Target '+money(x.target):'',x.created?'Saved '+x.created:''].filter(Boolean).join(' · ');
+  return '<article class="list-row wishlist-row"><div class="list-row-main"><b>'+esc(x.product)+'</b><small>'+esc(meta||'Saved idea')+'</small>'+(x.notes?'<small>'+esc(x.notes)+'</small>':'')+(x.url?'<a class="inline-link" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Open saved product ↗</a>':'')+'</div><div class="row-end"><select data-wishlist-status data-id="'+esc(x.id)+'" aria-label="Wishlist status"><option '+(x.status==='Considering'?'selected':'')+'>Considering</option><option '+(x.status==='Shortlisted'?'selected':'')+'>Shortlisted</option><option '+(x.status==='Purchased'?'selected':'')+'>Purchased</option><option '+(x.status==='Not buying'?'selected':'')+'>Not buying</option></select><button class="btn btn-white btn-small" data-action="wishlistToCompare" data-id="'+esc(x.id)+'">Compare ↗</button>'+removeButton('wishlist',x.id)+'</div></article>';
+ }).join('')+'</div>':empty('Your wishlist is empty','Save things you like while browsing, then compare their offers when you are ready.');
+ return pageHead('SHOPPING','Your wishlist','Keep products you are considering in one place. Add a target price, notes and product links, then move an item into your offer comparison.')+
+ '<div class="grid columns"><section class="panel"><div class="panel-head"><div><h2>Save an item</h2><div class="panel-sub">A personal shortlist, stored on this device</div></div></div>'+form+'</section><section class="panel"><div class="panel-head"><div><h2>Saved ideas</h2><div class="panel-sub">'+db.wishlist.length+' item'+(db.wishlist.length===1?'':'s')+'</div></div></div>'+rows+'</section></div>'+
+ '<div class="notice" style="margin-top:14px">Wishlist items are stored locally in this browser. MODO does not monitor their prices unless you add a separate target in Deal Hunter.</div>';
 }
 function memoryPage(){
  const p=db.profile;const form='<form data-form="profile"><div class="form-grid">'+field('What should MODO call you?','name','Name', 'text',p.name)+field('Shoe size','shoeSize','EU size', 'text',p.shoeSize)+field('Clothing size','clothingSize','Your usual size','text',p.clothingSize)+field('Typical shopping budget (€)','budget','Optional','number',p.budget,{min:0,step:'0.01'})+field('Favourite brands','brands','Separate brands with commas','text',p.brands,{full:true})+field('Categories you shop','categories','e.g. tech, home, clothing','text',p.categories,{full:true})+field('Preferences and notes','notes','Materials, fit, priorities, things to avoid…','textarea',p.notes,{full:true})+'</div><p class="hint">Only information you choose to enter is saved. Avoid storing payment details or sensitive personal information.</p>'+submitButton('Save my preferences')+'</form>';
@@ -2584,6 +2602,7 @@ function passportPage(){
  field('Repair guide URL','repairGuide','Manufacturer or trusted repair instructions','url','',{full:true})+
  field('Spare parts / parts catalogue URL','sparePartsUrl','Parts catalogue or product-specific store','url','',{full:true})+
  field('Compatible part numbers / notes','compatibleParts','Enter part numbers, sizes or compatibility details','textarea','',{full:true})+
+ field('Issue / symptoms','repairSymptoms','Describe the fault or what needs repairing','textarea','',{full:true})+
  field('Repair area (city / postcode)','repairArea','Used to search for nearby repair options','text','')+
  field('Repair service name','serviceName','Local repair shop (optional)','text','')+
  field('Repair service phone','servicePhone','Phone number (optional)','tel','')+
@@ -2592,15 +2611,20 @@ function passportPage(){
  '</div><p class="hint">Add links and compatibility details from sources you trust. MODO stores your notes; it does not independently verify spare-part compatibility or certify repair providers.</p>'+submitButton('Save product & care record')+'</form>';
  const rows=db.passports.length?'<div class="list">'+db.passports.map(x=>{
   const d=daysUntil(x.warranty);
+  const modelText=[x.product,x.model].filter(Boolean).join(' ');
+  const searchUrl=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
+  const manualSearch=searchUrl('official manufacturer manual '+modelText);
+  const repairSearch=searchUrl(modelText+' repair guide troubleshooting '+(x.repairSymptoms||''));
+  const partsSearch=searchUrl(modelText+' compatible spare parts '+(x.compatibleParts||''));
   const mapUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((x.product||'product')+' repair service '+(x.repairArea||''));
   const links=[
-   x.manual?'<a class="inline-link" href="'+esc(x.manual)+'" target="_blank" rel="noopener">Official manual ↗</a>':'',
-   x.repairGuide?'<a class="inline-link" href="'+esc(x.repairGuide)+'" target="_blank" rel="noopener">Repair guide ↗</a>':'',
-   x.sparePartsUrl?'<a class="inline-link" href="'+esc(x.sparePartsUrl)+'" target="_blank" rel="noopener">Spare parts ↗</a>':'',
-   '<a class="inline-link" href="'+mapUrl+'" target="_blank" rel="noopener">Find local repair ↗</a>'
+   x.manual?'<a class="inline-link" href="'+esc(x.manual)+'" target="_blank" rel="noopener noreferrer">Official manual ↗</a>':'<a class="inline-link" href="'+manualSearch+'" target="_blank" rel="noopener noreferrer">Find official manual ↗</a>',
+   x.repairGuide?'<a class="inline-link" href="'+esc(x.repairGuide)+'" target="_blank" rel="noopener noreferrer">Repair guide ↗</a>':'<a class="inline-link" href="'+repairSearch+'" target="_blank" rel="noopener noreferrer">Find repair guidance ↗</a>',
+   x.sparePartsUrl?'<a class="inline-link" href="'+esc(x.sparePartsUrl)+'" target="_blank" rel="noopener noreferrer">Spare parts ↗</a>':'<a class="inline-link" href="'+partsSearch+'" target="_blank" rel="noopener noreferrer">Search compatible parts ↗</a>',
+   '<a class="inline-link" href="'+mapUrl+'" target="_blank" rel="noopener noreferrer">Find local repair ↗</a>'
   ].filter(Boolean).join(' · ');
   const service=x.serviceName?'<small><b>Repair contact:</b> '+esc(x.serviceName)+(x.servicePhone?' · '+esc(x.servicePhone):'')+(x.serviceUrl?' · <a class="inline-link" href="'+esc(x.serviceUrl)+'" target="_blank" rel="noopener">Website ↗</a>':'')+'</small>':'';
-  return '<div class="list-row product-care-row"><div class="list-row-main"><b>'+esc(x.product)+(x.model?' · '+esc(x.model):'')+'</b><small>'+(x.serial?'Serial '+esc(x.serial)+' · ':'')+(x.warranty?'Warranty until '+x.warranty:'No warranty date')+'</small><div class="product-care-links">'+links+'</div>'+(x.compatibleParts?'<small><b>Parts / compatibility:</b> '+esc(x.compatibleParts)+'</small>':'')+(x.repairArea?'<small><b>Repair area:</b> '+esc(x.repairArea)+'</small>':'')+service+(x.notes?'<small>'+esc(x.notes)+'</small>':'')+'</div><div class="row-end">'+(x.warranty?'<span class="badge '+(d<0?'warn':'good')+'">'+(d<0?'Warranty date passed':d+' days left')+'</span>':'')+removeButton('passports',x.id)+'</div></div>';
+  return '<div class="list-row product-care-row"><div class="list-row-main"><b>'+esc(x.product)+(x.model?' · '+esc(x.model):'')+'</b><small>'+(x.serial?'Serial '+esc(x.serial)+' · ':'')+(x.warranty?'Warranty until '+x.warranty:'No warranty date')+'</small><div class="product-care-links">'+links+'</div>'+(x.compatibleParts?'<small><b>Parts / compatibility notes:</b> '+esc(x.compatibleParts)+'</small>':'')+(x.repairSymptoms?'<small><b>Issue / symptoms:</b> '+esc(x.repairSymptoms)+'</small>':'')+(x.repairArea?'<small><b>Repair area:</b> '+esc(x.repairArea)+'</small>':'')+service+(x.notes?'<small>'+esc(x.notes)+'</small>':'')+'</div><div class="row-end">'+(x.warranty?'<span class="badge '+(d<0?'warn':'good')+'">'+(d<0?'Warranty date passed':d+' days left')+'</span>':'')+removeButton('passports',x.id)+'</div></div>';
  }).join('')+'</div>':empty('No products registered','Add items you own to keep their manuals, warranty, repair and parts information together.');
  return pageHead('OWNERSHIP','Product Passport','Keep product details, official manuals, warranty dates, repair guides, compatible part notes and local repair contacts together.')+
  '<div class="grid columns">'+panel('Register a product','Your own product-care record',form)+panel('Your product collection',db.passports.length+' saved product'+(db.passports.length===1?'':'s'),rows)+'</div>'+
@@ -2619,7 +2643,7 @@ function groupsPage(){
  const rows=db.groups.length?'<div class="list">'+db.groups.map(x=>'<div class="list-row"><div class="list-row-main"><b>'+esc(x.name)+'</b><small>'+(x.budget? 'Budget '+money(x.budget)+' · ':'')+esc(x.items.split('\n').filter(Boolean).length)+' list entries · Created '+x.created+'</small><small>'+esc(x.items).replace(/\n/g,' · ')+'</small></div><div class="row-end"><button class="btn btn-white btn-small" data-action="copyGroup" data-id="'+x.id+'">Copy list</button>'+removeButton('groups',x.id)+'</div></div>').join('')+'</div>':empty('No shared lists yet','Create a list and copy it to share with someone.');
  return pageHead('TOGETHER','Group Shopping','Create household or group shopping lists with optional budgets, then copy and share them yourself.')+'<div class="grid columns">'+panel('Create a shared list','Local list you can export or copy',form)+panel('Your lists',db.groups.length+' saved list'+(db.groups.length===1?'':'s'),rows)+'</div><div class="notice" style="margin-top:14px">This prototype does not create member accounts, invitations, live shared editing or group payment permissions. Lists remain on this device until you export or share them.</div>';
 }
-const VIEW_SECTION={overview:'home',reminders:'home',discover:'shop',offers:'shop',deals:'shop',basket:'shop',groups:'shop',negotiator:'shop',money:'money',subscriptions:'money',returns:'owned',passport:'owned',memory:'profile'};
+const VIEW_SECTION={overview:'home',reminders:'home',discover:'shop',wishlist:'shop',offers:'shop',deals:'shop',basket:'shop',groups:'shop',negotiator:'shop',money:'money',subscriptions:'money',returns:'owned',passport:'owned',memory:'profile'};
 const SECTION_LINKS={
  shop:[['discover','Discover'],['offers','Compare'],['deals','Price watch'],['basket','Basket'],['groups','Lists'],['negotiator','Negotiator']],
  money:[['money','Budget'],['subscriptions','Subscriptions']],
@@ -2663,7 +2687,7 @@ window.addEventListener('resize',updatePageProgress);
 function render(){
  const root=$('#viewRoot');
  try{
-  const pages={overview,discover:discoverPage,offers:offersPage,deals:dealsPage,memory:memoryPage,basket:basketPage,money:moneyPage,returns:returnsPage,subscriptions:subscriptionsPage,passport:passportPage,reminders:remindersPage,negotiator:negotiatorPage,groups:groupsPage};
+  const pages={overview,discover:discoverPage,wishlist:wishlistPage,offers:offersPage,deals:dealsPage,memory:memoryPage,basket:basketPage,money:moneyPage,returns:returnsPage,subscriptions:subscriptionsPage,passport:passportPage,reminders:remindersPage,negotiator:negotiatorPage,groups:groupsPage};
   root.innerHTML=(pages[view]||overview)();
   document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
   const section=VIEW_SECTION[view];
@@ -2694,7 +2718,8 @@ document.addEventListener('submit',e=>{
  if(e.target&&e.target.id==='heroSearchForm'){e.preventDefault();launchHeroSearch($('#heroSearchInput')?.value||'');return;}
  const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();if(!f.reportValidity())return;const v=formObject(f),k=f.dataset.form;
  if(k==='profile'){db.profile={...db.profile,...v};toast('Your shopping profile is saved.')}
- if(k==='offer'){const url=v.url?validUrl(v.url):'';if(v.url&&!url){toast('Enter a valid http or https offer link.');return}db.offers.unshift({id:id(),product:v.product.trim(),seller:v.seller.trim(),price:Number(v.price),delivery:Number(v.delivery||0),condition:v.condition,returnDays:v.returnDays===''?'':Number(v.returnDays),url,notes:v.notes});toast('Offer added to your comparison.')}
+ if(k==='wishlist'){const url=v.url?validUrl(v.url):'';if(v.url&&!url){toast('Enter a valid product link.');return}db.wishlist.unshift({id:id(),product:v.product.trim(),brand:v.brand.trim(),target:v.target===''?'':Number(v.target),url,notes:v.notes,status:'Considering',created:today()});toast('Added to your wishlist.')}
+ if(k==='offer'){const url=v.url?validUrl(v.url):'';if(v.url&&!url){toast('Enter a valid http or https offer link.');return}db.offers.unshift({id:id(),product:v.product.trim(),seller:v.seller.trim(),price:Number(v.price),delivery:Number(v.delivery||0),condition:v.condition,returnDays:v.returnDays===''?'':Number(v.returnDays),warrantyMonths:v.warrantyMonths===''?'':Number(v.warrantyMonths),url,notes:v.notes});toast('Offer added to your comparison.')}
  if(k==='target'){db.targets.unshift({id:id(),product:v.product.trim(),target:Number(v.target),current:v.current===''?'':Number(v.current),source:v.source});toast('Price target saved.')}
  if(k==='basket'){db.basketStores.unshift({id:id(),store:v.store.trim(),subtotal:Number(v.subtotal),delivery:Number(v.delivery||0),minimum:Number(v.minimum||0),notes:v.notes});toast('Basket total added.')}
  if(k==='money'){db.money={income:v.income,fixed:v.fixed,flexible:v.flexible,planned:v.planned};toast('Your monthly plan is updated.')}
@@ -2707,7 +2732,7 @@ document.addEventListener('submit',e=>{
    clean[key]=value?validUrl(value):'';
    if(value&&!clean[key]){toast('Enter a valid http or https link for '+key+'.');return}
   }
-  db.passports.unshift({id:id(),product:v.product.trim(),model:v.model,serial:v.serial,warranty:v.warranty,...clean,compatibleParts:v.compatibleParts,repairArea:v.repairArea,serviceName:v.serviceName,servicePhone:v.servicePhone,notes:v.notes});
+  db.passports.unshift({id:id(),product:v.product.trim(),model:v.model,serial:v.serial,warranty:v.warranty,...clean,compatibleParts:v.compatibleParts,repairSymptoms:v.repairSymptoms,repairArea:v.repairArea,serviceName:v.serviceName,servicePhone:v.servicePhone,notes:v.notes});
   toast('Product and care record saved.')
 }
  if(k==='reminder'){db.reminders.unshift({id:id(),title:v.title.trim(),date:v.date,repeat:v.repeat,notes:v.notes,done:false});toast('Reminder saved.')}
@@ -2718,12 +2743,14 @@ document.addEventListener('submit',e=>{
 document.addEventListener('click',e=>{
  const filter=e.target.closest('[data-filter]');if(filter){filterOffers=filter.dataset.filter;render();return}
  const a=e.target.closest('[data-action]');if(!a)return;const idv=a.dataset.id,kind=a.dataset.kind;
- if(a.dataset.action==='remove'){ask('Remove this entry?','This will permanently remove it from this browser workspace.',()=>{if(kind==='offers'||kind==='targets'||kind==='basketStores'||kind==='returns'||kind==='subscriptions'||kind==='passports'||kind==='reminders'||kind==='groups')db[kind]=db[kind].filter(x=>x.id!==idv);save();render();toast('Entry removed.')});}
+ if(a.dataset.action==='save-search-to-wishlist'){const query=String(a.dataset.query||'').trim();if(query&&!db.wishlist.some(x=>x.product.toLowerCase()===query.toLowerCase()&&x.status!=='Not buying')){db.wishlist.unshift({id:id(),product:query,brand:'',target:'',url:'',notes:'Saved from Product Discovery',status:'Considering',created:today()});save();toast('Search saved to your wishlist.')}else toast('That item is already on your wishlist.');return;}
+ if(a.dataset.action==='wishlistToCompare'){const item=db.wishlist.find(x=>x.id===idv);if(item){prefillOfferProduct=item.product;navTo('offers');requestAnimationFrame(()=>{const input=document.querySelector('[name="product"]');if(input)input.value=item.product});}return;}
+ if(a.dataset.action==='remove'){ask('Remove this entry?','This will permanently remove it from this browser workspace.',()=>{if(kind==='wishlist'||kind==='offers'||kind==='targets'||kind==='basketStores'||kind==='returns'||kind==='subscriptions'||kind==='passports'||kind==='reminders'||kind==='groups')db[kind]=db[kind].filter(x=>x.id!==idv);save();render();toast('Entry removed.')});}
  if(a.dataset.action==='cancelSub'){const x=db.subscriptions.find(x=>x.id===idv);if(x){x.status='Cancelled';save();render();toast('Marked as cancelled in MODO. Remember to cancel with the provider too.');}}
  if(a.dataset.action==='doneReminder'){const x=db.reminders.find(x=>x.id===idv);if(x){x.done=true;save();render();toast('Reminder marked complete.')}}
  if(a.dataset.action==='copyGroup'){const x=db.groups.find(x=>x.id===idv);if(x)copyText(x.name+(x.budget?' · Budget '+money(x.budget):'')+'\n'+x.items,'List copied.')}
 });
-document.addEventListener('change',e=>{const el=e.target.closest('[data-status]');if(!el)return;const x=db[el.dataset.status].find(x=>x.id===el.dataset.id);if(x){x.status=el.value;save();render();toast('Status updated.')}});
+document.addEventListener('change',e=>{const wish=e.target.closest('[data-wishlist-status]');if(wish){const item=db.wishlist.find(x=>x.id===wish.dataset.id);if(item){item.status=wish.value;save();toast('Wishlist status updated.')}return;}const el=e.target.closest('[data-status]');if(!el)return;const x=db[el.dataset.status].find(x=>x.id===el.dataset.id);if(x){x.status=el.value;save();render();toast('Status updated.')}});
 function ask(title,text,yes){pendingConfirm=yes;$('#confirmTitle').textContent=title;$('#confirmText').textContent=text;$('#confirmBg').classList.add('show')}
 $('#confirmNo').onclick=()=>{$('#confirmBg').classList.remove('show');pendingConfirm=null};
 $('#confirmYes').onclick=()=>{const fn=pendingConfirm;pendingConfirm=null;$('#confirmBg').classList.remove('show');if(fn)fn()};
@@ -2757,7 +2784,7 @@ document.addEventListener('click',e=>{
  if(urls[platform]){const opened=window.open(urls[platform],'_blank');if(opened)opened.opener=null;else copyText(link,'MODO link copied.');}
 });
 
-$('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());const next=obj.data||obj;const arrays=['targets','offers','basketStores','returns','subscriptions','passports','reminders','groups'];if(!next||typeof next!=='object'||arrays.some(k=>!Array.isArray(next[k])))throw new Error('Invalid MODO backup');ask('Replace this browser workspace?','Importing will replace the data currently saved in this browser.',()=>{db={...structuredClone(defaults),...next,profile:{...defaults.profile,...(next.profile||{})},money:{...defaults.money,...(next.money||{})}};save();render();toast('MODO backup imported.')})}catch(err){toast('That file does not look like a complete MODO backup.')}e.target.value=''});
+$('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());const next=obj.data||obj;if(next&&typeof next==='object'&&!Array.isArray(next.wishlist))next.wishlist=[];const arrays=['wishlist','targets','offers','basketStores','returns','subscriptions','passports','reminders','groups'];if(!next||typeof next!=='object'||arrays.some(k=>!Array.isArray(next[k])))throw new Error('Invalid MODO backup');ask('Replace this browser workspace?','Importing will replace the data currently saved in this browser.',()=>{db={...structuredClone(defaults),...next,profile:{...defaults.profile,...(next.profile||{})},money:{...defaults.money,...(next.money||{})}};save();render();toast('MODO backup imported.')})}catch(err){toast('That file does not look like a complete MODO backup.')}e.target.value=''});
 render();
 })();
 
