@@ -1,4 +1,4 @@
-import { mkdir, copyFile, cp } from 'node:fs/promises';
+import { mkdir, copyFile, cp, writeFile } from 'node:fs/promises';
 
 await mkdir('out/assets', { recursive: true });
 await Promise.all([
@@ -7,4 +7,51 @@ await Promise.all([
   copyFile('app.js', 'out/app.js')
 ]);
 await cp('assets', 'out/assets', { recursive: true });
-console.log('MODO reference-inspired static site built in ./out');
+
+// Cache product photography during the Vercel build so the deployed site
+// never depends on third-party image servers at page-view time.
+const productImages = [
+  {
+    file: 'product-headphones.jpg',
+    url: 'https://pcdiga-prod.eu.saleor.cloud/media/thumbnails/products/P044643_4402f3bd_thumbnail_1024.jpg'
+  },
+  {
+    file: 'product-espresso.jpg',
+    url: 'https://static.ee.ge/Elite/7a82c399-710a-4a0f-953e-f0437826ead4_Thumb.jpeg'
+  },
+  {
+    file: 'product-sneakers.jpg',
+    url: 'https://www.hypeneedz.com/cdn/shop/files/adidasStanSmithTripleWhiteProduct.jpg?v=1744560083'
+  },
+  {
+    file: 'product-laptop.jpg',
+    url: 'https://static-media.laptopoutlet.co.uk/catalog/product/4/b/4b6ae97c154e8e66c9cd9d6039d2e7a3.jpg'
+  }
+];
+
+async function cacheProductImage({ file, url }) {
+  try {
+    const response = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; MODOAssetBuilder/1.0)',
+        'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8'
+      },
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.toLowerCase().startsWith('image/')) {
+      throw new Error(`unexpected content type: ${contentType || 'unknown'}`);
+    }
+    const bytes = Buffer.from(await response.arrayBuffer());
+    if (bytes.length < 1500) throw new Error('image response was unexpectedly small');
+    await writeFile(`out/assets/${file}`, bytes);
+    console.log(`Cached ${file} (${bytes.length} bytes)`);
+  } catch (error) {
+    // A hand-drawn, local SVG fallback exists for every product.
+    console.warn(`Could not cache ${file}; local SVG fallback will be used: ${error.message}`);
+  }
+}
+
+await Promise.all(productImages.map(cacheProductImage));
+console.log('MODO static site built in ./out');
