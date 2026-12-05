@@ -2439,3 +2439,157 @@ html body .lifestyle .lifestyle-copy {
 
 /* Retailer marquee belongs below all five feature cards, not above them. */
 .feature-section .brand-strip { margin-top:16px !important; margin-bottom:0 !important; }
+
+
+/* APP DOWNLOAD BANNER — rebuilt for phone + store badges at tablet and mobile widths. */
+@media (max-width: 900px) {
+  .app-banner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) clamp(82px, 17vw, 124px) !important;
+    grid-template-rows: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    column-gap: clamp(8px, 2vw, 16px) !important;
+    row-gap: 12px !important;
+    width: calc(100% - 16px) !important;
+    height: 224px !important;
+    min-height: 224px !important;
+    max-height: 224px !important;
+    margin: 0 8px !important;
+    padding: 18px clamp(14px, 3vw, 24px) !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .app-banner-copy {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: center !important;
+    justify-self: stretch !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    position: relative !important;
+    z-index: 2 !important;
+  }
+  .app-banner-copy h2 {
+    margin: 0 0 8px !important;
+    font-size: clamp(21px, 3.2vw, 29px) !important;
+    line-height: .98 !important;
+  }
+  .app-banner-copy p {
+    max-width: 100% !important;
+    font-size: clamp(10px, 1.8vw, 12px) !important;
+    line-height: 1.35 !important;
+  }
+  .app-banner-phone {
+    position: relative !important;
+    grid-column: 2 !important;
+    grid-row: 1 / 3 !important;
+    justify-self: center !important;
+    align-self: center !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: clamp(76px, 11vw, 96px) !important;
+    height: clamp(140px, 19vw, 166px) !important;
+    min-height: 0 !important;
+    max-height: 166px !important;
+    margin: 0 !important;
+    padding: 4px !important;
+    border-width: 4px !important;
+    border-radius: 22px !important;
+    transform: rotate(-6deg) !important;
+    z-index: 1 !important;
+    box-sizing: border-box !important;
+  }
+  .app-banner-phone-screen {
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    padding: 14px 7px 8px !important;
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+  }
+  .app-banner-phone-status { font-size: 7px !important; }
+  .app-banner-phone-brand { margin: 10px 0 12px !important; }
+  .app-banner-phone-brand .modo-logo-inapp { width: 60px !important; max-height: 18px !important; }
+  .app-banner-phone-notice { padding: 7px !important; gap: 3px !important; }
+  .app-banner-phone-notice b { font-size: 6.5px !important; }
+  .app-banner-phone-notice strong { font-size: 9px !important; line-height: 1.1 !important; }
+  .app-banner-phone-notice span { font-size: 7px !important; }
+  .app-banner .store-buttons {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    gap: 7px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative !important;
+    z-index: 3 !important;
+  }
+  .app-banner .store-badge {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+    padding: 4px 6px !important;
+    gap: 5px !important;
+    white-space: normal !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  .app-banner .store-badge .store-icon {
+    width: 16px !important;
+    height: 16px !important;
+    flex: 0 0 16px !important;
+  }
+  .app-banner .store-badge span {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  .app-banner .store-badge small {
+    font-size: clamp(5px, 1.2vw, 6px) !important;
+    line-height: 1.1 !important;
+  }
+  .app-banner .store-badge b {
+    font-size: clamp(8px, 1.7vw, 10px) !important;
+    line-height: 1.1 !important;
+  }
+}
+@media (max-width: 380px) {
+  .app-banner {
+    grid-template-columns: minmax(0, 1fr) 70px !important;
+    height: 210px !important;
+    min-height: 210px !important;
+    max-height: 210px !important;
+    padding: 13px 11px !important;
+    column-gap: 7px !important;
+    row-gap: 10px !important;
+  }
+  .app-banner-phone {
+    width: 66px !important;
+    height: 124px !important;
+    border-radius: 19px !important;
+  }
+  .app-banner-phone-screen { padding: 12px 5px 6px !important; }
+  .app-banner-phone-brand { margin: 8px 0 9px !important; }
+  .app-banner-phone-brand .modo-logo-inapp { width: 52px !important; }
+  .app-banner-phone-notice { padding: 6px !important; }
+  .app-banner .store-buttons { gap: 5px !important; }
+  .app-banner .store-badge { min-height: 35px !important; padding: 3px 4px !important; gap: 4px !important; }
+  .app-banner .store-badge .store-icon { width: 14px !important; height: 14px !important; flex-basis: 14px !important; }
+  .app-banner .store-badge b { font-size: 7.5px !important; }
+}
