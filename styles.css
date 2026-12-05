@@ -1988,15 +1988,15 @@ html body .lifestyle .lifestyle-photo {
   overflow:visible !important;
 }
 html body .lifestyle .lifestyle-photo img.lifestyle-cutout {
-  top:-48px !important;
+  top:-66px !important;
   bottom:auto !important;
-  left:-3% !important;
+  left:0 !important;
   right:auto !important;
-  width:130% !important;
+  width:100% !important;
   height:auto !important;
   max-width:none !important;
   max-height:none !important;
-  transform:perspective(1100px) rotateY(-5deg) rotateX(1deg) translateZ(30px) scale(1.025) !important;
+  transform:perspective(1100px) rotateY(-5deg) rotateX(1deg) translateZ(30px) scale(1.015) !important;
   filter:drop-shadow(0 18px 22px rgba(34,22,28,.32)) !important;
 }
 @media(max-width:900px) {
@@ -2014,9 +2014,9 @@ html body .lifestyle .lifestyle-photo img.lifestyle-cutout {
     min-height:238px !important;
   }
   html body .lifestyle .lifestyle-photo img.lifestyle-cutout {
-    top:-28px !important;
-    left:-4% !important;
-    width:112% !important;
+    top:-20px !important;
+    left:-5% !important;
+    width:110% !important;
     transform:perspective(900px) rotateY(-3deg) translateZ(20px) scale(1.01) !important;
   }
 }
