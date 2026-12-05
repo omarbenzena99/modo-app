@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="4096" height="1192" viewBox="0 0 343 100" role="img" aria-labelledby="title">
 <title id="title">MODO</title>
-<text x="2" y="77" font-family="DM Sans,Arial,Helvetica,sans-serif" font-size="78" font-weight="900" letter-spacing="-5.8" textLength="258" lengthAdjust="spacingAndGlyphs" fill="#17121b">MODO</text>
+<text x="2" y="77" font-family="DM Sans,Arial,Helvetica,sans-serif" font-size="78" font-weight="900" letter-spacing="-5.8" textLength="258" lengthAdjust="spacingAndGlyphs" fill="#17121b" stroke="#17121b" stroke-width="1.35" stroke-linejoin="round" paint-order="stroke fill">MODO</text>
 <circle cx="278" cy="69" r="9" fill="#E88974"/>
 </svg>
