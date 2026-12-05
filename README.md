@@ -1,30 +1,42 @@
-# MODO — Your AI shopping assistant
+# MODO — Buy better. Keep longer.
 
-MODO is an early interactive prototype for a personal shopping assistant. It demonstrates product discovery, sample offer comparison, budget filtering and a wishlist.
+MODO is a shopping and product-ownership workspace. It helps people discover products, organise offers they find, keep a wishlist, and save useful information about products they own.
 
 ## Run locally
+
 Requires Node.js 20 or newer.
 
 ```bash
-npm install
 npm run build
 ```
 
-The static site is generated in `out/`. You can also open `index.html` directly.
+The static site is generated in `out/`. Open `index.html` directly for a quick local preview, or serve the project with a static development server.
 
-## Prototype features
-- Responsive shopping interface
-- Search sample products
-- Filter by condition and budget
-- Sort offers by price
-- Save products to a wishlist (stored in the browser)
+## Included prototype workflows
 
-## Important
-All products, prices, merchants, ratings and discounts are sample demonstration data. This prototype does not connect to live merchants, AI services, payment methods, bank accounts, order tracking or returns.
+- Product discovery links to Google Shopping, idealo, Amazon Germany, eBay Germany and Geizhals
+- Manual offer comparison using item price, delivery, condition, return period and warranty
+- Local wishlist with notes, product links and target prices
+- Product collection with manuals, warranty dates, repair notes, compatible part notes and repair contacts
+- Monthly budget planner
+- Basket comparison
+- Manual price-target tracker
+- Returns and refund organiser
+- Subscription cost tracker
+- Shopping reminders
+- Seller offer-message draft tool
+- Shopping lists
+- Personal shopping memory and data export/import
+- Light and dark appearance modes
 
-## Next milestones
-1. Add real product data sources and verified offer links.
-2. Build personal preferences and secure accounts.
-3. Compare total cost, delivery, returns and seller quality.
-4. Add price alerts and deal validation.
-5. Explore regulated payment capabilities through authorised partners.
+## Data and integration status
+
+This is a static, browser-based prototype. Saved information is stored in the browser's local storage. A JSON export/import is provided for backups.
+
+Retailer links open external websites. MODO does not automatically fetch retailer catalogue data, prices, inventory, product reviews, seller quality, returns status or compatibility information. Price-watch entries are manual checks, not background price alerts. Product manual/repair/parts search links are research shortcuts, not verified compatibility results. No real AI, retailer, banking, payment or account integrations are connected in this prototype.
+
+## Build
+
+```bash
+npm run build
+```
