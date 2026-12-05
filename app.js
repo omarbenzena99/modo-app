@@ -164,7 +164,7 @@ document.addEventListener('click',e=>{
     if(a==='slide-prev' && strip.lastElementChild) strip.insertBefore(strip.lastElementChild,strip.firstElementChild);
   }
   carouselIndex=(carouselIndex+(a==='slide-next'?1:2))%3;
-  const dots=$('.dots i');
+  const dots=$$('.dots i');
   dots.forEach((d,i)=>d.classList.toggle('active',i===carouselIndex));
   return;
 }
