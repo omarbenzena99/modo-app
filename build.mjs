@@ -21,7 +21,7 @@ const productImages = [
   },
   {
     file: 'product-sneakers.jpg',
-    url: 'https://www.hypeneedz.com/cdn/shop/files/adidasStanSmithTripleWhiteProduct.jpg?v=1744560083'
+    url: 'https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/74b3737efccd4b8389b9a55d013fae5d_9366/Stan_Smith_Schuh_Weiss_S75104_02_standard_hover.jpg'
   },
   {
     file: 'product-laptop.jpg',
