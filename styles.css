@@ -2023,3 +2023,89 @@ html body .lifestyle .lifestyle-photo img.lifestyle-cutout {
     transform:perspective(900px) rotateY(-3deg) translateZ(20px) scale(1.01) !important;
   }
 }
+
+
+/* MODO lifestyle portrait fix — preserve the reference layout, replace only the cut-out. */
+html body .lifestyle {
+  display:grid !important;
+  grid-template-columns:57% 43% !important;
+  align-items:stretch !important;
+  min-height:288px !important;
+  overflow:visible !important;
+  isolation:isolate !important;
+}
+html body .lifestyle .lifestyle-photo {
+  position:relative !important;
+  z-index:4 !important;
+  height:288px !important;
+  min-height:288px !important;
+  overflow:visible !important;
+  background:transparent !important;
+  perspective:1000px;
+}
+html body .lifestyle .lifestyle-photo img.lifestyle-cutout {
+  position:absolute !important;
+  display:block !important;
+  z-index:5 !important;
+  left:8% !important;
+  right:auto !important;
+  top:-62px !important;
+  bottom:auto !important;
+  width:37% !important;
+  height:350px !important;
+  max-width:none !important;
+  max-height:none !important;
+  object-fit:cover !important;
+  object-position:top center !important;
+  background:transparent !important;
+  mix-blend-mode:normal !important;
+  clip-path:none !important;
+  transform:perspective(1000px) rotateY(-4deg) translateZ(8px) !important;
+  transform-origin:center bottom !important;
+  filter:drop-shadow(0 16px 18px rgba(30,18,24,.20)) !important;
+  pointer-events:none !important;
+  user-select:none !important;
+}
+html body .lifestyle .lifestyle-copy {
+  position:relative !important;
+  z-index:3 !important;
+  background:transparent !important;
+}
+html[data-theme="dark"] body .lifestyle::before {
+  background:#e4ffab !important;
+}
+@media(max-width:680px) {
+  html body .lifestyle {
+    display:grid !important;
+    grid-template-columns:1fr !important;
+    min-height:0 !important;
+    margin:0 8px !important;
+    border-radius:20px !important;
+    overflow:hidden !important;
+  }
+  html body .lifestyle::before {
+    border-radius:20px !important;
+    background:#e4ffab !important;
+  }
+  html body .lifestyle .lifestyle-photo {
+    width:100% !important;
+    height:248px !important;
+    min-height:248px !important;
+    overflow:hidden !important;
+    perspective:none !important;
+  }
+  html body .lifestyle .lifestyle-photo img.lifestyle-cutout {
+    left:24% !important;
+    top:0 !important;
+    width:52% !important;
+    height:248px !important;
+    object-fit:cover !important;
+    object-position:top center !important;
+    transform:none !important;
+    filter:drop-shadow(0 10px 12px rgba(30,18,24,.16)) !important;
+  }
+  html body .lifestyle .lifestyle-copy {
+    padding:23px 24px 25px !important;
+    background:transparent !important;
+  }
+}
