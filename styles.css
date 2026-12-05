@@ -2595,39 +2595,45 @@ html body .lifestyle .lifestyle-copy {
 }
 
 
-/* 4K shopper portrait: full-height, bottom-flush placement. */
-.companion-feature { align-items: stretch !important; }
+/* Shopper portrait: anchor to the lower-left so the person touches the panel edge. */
+.companion-feature { align-items:stretch !important; background:#E7FFB0 !important; }
 .companion-feature__media {
-  position: relative !important;
-  align-self: stretch !important;
-  height: 100% !important;
-  min-height: 322px !important;
-  overflow: hidden !important;
+  position:relative !important;
+  align-self:stretch !important;
+  height:322px !important;
+  min-height:322px !important;
+  overflow:hidden !important;
+  background:#E7FFB0 !important;
 }
 .companion-feature__image {
-  position: absolute !important;
-  left: 0 !important;
-  right: 0 !important;
-  top: auto !important;
-  bottom: 0 !important;
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  margin: 0 !important;
-  object-fit: cover !important;
-  object-position: center bottom !important;
+  position:absolute !important;
+  left:0 !important;
+  right:auto !important;
+  top:auto !important;
+  bottom:0 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  margin:0 !important;
+  object-fit:cover !important;
+  object-position:left bottom !important;
 }
-@media (max-width: 680px) {
+.companion-feature__content { background:#E7FFB0 !important; }
+@media (max-width:1000px) and (min-width:681px) {
+  .companion-feature__media { height:316px !important; min-height:316px !important; }
+}
+@media (max-width:680px) {
   .companion-feature__media {
-    height: auto !important;
-    min-height: 0 !important;
-    aspect-ratio: 574 / 302 !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    aspect-ratio:574 / 302 !important;
   }
   .companion-feature__image {
-    top: auto !important;
-    bottom: 0 !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center bottom !important;
+    top:auto !important;
+    bottom:0 !important;
+    height:100% !important;
+    object-fit:cover !important;
+    object-position:left bottom !important;
   }
 }
