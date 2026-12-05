@@ -1979,3 +1979,43 @@ html[data-theme="dark"] .savings-product-card {
 html[data-theme="dark"] .savings-product-card p {
   color:#F8F2F9;
 }
+
+
+/* Final precedence: transparent portrait cut-out must sit in front of the lime panel. */
+html body .lifestyle .lifestyle-photo {
+  background:transparent !important;
+  overflow:visible !important;
+}
+html body .lifestyle .lifestyle-photo img.lifestyle-cutout {
+  top:-48px !important;
+  bottom:auto !important;
+  left:-3% !important;
+  right:auto !important;
+  width:130% !important;
+  height:auto !important;
+  max-width:none !important;
+  max-height:none !important;
+  transform:perspective(1100px) rotateY(-5deg) rotateX(1deg) translateZ(30px) scale(1.025) !important;
+  filter:drop-shadow(0 18px 22px rgba(34,22,28,.32)) !important;
+}
+@media(max-width:900px) {
+  html body .lifestyle .lifestyle-photo img.lifestyle-cutout {
+    top:-40px !important;
+    left:-5% !important;
+    width:132% !important;
+    transform:perspective(1000px) rotateY(-4deg) translateZ(24px) scale(1.02) !important;
+  }
+}
+@media(max-width:680px) {
+  html body .lifestyle .lifestyle-photo {
+    background:transparent !important;
+    height:238px !important;
+    min-height:238px !important;
+  }
+  html body .lifestyle .lifestyle-photo img.lifestyle-cutout {
+    top:-28px !important;
+    left:-4% !important;
+    width:112% !important;
+    transform:perspective(900px) rotateY(-3deg) translateZ(20px) scale(1.01) !important;
+  }
+}
