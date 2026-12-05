@@ -256,7 +256,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     object-position: left center;
     transform: none;
   }
-  .lifestyle-copy { background: #e4ffab; }
+  .lifestyle-copy { background: #e7fcb3; }
 }
 
 
@@ -811,4 +811,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media(max-width:680px) {
   .lifestyle-photo::before { right: 0; height: 6px; border-radius: 10px 10px 0 0; }
+}
+
+.lifestyle-photo .lifestyle-cutout {
+  clip-path: polygon(14% 0,100% 0,100% 100%,0 100%,0 23%);
 }
