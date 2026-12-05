@@ -258,3 +258,60 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   }
   .lifestyle-copy { background: #e4ffab; }
 }
+
+
+/* Dimensional photo treatment: separate head, shoulder and phone/hand planes. */
+#accountModal[hidden] { display: none !important; visibility: hidden; pointer-events: none; }
+.modal-close { min-width: 34px; min-height: 34px; touch-action: manipulation; }
+.lifestyle-photo {
+  perspective: 1150px;
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+.lifestyle-photo img {
+  pointer-events: none;
+  user-select: none;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+.lifestyle-photo .lifestyle-base {
+  z-index: 1;
+  transform: perspective(1100px) rotateY(-5deg) scale(1.035);
+  filter: drop-shadow(0 11px 13px rgba(48, 19, 40, .12));
+}
+.lifestyle-photo .lifestyle-popout-shoulder {
+  z-index: 3;
+  clip-path: polygon(0 29%, 19% 27%, 31% 57%, 33% 100%, 0 100%);
+  transform: translate3d(-12px, 11px, 42px) rotateY(-4deg) scale(1.045);
+  filter: drop-shadow(-8px 10px 10px rgba(31, 16, 29, .20));
+}
+.lifestyle-photo .lifestyle-popout-head {
+  z-index: 4;
+  clip-path: polygon(24% 0, 53% 0, 55% 15%, 52% 41%, 47% 60%, 38% 69%, 28% 56%, 24% 34%, 22% 12%);
+  transform: translate3d(12px, -20px, 78px) rotateY(-7deg) scale(1.065);
+  filter: drop-shadow(4px 11px 11px rgba(33, 14, 30, .24));
+}
+.lifestyle-photo .lifestyle-popout-phone {
+  z-index: 5;
+  clip-path: polygon(44% 34%, 67% 31%, 72% 54%, 75% 100%, 38% 100%, 39% 78%, 41% 55%);
+  transform: translate3d(23px, 10px, 105px) rotateY(-8deg) rotateZ(-1.5deg) scale(1.075);
+  filter: drop-shadow(8px 12px 12px rgba(31, 14, 28, .30));
+}
+.hero-art img {
+  image-rendering: auto;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+@media(max-width:680px) {
+  .lifestyle-photo { perspective: 900px; }
+  .lifestyle-photo .lifestyle-base { transform: none; }
+  .lifestyle-photo .lifestyle-popout-shoulder {
+    transform: translate3d(-5px, 5px, 12px) scale(1.02);
+  }
+  .lifestyle-photo .lifestyle-popout-head {
+    transform: translate3d(6px, -11px, 28px) scale(1.035);
+  }
+  .lifestyle-photo .lifestyle-popout-phone {
+    transform: translate3d(12px, 5px, 45px) rotateZ(-1deg) scale(1.04);
+  }
+}
