@@ -96,11 +96,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .app-banner{margin:0 7px 0;border-radius:29px;background:#f7c7df;min-height:100px;position:relative;overflow:hidden;display:grid;grid-template-columns:37% 33% 30%;align-items:center;padding:8px clamp(22px,9vw,100px)}
 .app-banner-copy h2{font-size:25px;line-height:.98;letter-spacing:-.06em;margin:0 0 6px;font-weight:900}
 .app-banner-copy p{font-size:11px;margin:0}
-.app-phone{height:118px;width:240px;justify-self:center;align-self:end;margin-top:-12px;margin-bottom:-13px;border:8px solid #1b1420;border-bottom-width:10px;border-radius:25px;background:linear-gradient(145deg,#d9a1f4,#fac9e1 60%,#fff0f8);box-shadow:0 10px 18px #3a183833;transform:rotate(-8deg);position:relative;padding:15px 11px 8px;display:flex;flex-direction:column;justify-content:flex-end}
-.app-phone:before{content:'9:41';position:absolute;top:6px;left:14px;font-size:9px;font-weight:800}
-.app-phone:after{content:'';position:absolute;width:50px;height:10px;background:#1b1420;border-radius:10px;top:4px;left:50%;transform:translateX(-50%)}
-.phone-notice{background:#fff8fc;border-radius:9px;padding:7px 8px;font-size:8px;box-shadow:0 3px 8px #2c17251a}
-.phone-notice b{display:block;font-size:9px;margin-bottom:2px}
+.app-phone-img{width:clamp(220px,29vw,320px);height:auto;justify-self:center;align-self:center;display:block;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(58,24,56,.18));transform:translateY(3px)}
 .store-buttons{display:flex;justify-content:flex-end;gap:8px}
 .store-badge{border:1px solid #65555e;background:#08070b;color:white;border-radius:7px;padding:5px 9px;font-size:8px;line-height:1.05;text-align:left;white-space:nowrap}
 .store-badge b{font-size:12px;letter-spacing:-.3px}
@@ -179,7 +175,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.feature-card{min-height:145px;border-radius:16px;padding:13px}.feature-card:last-child{grid-column:1/-1;min-height:118px}.feature-card strong{font-size:15px}
  .lifestyle{grid-template-columns:1fr;min-height:0;border-radius:20px;margin:0 8px}.lifestyle-photo{height:245px;min-height:245px}.lifestyle-copy{padding:23px 24px 25px}.lifestyle-copy h2{font-size:36px}.checks span{font-size:11px}
  .savings{grid-template-columns:1fr;padding:27px 19px 35px;gap:15px}.savings-copy h2{font-size:29px}.savings-copy p{max-width:300px}.savings-showcase{gap:5px}.savings-image{max-width:none}.carousel-arrow{width:25px;height:25px;font-size:16px}
- .app-banner{margin:0 6px;border-radius:20px;min-height:190px;grid-template-columns:1fr 1fr;padding:19px 20px;gap:7px}.app-banner-copy h2{font-size:25px}.app-phone{grid-column:2;grid-row:1/3;width:150px;height:100px;padding:13px 8px 6px;border-width:6px;border-radius:19px;transform:rotate(-8deg)}.phone-notice{font-size:7px}.phone-notice b{font-size:8px}.store-buttons{grid-column:1;justify-content:flex-start;flex-wrap:wrap;gap:6px}.store-badge b{font-size:10px}
+ .app-banner{margin:0 6px;border-radius:20px;min-height:190px;grid-template-columns:1fr 1fr;padding:19px 20px;gap:7px}.app-banner-copy h2{font-size:25px}.app-phone-img{grid-column:2;grid-row:1/3;width:150px;max-width:100%;transform:translateY(6px)}.phone-notice{font-size:7px}.phone-notice b{font-size:8px}.store-buttons{grid-column:1;justify-content:flex-start;flex-wrap:wrap;gap:6px}.store-badge b{font-size:10px}
  .footer{padding:22px 19px 12px}.footer-main{grid-template-columns:1fr 1fr 1fr;gap:19px 12px}.footer-logo{grid-column:1/-1;font-size:28px}.footer-app{grid-column:1/-1}.footer-app>div{flex-wrap:wrap}.footer-bottom{flex-direction:column;gap:4px;font-size:8px}
  .inner-page{padding:35px 18px 48px}.page-head{display:block}.page-head .button{margin-top:16px}.workspace-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full,.form-actions{grid-column:auto}.stat-row{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}
  .notification-panel{right:12px;top:56px}.data-card{flex-direction:column}
