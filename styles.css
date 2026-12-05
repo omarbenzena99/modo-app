@@ -1528,3 +1528,194 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .logo img { width:96px; height:28px; }
   .footer-logo img { width:100px; height:29px; }
 }
+
+
+/* The portrait uses the valid original marketing image; the previous cut-out file was malformed. */
+.lifestyle-photo {
+  overflow:hidden !important;
+  background:#E4FFAB;
+  position:relative;
+  min-height:300px;
+  height:320px;
+}
+.lifestyle-photo img.lifestyle-cutout {
+  display:block;
+  position:absolute;
+  left:0 !important;
+  bottom:0 !important;
+  top:auto !important;
+  width:auto !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  object-position:left bottom !important;
+  clip-path:none !important;
+  mask:none !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:scale(1.02) !important;
+  transform-origin:left bottom;
+  filter:drop-shadow(0 15px 16px rgba(34,22,28,.2));
+}
+.lifestyle { overflow:hidden !important; }
+@media(max-width:900px) {
+  .lifestyle-photo { height:290px; min-height:290px; }
+  .lifestyle-photo img.lifestyle-cutout { height:100% !important; }
+}
+@media(max-width:680px) {
+  .lifestyle-photo { height:245px; min-height:245px; }
+  .lifestyle-photo img.lifestyle-cutout { height:100% !important; left:0 !important; bottom:0 !important; }
+}
+
+/* Real, persistent light/dark mode control in the main navigation. */
+.theme-toggle {
+  width:32px;
+  height:32px;
+  display:inline-grid;
+  place-items:center;
+  border:1px solid rgba(25,18,26,.17);
+  border-radius:50%;
+  background:rgba(255,255,255,.52);
+  color:#201923;
+  padding:0;
+  flex:0 0 32px;
+}
+.theme-toggle svg {
+  display:block;
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.theme-toggle:hover { background:#fff; transform:translateY(-1px); }
+.theme-toggle:focus-visible { outline:3px solid #D97A68; outline-offset:3px; }
+
+/* Footer type is intentionally larger and higher-contrast for comfortable reading. */
+.footer { padding-top:24px; padding-bottom:14px; }
+.footer-main { gap:clamp(16px,2.2vw,30px); }
+.footer-col,.footer-app { font-size:12px; gap:6px; }
+.footer-col strong,.footer-app strong { font-size:13px; margin-bottom:5px; color:#fff; }
+.footer-col button { font-size:11.5px; color:#F1EAF2; line-height:1.45; }
+.footer-col button:hover { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+.footer-app .store-badge { min-height:38px; }
+.footer-app .store-badge b { font-size:10px; }
+.footer-app .store-badge small { font-size:6px; }
+.footer-bottom { color:#D2C8D5; font-size:10px; line-height:1.5; margin-top:17px; padding-top:10px; }
+.footer-logo img { filter:brightness(0) invert(1); }
+.footer-logo { position:relative; }
+.footer-logo::after {
+  content:"";
+  position:absolute;
+  left:83%;
+  top:20px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#E88974;
+  pointer-events:none;
+}
+@media(max-width:680px) {
+  .footer-col,.footer-app { font-size:12px; }
+  .footer-col strong,.footer-app strong { font-size:13px; }
+  .footer-col button { font-size:11.5px; }
+  .footer-bottom { font-size:10px; }
+  .footer-logo::after { top:18px; }
+}
+
+/* Dark appearance. Keep MODO's colour accents while moving the main surfaces to charcoal. */
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --ink:#F6F0F7;
+  --muted:#C7BCCA;
+  --paper:#17131B;
+  --white:#241E28;
+  --line:#3D3441;
+  --shadow:0 12px 32px rgba(0,0,0,.32);
+}
+html[data-theme="dark"] body { background:#17131B; color:#F6F0F7; }
+html[data-theme="dark"] .topbar { background:#2B202A; color:#F8F3F8; }
+html[data-theme="dark"] .main-nav button { color:#F8F3F8; }
+html[data-theme="dark"] .global-search { background:#3A303B; box-shadow:inset 0 0 0 1px #524655; }
+html[data-theme="dark"] .global-search svg,
+html[data-theme="dark"] .global-search input,
+html[data-theme="dark"] .global-search button { color:#F8F3F8; stroke:#F8F3F8; }
+html[data-theme="dark"] .global-search input::placeholder { color:#CBBECC; }
+html[data-theme="dark"] .icon-button { color:#F8F3F8; }
+html[data-theme="dark"] .theme-toggle { background:#453746; border-color:#66566A; color:#FFE2D7; }
+html[data-theme="dark"] .theme-toggle:hover { background:#59475D; }
+html[data-theme="dark"] .avatar { border-color:#66566A; }
+html[data-theme="dark"] .main-nav.open { background:#2B202A; }
+html[data-theme="dark"] .menu-toggle i { background:#F8F3F8; }
+html[data-theme="dark"] .notification-panel { background:#29222E; border-color:#46394B; color:#F8F3F8; }
+html[data-theme="dark"] .notice { border-color:#46394B; color:#D9CFDC; }
+
+html[data-theme="dark"] .hero { background:#49343A; }
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .hero-copy>p,
+html[data-theme="dark"] .benefit { color:#FFF8FA; }
+html[data-theme="dark"] .hero .pill { background:#FFF4F0; color:#211720; }
+html[data-theme="dark"] .button-outline { border-color:#FFF1EC; color:#FFF1EC; }
+html[data-theme="dark"] .brand-strip { background:#211B25; color:#F8F3F8; }
+html[data-theme="dark"] .brand-strip span { filter:brightness(0) invert(1); }
+html[data-theme="dark"] .feature-section { background:#17131B; color:#F6F0F7; }
+html[data-theme="dark"] .section-heading h2 { color:#F6F0F7; }
+html[data-theme="dark"] .section-heading p { color:#C7BCCA; }
+
+html[data-theme="dark"] .lifestyle::before { background:#D6F28C; }
+html[data-theme="dark"] .lifestyle-copy,
+html[data-theme="dark"] .lifestyle-copy h2,
+html[data-theme="dark"] .lifestyle-copy .checks,
+html[data-theme="dark"] .lifestyle-copy .checks span { color:#17131B; }
+html[data-theme="dark"] .savings { background:#17131B; }
+html[data-theme="dark"] .savings-copy h2 { color:#F6F0F7; }
+html[data-theme="dark"] .savings-copy p { color:#C9BECC; }
+html[data-theme="dark"] .savings-product-card { background:#29232D; border-color:#403747; }
+html[data-theme="dark"] .savings-product-card p { color:#F8F2F9; }
+html[data-theme="dark"] .app-banner { background:#5C3934; }
+html[data-theme="dark"] .app-banner-copy h2,
+html[data-theme="dark"] .app-banner-copy p { color:#FFF7F5; }
+
+html[data-theme="dark"] .inner-page { color:#F6F0F7; }
+html[data-theme="dark"] .page-head h1,
+html[data-theme="dark"] .panel h2,
+html[data-theme="dark"] .panel h3 { color:#F6F0F7; }
+html[data-theme="dark"] .page-head p,
+html[data-theme="dark"] .panel p { color:#C9BECC; }
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .data-card,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .tab { background:#29232D; border-color:#403747; color:#F6F0F7; }
+html[data-theme="dark"] .data-card h3,
+html[data-theme="dark"] .data-card .meta,
+html[data-theme="dark"] .stat span,
+html[data-theme="dark"] .stat strong { color:#F6F0F7; }
+html[data-theme="dark"] .field label,
+html[data-theme="dark"] .modal label { color:#E7DDE9; }
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field select,
+html[data-theme="dark"] .field textarea,
+html[data-theme="dark"] .modal input {
+  background:#1D1822;
+  color:#F8F3F8;
+  border-color:#514456;
+}
+html[data-theme="dark"] .field input::placeholder,
+html[data-theme="dark"] .field textarea::placeholder { color:#AFA2B5; }
+html[data-theme="dark"] .tab.active { background:#E88974; color:#211720; }
+html[data-theme="dark"] .modal-backdrop { background:rgba(5,3,7,.78); }
+html[data-theme="dark"] .modal { background:#29232D; color:#F6F0F7; border-color:#403747; }
+html[data-theme="dark"] .modal h2 { color:#FFF; }
+html[data-theme="dark"] .modal p,
+html[data-theme="dark"] .modal small { color:#C9BECC; }
+html[data-theme="dark"] .toast { background:#F6F0F7; color:#17131B; }
+html[data-theme="dark"] .footer { background:#0F0C13; color:#FFF; }
+html[data-theme="dark"] .footer-col button,
+html[data-theme="dark"] .footer-bottom { color:#E7DFE9; }
+html[data-theme="dark"] .footer-logo img { filter:brightness(0) invert(1); }
+
+/* Light mode is explicit as well, so switching back always restores the intended palette. */
+html[data-theme="light"] { color-scheme:light; }
