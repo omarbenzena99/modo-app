@@ -1381,3 +1381,41 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .footer-store-buttons { flex-wrap: wrap; }
   .socials { justify-content: flex-start; }
 }
+
+
+/* Unified social icons: matching white brand marks inside dark circular buttons. */
+.socials {
+  align-items: center;
+  gap: 10px;
+}
+.socials a {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #211a24;
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 2px 6px rgba(0,0,0,.16);
+}
+.socials a:hover {
+  background: #34293a;
+  transform: translateY(-2px);
+}
+.socials svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+.socials a[aria-label="Instagram"] svg defs { display: none; }
+.socials a[aria-label="Instagram"] svg rect { fill: #fff !important; }
+.socials a[aria-label="Instagram"] svg circle:first-of-type {
+  fill: none !important;
+  stroke: #211a24 !important;
+}
+.socials a[aria-label="Instagram"] svg circle:last-of-type { fill: #211a24 !important; }
+.socials a[aria-label="TikTok"] svg path { fill: #fff !important; }
+.socials a[aria-label="YouTube"] svg path:first-of-type { fill: #fff !important; }
+.socials a[aria-label="YouTube"] svg path:last-of-type { fill: #211a24 !important; }
