@@ -29,15 +29,6 @@ const productImages = [
   }
 ];
 
-const retailerImages = [
-  { file: 'retailer-amazon.svg', url: 'https://upload.wikimedia.org/wikipedia/commons/0/06/Amazon_2024.svg' },
-  { file: 'retailer-mediamarkt.svg', url: 'https://upload.wikimedia.org/wikipedia/commons/f/f0/Media_Markt_logo.svg' },
-  { file: 'retailer-saturn.svg', url: 'https://upload.wikimedia.org/wikipedia/commons/c/c3/Saturn-Logo.svg' },
-  { file: 'retailer-otto.svg', url: 'https://upload.wikimedia.org/wikipedia/commons/a/ad/Otto_GmbH_logo.svg' },
-  { file: 'retailer-ebay.svg', url: 'https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg' },
-  { file: 'retailer-zalando.svg', url: 'https://upload.wikimedia.org/wikipedia/commons/6/62/Zalando_Logo_2024.svg' },
-  { file: 'retailer-ikea.svg', url: 'https://upload.wikimedia.org/wikipedia/commons/5/52/Ikea-yellow.svg' }
-];
 
 async function cacheProductImage({ file, url }) {
   try {
@@ -63,5 +54,5 @@ async function cacheProductImage({ file, url }) {
   }
 }
 
-await Promise.all([...productImages, ...retailerImages].map(cacheProductImage));
+await Promise.all(productImages.map(cacheProductImage));
 console.log('MODO static site built in ./out');
