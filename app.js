@@ -46,7 +46,7 @@ function homePage(){
  '<span class="retailer saturn" aria-label="Saturn"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Saturn-Logo.svg" alt="Saturn"></span>'+
  '<span class="retailer otto" aria-label="OTTO"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/a/ad/Otto_GmbH_logo.svg" alt="OTTO"></span>'+
  '<span class="retailer ebay" aria-label="eBay"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/1/1b/EBay_logo.svg" alt="eBay"></span>'+
- '<span class="retailer zalando" aria-label="Zalando"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/a/ac/Zalando-Logo.svg" alt="Zalando"></span>'+
+ '<span class="retailer zalando" aria-label="Zalando"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/62/Zalando_Logo_2024.svg" alt="Zalando"></span>'+
  '<span class="retailer ikea" aria-label="IKEA"><span class="ikea-mark"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/5/52/Ikea-yellow.svg" alt="IKEA"></span></span>'+
  '</div>'+
  '<section class="feature-section" id="features"><div class="section-heading"><h2>Everything for<br>smarter shopping</h2><button class="button button-outline" data-page="shop">Explore all features <span class="button-arrow">→</span></button></div><div class="feature-grid">'+
