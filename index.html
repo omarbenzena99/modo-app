@@ -1,90 +1,74 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FBF8F6">
-  <meta name="description" content="MODO helps you discover, compare, save and look after the things you buy.">
-  <title>MODO — Buy better. Keep longer.</title>
+  <meta name="theme-color" content="#f8c9df">
+  <meta name="description" content="MODO makes shopping smarter. Compare prices, track deals, manage money and look after everything you own.">
+  <title>MODO — Smarter shopping, all in one place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <div class="site-shell">
-    <header class="site-header">
-      <a class="brand" href="#" data-go="home" aria-label="MODO home">
-        <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true">
-          <path d="M5.5 31V15.7c0-5.3 7-7.3 9.8-2.5L21 23l5.7-9.8c2.8-4.8 9.8-2.8 9.8 2.5V31" fill="none" stroke="#E982A3" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M21 23l5.7-9.8" fill="none" stroke="#78BDB6" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="brand-word">modo<span>.</span></span>
-      </a>
-
-      <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Open navigation" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-
+  <div class="site">
+    <header class="topbar">
+      <a href="#" class="logo" data-page="home" aria-label="MODO home">MODO<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <button type="button" data-go="discover">Discover</button>
-        <button type="button" data-go="compare">Compare</button>
-        <button type="button" data-go="wishlist">Wishlist</button>
-        <button type="button" data-go="my">My MODO</button>
-        <button type="button" data-go="tools">Tools</button>
+        <button data-page="shop">Shop <span>⌄</span></button>
+        <button data-page="money">Money <span>⌄</span></button>
+        <button data-page="owned">Owned <span>⌄</span></button>
+        <button data-page="deals">Deals</button>
       </nav>
-
-      <div class="header-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-          <span class="theme-sun" aria-hidden="true">☼</span>
-          <span class="theme-moon" aria-hidden="true">☾</span>
+      <form class="global-search" id="globalSearchForm">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="globalSearch" name="query" placeholder="Search or paste a product link" autocomplete="off" aria-label="Search or paste a product link">
+        <button type="submit" aria-label="Search">↗</button>
+      </form>
+      <div class="top-actions">
+        <button class="icon-button notification-button" id="notificationButton" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+          <span class="notification-dot"></span>
         </button>
-        <button class="button button-dark header-cta" type="button" data-go="my">My workspace <span aria-hidden="true">↗</span></button>
+        <button class="avatar" id="profileButton" aria-label="Your profile">O</button>
       </div>
+      <div class="notification-panel" id="notificationPanel" hidden></div>
     </header>
 
     <main id="appRoot" tabindex="-1">
-      <div class="initial-loading"><span class="loading-mark">m.</span><span>Opening your MODO space…</span></div>
+      <div class="loading">MODO<span>.</span></div>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-top">
-        <div class="footer-brand-block">
-          <a class="brand footer-brand" href="#" data-go="home">
-            <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true">
-              <path d="M5.5 31V15.7c0-5.3 7-7.3 9.8-2.5L21 23l5.7-9.8c2.8-4.8 9.8-2.8 9.8 2.5V31" fill="none" stroke="#E982A3" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M21 23l5.7-9.8" fill="none" stroke="#78BDB6" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="brand-word">modo<span>.</span></span>
-          </a>
-          <p>Buy better. Keep longer.</p>
-          <span class="footer-muted">A calmer place for everything you buy, own and look after.</span>
-        </div>
-        <div class="footer-column">
-          <span class="footer-heading">Explore</span>
-          <button type="button" data-go="discover">Discover products</button>
-          <button type="button" data-go="compare">Compare offers</button>
-          <button type="button" data-go="wishlist">Your wishlist</button>
-        </div>
-        <div class="footer-column">
-          <span class="footer-heading">Your things</span>
-          <button type="button" data-go="my">Product collection</button>
-          <button type="button" data-go="tools" data-tool="returns">Returns & refunds</button>
-          <button type="button" data-go="tools" data-tool="subscriptions">Subscriptions</button>
-        </div>
-        <div class="footer-column">
-          <span class="footer-heading">Make it yours</span>
-          <button type="button" data-go="tools" data-tool="memory">Personal memory</button>
-          <button type="button" data-go="tools" data-tool="budget">Budget planner</button>
-          <button type="button" data-go="tools">All MODO tools</button>
-        </div>
+    <footer class="footer">
+      <div class="footer-main">
+        <a href="#" class="logo footer-logo" data-page="home">MODO<span>.</span></a>
+        <div class="footer-col"><strong>Product</strong><button data-page="shop">Shop</button><button data-page="money">Money</button><button data-page="owned">Owned</button><button data-page="deals">Deals</button></div>
+        <div class="footer-col"><strong>Company</strong><button data-page="home">About us</button><button data-page="home">Careers</button><button data-page="home">Contact</button></div>
+        <div class="footer-col"><strong>Resources</strong><button data-page="owned">Help Centre</button><button data-page="home">Privacy</button><button data-page="home">Terms</button></div>
+        <div class="footer-app"><strong>Get the app</strong><div><button class="store-badge" data-action="app-info">● Download on the<br><b>App Store</b></button><button class="store-badge google" data-action="app-info">▶ GET IT ON<br><b>Google Play</b></button></div></div>
+        <div class="socials"><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="TikTok">♪</a><a href="#" aria-label="YouTube">▶</a></div>
       </div>
-      <div class="footer-bottom">
-        <span>© <span id="footerYear"></span> modo. Made for more thoughtful shopping.</span>
-        <span class="footer-local-note"><i aria-hidden="true"></i> Your workspace saves in this browser</span>
-      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> MODO. Smarter shopping, all in one place.</span><span>Prototype · Product data and price checks are currently manual</span></div>
     </footer>
   </div>
 
+  <div class="modal-backdrop" id="accountModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+      <span class="eyebrow">YOUR MODO SPACE</span>
+      <h2 id="modalTitle">Make smarter shopping yours.</h2>
+      <p>Save your details in this browser and keep your shopping organised.</p>
+      <form data-form="profile" id="profileForm">
+        <label>Your name<input name="name" id="profileName" placeholder="What should we call you?"></label>
+        <label>Monthly shopping budget (€)<input name="budget" id="profileBudget" type="number" min="0" step="1" placeholder="e.g. 250"></label>
+        <button class="button button-dark" type="submit">Save my details <span>→</span></button>
+      </form>
+      <small>No account or payment is created. This prototype saves on this device.</small>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <input type="file" id="importFile" accept="application/json,.json" hidden>
 </body>
 </html>
